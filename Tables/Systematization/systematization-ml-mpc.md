@@ -8,7 +8,7 @@
 | ----------------------------------------------------------- | ---: | :-----: | :----: | :--: | :------------ | :---: | :-----: | :-----: | :-----------: | :--: |
 | ABY3 [130](../../Bibliography/references.md#ABY3/DBLP:conf/ccs/MohasselR18)                             | 2018 |    3    |    ✓   |   ✗  | Probabilistic |   ✓   |    ✗    |    ✓    |       ✗       |   ✗  |
 | SecureNN [176](../../Bibliography/references.md#SecureNN/DBLP:journals/popets/WaghGC19)                 | 2018 |    3    |    ✓   |   ✓  | Probabilistic |   ✓   |    ✗    |    ✓    |       ✓       |   ✗  |
-| ASTRA [38](../../Bibliography/references.md#astra/DBLP:conf/ccs/ChaudhariCPS19)                       | 2019 |    3    |    ✓   |   ✗  | ✗             | ◐ [*] |    ✗    |    ✓    |       ✗       |   ✗  |
+| ASTRA [38](../../Bibliography/references.md#astra/DBLP:conf/ccs/ChaudhariCPS19)                       | 2019 |    3    |    ✓   |   ✗  | ✗             | ◐ [T1] |    ✗    |    ✓    |       ✗       |   ✗  |
 | Cryptflow [104](../../Bibliography/references.md#cryptflow/DBLP:conf/sp/0001RCGR020)                    | 2019 |    3    |    ✓   |   ✓  | Probabilistic |   ✓   |    ✗    |    ✗    |       ✗       |   ✗  |
 | Shen et al. [160](../../Bibliography/references.md#Efficient3pcNN/DBLP:conf/esorics/ShenCSDF20)        | 2020 |    3    |    ✓   |   ✓  | Probabilistic |   ✓   |    ✗    |    ✓    |       ✗       |   ✗  |
 | Falcon [177](../../Bibliography/references.md#Falcon/DBLP:journals/popets/WaghTBKMR21)                  | 2020 |    3    |    ✓   |   ✓  | Probabilistic |   ✓   |    ✗    |    ✗    |       ✓       |   ✗  |
