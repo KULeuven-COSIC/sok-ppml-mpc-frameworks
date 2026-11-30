@@ -10,6 +10,57 @@ This is a **first-stage filter**, not a final answer: once you've narrowed down 
 
 ---
 
+#### Condensed decision graph
+
+This mirrors the paper's main-body figure ("Condensed decision graph for selecting MPC-based PPML frameworks; a first-stage filter only"). It condenses the main branches of the [full graph below](#at-a-glance): the deployment mode first separates client–server from outsourcing. Latency-critical client–server inference (Finding F5) favours hybrid HE + FSS/GC designs, honest-majority outsourcing reduces to a choice of preprocessing model (Finding F3), and the remaining dishonest-majority cases split on the required security level, where preprocessing cost dominates (Finding F3). See [Findings & Research Gaps](../Findings/findings.md) for the findings.
+
+```mermaid
+flowchart TD
+    S_ROOT{"Deployment mode?"}
+    S_CS{"Client–server:<br/>latency or throughput?"}
+    S_OUT{"Outsourcing:<br/>honest majority?"}
+    S_LAT["<b>Hybrid HE + FSS/GC</b><br/><i>HE for linear, FSS/GC for non-linear layers</i><br/>e.g., Panther [70], BumbleBee [121]"]
+    S_DM{"Dishonest majority:<br/>malicious security?"}
+    S_HM{"Function-dependent<br/>preprocessing OK?"}
+    S_MAL["<b>MAC-based, dishonest majority</b><br/>e.g., MD-ML [191], MD-SONIC [199];<br/>with dealer: Shark [76]"]
+    S_SH["<b>Semi-honest 2PC</b><br/>compute-rich: FSS, e.g., Orca [91];<br/>else SS, e.g., ABY2.0 [136]"]
+    S_FDEP["<b>3PC/4PC masked SS</b><br/>e.g., ASTRA [38], SWIFT [101], Tetrad [103]"]
+    S_FIND["<b>3PC/4PC replicated SS</b><br/>e.g., ABY3 [130], Falcon [177], Fantastic Four [49]"]
+
+    S_ROOT -->|"C/S"| S_CS
+    S_ROOT -->|outsourcing| S_OUT
+    S_CS -->|latency| S_LAT
+    S_CS -->|throughput| S_DM
+    S_OUT -->|yes| S_HM
+    S_OUT -->|no| S_DM
+    S_HM -->|yes| S_FDEP
+    S_HM -->|no| S_FIND
+    S_DM -->|yes| S_MAL
+    S_DM -->|no| S_SH
+
+    classDef decision fill:#eef4ff,stroke:#4a6fa5,stroke-width:1px;
+    classDef leaf fill:#eefaf0,stroke:#3f9142,stroke-width:1px;
+    class S_ROOT,S_CS,S_OUT,S_DM,S_HM decision;
+    class S_LAT,S_MAL,S_SH,S_FDEP,S_FIND leaf;
+```
+
+Leaves of the condensed graph, with linked references:
+
+- **Client–server → latency → Hybrid HE + FSS/GC**: HE for linear, FSS/GC for non-linear layers.
+  Panther [70](../../Bibliography/references.md#Panther/DBLP:journals/tifs/FengWSZL25), BumbleBee [121](../../Bibliography/references.md#BumbleBee/DBLP:conf/ndss/LuHGL000WC25)
+- **Dishonest majority → malicious security: yes → MAC-based, dishonest majority** (reached from client–server with throughput, or outsourcing without an honest majority).
+  MD-ML [191](../../Bibliography/references.md#md-ml/DBLP:conf/uss/YuanYZ0G024), MD-SONIC [199](../../Bibliography/references.md#MD-SONIC/DBLP:journals/tifs/ZhangCDZHLC25); with dealer: Shark [76](../../Bibliography/references.md#Shark/DBLP:conf/sp/GuptaC0K025)
+- **Dishonest majority → malicious security: no → Semi-honest 2PC**: compute-rich parties use FSS, otherwise SS.
+  FSS: Orca [91](../../Bibliography/references.md#Orca/DBLP:conf/sp/JawalkarGBCGS24); SS: ABY2.0 [136](../../Bibliography/references.md#ABY2/DBLP:conf/uss/Patra0SY21)
+- **Outsourcing → honest majority → function-dependent preprocessing OK: yes → 3PC/4PC masked SS**.
+  ASTRA [38](../../Bibliography/references.md#astra/DBLP:conf/ccs/ChaudhariCPS19), SWIFT [101](../../Bibliography/references.md#swift/DBLP:conf/uss/KotiPPS21), Tetrad [103](../../Bibliography/references.md#tetrad/DBLP:conf/ndss/KotiPRS22)
+- **Outsourcing → honest majority → function-dependent preprocessing OK: no → 3PC/4PC replicated SS**.
+  ABY3 [130](../../Bibliography/references.md#ABY3/DBLP:conf/ccs/MohasselR18), Falcon [177](../../Bibliography/references.md#Falcon/DBLP:journals/popets/WaghTBKMR21), Fantastic Four [49](../../Bibliography/references.md#fantasticfour/DBLP:conf/uss/Dalskov0K21)
+
+*The condensed graph is a first-stage filter only. The full graph with all branches and candidates follows below.*
+
+---
+
 #### At a glance
 
 This mirrors the paper's Figure ("Heuristic decision graph for narrowing the choice of an MPC-based PPML framework"), using the same questions, the same edge labels, and the same representative (non-exhaustive) frameworks per leaf.
@@ -138,6 +189,7 @@ No single procedure can select the right framework for every application — thi
 | 🤖 ML Support | [2PC](../Systematization/systematization-ml-2pc.md), [MPC](../Systematization/systematization-ml-mpc.md) |
 | 🔐 Theoretical Costs | [Dot-Product](../Theoretical-analysis/theoretical-analysis-dot-product.md), [Truncation](../Theoretical-analysis/theoretical-analysis-truncation.md), [ReLU](../Theoretical-analysis/theoretical-analysis-relu.md), [Softmax](../Theoretical-analysis/theoretical-analysis-softmax.md), [Sigmoid](../Theoretical-analysis/theoretical-analysis-sigmoid.md), [GELU](../Theoretical-analysis/theoretical-analysis-gelu.md), [Normalization](../Theoretical-analysis/theoretical-analysis-normalization.md) |
 | 🧩 MPC Puzzle | [MPC Puzzle](../MPC-Puzzle/mpc-puzzle.md) |
+| 📌 Findings & Gaps | [Findings & Research Gaps](../Findings/findings.md) |
 | 📖 Bibliography | [Bibliography](../../Bibliography/references.md) |
 
 [← Back to README](../../README.md)

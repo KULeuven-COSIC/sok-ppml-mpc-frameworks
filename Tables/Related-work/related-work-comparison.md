@@ -2,6 +2,21 @@
 
 ---
 
+### High-level comparison of our SoK with prior SoKs, covering supported techniques, deployment settings, ML tasks, and unique contributions.
+
+Columns are grouped as **Techniques** (MPC, FSS, FHE, Hybrid), **Setting** (C/S, TTP, Outsourcing), and **ML** (Inference, Training). A more detailed comparison, including relevant surveys, is given in the [detailed comparison below](#comparison-of-our-sok-to-related-surveys-and-soks-in-the-domain-of-ppml).
+
+| Reference | Year | MPC | FSS | FHE | Hybrid (MPC/(F)HE) | C/S | TTP | Outsourcing | Inference | Training | Added value |
+| --- | ---: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | --- |
+| Riazi et al. [150](../../Bibliography/references.md#DBLP:journals/ieeesp/RiaziRK19) | 2019 | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Overview of attacks on ML |
+| Azraoui et al. [13](../../Bibliography/references.md#DBLP:conf/primelife/AzraouiBBCCEMMO19) | 2019 | ✓ | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | Limited experimental evaluation |
+| Cabrero-Holgueras et al. [34](../../Bibliography/references.md#DBLP:journals/popets/Cabrero-Holgueras21) | 2021 | ✓ | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | Bridge between research and industry |
+| Ng and Chow [132](../../Bibliography/references.md#DBLP:conf/sp/NgC23) | 2023 | ✓ | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | Genealogy |
+| Khan et al. [98](../../Bibliography/references.md#DBLP:journals/popets/KhanBNM24) | 2024 | ✓ | ✗ | ✓ | ✗ | ✗ | ✗ | ✓ | ✗ | ✓ | Experimental evaluation |
+| **This Work** | **2026** | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **Low-level protocol analysis, Conversion protocols, Genealogy** |
+
+---
+
 ### Comparison of our SoK to related surveys and SoKs in the domain of PPML.
 
 | Reference                     |     Year | SoK/Survey |  MPC  |  FSS  |  FHE  |  TEE  | Hybrid (MPC/(F)HE) |  C/S  |  TTP  | Outsourcing | Inference | Training | Added value                                            |
@@ -45,6 +60,7 @@
 | 🤖 ML Support | [2PC](../Systematization/systematization-ml-2pc.md), [MPC](../Systematization/systematization-ml-mpc.md) |
 | 🔐 Theoretical Costs | [Dot-Product](../Theoretical-analysis/theoretical-analysis-dot-product.md), [Truncation](../Theoretical-analysis/theoretical-analysis-truncation.md), [ReLU](../Theoretical-analysis/theoretical-analysis-relu.md), [Softmax](../Theoretical-analysis/theoretical-analysis-softmax.md), [Sigmoid](../Theoretical-analysis/theoretical-analysis-sigmoid.md), [GELU](../Theoretical-analysis/theoretical-analysis-gelu.md), [Normalization](../Theoretical-analysis/theoretical-analysis-normalization.md) |
 | 🧩 MPC Puzzle | [MPC Puzzle](../MPC-Puzzle/mpc-puzzle.md) |
+| 📌 Findings & Gaps | [Findings & Research Gaps](../Findings/findings.md) |
 | 📖 Bibliography | [Bibliography](../../Bibliography/references.md) |
 
 [← Back to README](../../README.md)
