@@ -16,7 +16,7 @@
 |  2 |  SH  | SecFormer [123](../../Bibliography/references.md#SecFormer/DBLP:conf/acl/LuoZZZMW0X24) |    —     |       5        |     6      |     2       |     1       |
 |  2 |  SH  | BumbleBee [121](../../Bibliography/references.md#BumbleBee/DBLP:conf/ndss/LuHGL000WC25) |    —     |       4        |     6      |     3       |     3       |
 |  2 |  SH  | SHAFT [94](../../Bibliography/references.md#SHAFT/DBLP:conf/ndss/KeiC25)             |    —     |       2        |     2      |     2       |     2       |
-|  2 |  SH  | PrivTI [124](../../Bibliography/references.md#luo2026privti) | 1 ($2^4$) |       3        |     1      |     —       |     —       |
+|  2 |  SH  | PrivTI [124](../../Bibliography/references.md#luo2026privti) |    —     |       4        |     4      |     2       |     3       |
 |  3 |  SH  | PUMA [61](../../Bibliography/references.md#PUMA/DBLP:journals/corr/abs-2307-12533)    |    —     |       4        |     4      |     3       |     3       |
 |  3 |  A   | Mosformer [42](../../Bibliography/references.md#Mosformer/DBLP:journals/iacr/ChengXSFQSZ25) | 1 ($2^8$) |       —        |     1      |     3       |     3       |
 
