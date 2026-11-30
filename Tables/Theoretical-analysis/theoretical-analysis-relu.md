@@ -19,14 +19,14 @@
 |  2 |    SH   | pMPL [162](../../Bibliography/references.md#pMPL/DBLP:conf/ccs/SongWWTLRWH22) |                   -                   |   $8\ell+2\ell\log\ell$  |      $\log\ell+4$     |   SS  |
 |  2 |    SH   | FastSecNet [80](../../Bibliography/references.md#FastSecNet/DBLP:journals/tifs/HaoLCXZ23) |       $\ell(4\Lambda+\ell)$       |            $2\ell$           |              1             |  FSS  |
 |  2 |    SH   | Orca [91](../../Bibliography/references.md#Orca/DBLP:conf/sp/JawalkarGBCGS24) |  $\ell(\Lambda+7)+\Lambda+1$  |          $2\ell+2$         |              2             |  FSS  |
-|  2 |    SH   | FssNN [183](../../Bibliography/references.md#FSSNN/ProvSec24/10.1007/978-981-96-0957-4_8) |     $\mathcal{O}(\ell\Lambda)$     |          $2\ell+1$         |            $2$           |  FSS  |
+|  2 |    SH   | FssNN [184](../../Bibliography/references.md#FSSNN/ProvSec24/10.1007/978-981-96-0957-4_8) |     $\mathcal{O}(\ell\Lambda)$     |          $2\ell+1$         |            $2$           |  FSS  |
 |  2 |    SH   | Shark [76](../../Bibliography/references.md#Shark/DBLP:conf/sp/GuptaC0K025) | $\mathcal{O}(\ell(\Lambda+\kappa))$ |          $\ell+s$          |              2             |  FSS  |
 |  3 |    SH   | SecureNN [176](../../Bibliography/references.md#SecureNN/DBLP:journals/popets/WaghGC19) |                   -                   |    $8\ell\log p+24\ell$   |           $10$           |   SS  |
 |  3 |    SH   | Cryptflow [104](../../Bibliography/references.md#cryptflow/DBLP:conf/sp/0001RCGR020) |                   -                   |    $6\ell\log p+19\ell$   |            $7$           |   SS  |
 |  3 |    SH   | pMPL [162](../../Bibliography/references.md#pMPL/DBLP:conf/ccs/SongWWTLRWH22) |                   -                   |  $18\ell+4\ell\log\ell$  |      $\log\ell+5$     |   SS  |
 |  3 |    SH   | AdamInPrivate [12](../../Bibliography/references.md#AdamInPrivate/DBLP:journals/popets/AttrapadungHIKM22) |                   -                   |     $5\ell_x+6\ell+5$    |        $\ell+5$        |   SS  |
-|  3 |    SH   | Bicoptor [203](../../Bibliography/references.md#Bicoptor/DBLP:conf/sp/ZhouWCSY23) |                   -                   |    $(\ell_x+2)\ell+2$    |            $2$           |   SS  |
-|  3 |    SH   | Bicoptor2 [204](../../Bibliography/references.md#Bicoptor2/DBLP:conf/aaai/ZhouZWLSZC025) |                   -                   | $(\ell_x+1)^2+2\ell+2$ |            $2$           |   SS  |
+|  3 |    SH   | Bicoptor [206](../../Bibliography/references.md#Bicoptor/DBLP:conf/sp/ZhouWCSY23) |                   -                   |    $(\ell_x+2)\ell+2$    |            $2$           |   SS  |
+|  3 |    SH   | Bicoptor2 [207](../../Bibliography/references.md#Bicoptor2/DBLP:conf/aaai/ZhouZWLSZC025) |                   -                   | $(\ell_x+1)^2+2\ell+2$ |            $2$           |   SS  |
 |  3 |    SH   | Meteor [60](../../Bibliography/references.md#meteor/DBLP:conf/www/DongCJLW23) |        $\mathcal{O}(\ell)$        |    $(4\ell+1)\log p+3\ell$    |      $\log_4\ell+3$       |   SS  |
 |  3 |    SH   | Falcon [177](../../Bibliography/references.md#Falcon/DBLP:journals/popets/WaghTBKMR21) |         $\mathcal{O}(\ell)$         |    $3\ell\log p+3\ell$    |      $3+\log\ell$     |   SS  |
 |  3 |    SH   | CECILIA [173](../../Bibliography/references.md#Cecilia/DBLP:journals/corr/abs-2202-03023) |         $\mathcal{O}(\ell)$         |      $\mathcal{O}(\ell)$     |     $\mathcal{O}(1)$     |   SS  |
@@ -44,8 +44,8 @@
 |  4 |    R    | Fantastic Four [49](../../Bibliography/references.md#fantasticfour/DBLP:conf/uss/Dalskov0K21) |                   -                   |         $44\ell+1$         |    $\mathcal{O}(\ell)$   |   SS  |
 |  N | SH (HM) | Liu et al. [113](../../Bibliography/references.md#ScalableMPCforML/DBLP:conf/uss/LiuX024) |         $N\ell(10\ell+2)$         |      $N\ell(2\ell+6)$      |            $3$           |   SS  |
 |  N |  A (DM) | Escudero et al. [65](../../Bibliography/references.md#escudero2020improved) |            $7\ell\kappa$           |         $7\ell+3s$         | $\mathcal{O}(\log\ell)$ |   SS  |
-|  N |  A (DM) | MD-ML [189](../../Bibliography/references.md#md-ml/DBLP:conf/uss/YuanYZ0G024) |    $\mathcal{O}(N^2(\ell+s)^2)$   |     $\mathcal{O}(\ell s)$    |      $\log\ell+2$     |   SS  |
-|  N |  A (DM) | MD-SONIC [196](../../Bibliography/references.md#MD-SONIC/DBLP:journals/tifs/ZhangCDZHLC25) |    $\mathcal{O}(N^2(\ell+s)^2)$   |  $\mathcal{O}(N(\ell+s))$  |   $\log(\ell-1)+1$   |   SS  |
+|  N |  A (DM) | MD-ML [191](../../Bibliography/references.md#md-ml/DBLP:conf/uss/YuanYZ0G024) |    $\mathcal{O}(N^2(\ell+s)^2)$   |     $\mathcal{O}(\ell s)$    |      $\log\ell+2$     |   SS  |
+|  N |  A (DM) | MD-SONIC [199](../../Bibliography/references.md#MD-SONIC/DBLP:journals/tifs/ZhangCDZHLC25) |    $\mathcal{O}(N^2(\ell+s)^2)$   |  $\mathcal{O}(N(\ell+s))$  |   $\log(\ell-1)+1$   |   SS  |
 |  N |  A (DM) | SMASH [125](../../Bibliography/references.md#lv2026smash) |    $\mathcal{O}(2^{\ell_x}N\log p + \ell)$   |  $\mathcal{O}(N\log p + \ell)$  |   1   |   LUT  |
 
 ---

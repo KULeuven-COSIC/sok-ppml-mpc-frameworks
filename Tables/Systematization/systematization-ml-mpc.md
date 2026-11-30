@@ -31,12 +31,12 @@
 | MPClan [102](../../Bibliography/references.md#MPClan/DBLP:journals/joc/KotiPPS23)                      | 2023 |    n    |    ✓   |   ✓  | Probabilistic |   ✓   |    ✗    |    ✗    |       ✗       |   ✗  |
 | Baccarini et al. [15](../../Bibliography/references.md#DBLP:journals/popets/BaccariniBY23)                             | 2023 |    n    |    ✓   |   ✓  | Probabilistic |   ✗   |    ✗    |    ✗    |       ✗       |   ✗  |
 | Liu et al. [113](../../Bibliography/references.md#ScalableMPCforML/DBLP:conf/uss/LiuX024)              | 2024 |    n    |    ✓   |   ✓  | Stochastic    |   ✓   |    ✗    |    ✗    |       ✗       |   ✗  |
-| MD-ML [189](../../Bibliography/references.md#md-ml/DBLP:conf/uss/YuanYZ0G024)                          | 2024 |    n    |    ✓   |   ✓  | Probabilistic | ◐ [T1] |    ✗    |    ✗    |       ✗       |   ✗  |
-| MD-SONIC [196](../../Bibliography/references.md#MD-SONIC/DBLP:journals/tifs/ZhangCDZHLC25)             | 2025 |    n    |    ✓   |   ✓  | Probabilistic |   ✓   |    ✗    |    ✗    |       ✗       |   ✗  |
+| MD-ML [191](../../Bibliography/references.md#md-ml/DBLP:conf/uss/YuanYZ0G024)                          | 2024 |    n    |    ✓   |   ✓  | Probabilistic | ◐ [T1] |    ✗    |    ✗    |       ✗       |   ✗  |
+| MD-SONIC [199](../../Bibliography/references.md#MD-SONIC/DBLP:journals/tifs/ZhangCDZHLC25)             | 2025 |    n    |    ✓   |   ✓  | Probabilistic |   ✓   |    ✗    |    ✗    |       ✗       |   ✗  |
 | FANNG-MPC [2](../../Bibliography/references.md#Fanng-MPC/DBLP:journals/tches/AarajAGMMPSSSSS25)      | 2025 |    n    |    ✓   |   ✓  | Probabilistic |   ✓   |  ◐ [T1]  |    ✗    |     ◐ [T1]     |   ✗  |
-| Zhou [201](../../Bibliography/references.md#zhou2026scalable) | 2026 | n | ✓ | ✓ | Stochastic | ✓ | ◐ [T1] | ✗ | ◐ [T1] | ✗ |
+| Zhou [204](../../Bibliography/references.md#zhou2026scalable) | 2026 | n | ✓ | ✓ | Stochastic | ✓ | ◐ [T1] | ✗ | ◐ [T1] | ✗ |
 | SMASH [125](../../Bibliography/references.md#lv2026smash) | 2026 | n | ✗ | ✗ | ✗ | ◐ [T1] | ◐ [T1] | ◐ [T1] | ◐ [T1] | ◐ [T1] |
-| Yuan et al. [0](../../Bibliography/references.md#yuan2026maliciously) | 2026 | n | ✓ | ✓ | Probabilistic | ✓ | ✗ | ✗ | ✗ | ✗ |
+| Yuan et al. [190](../../Bibliography/references.md#yuan2026maliciously) | 2026 | n | ✓ | ✓ | Probabilistic | ✓ | ✗ | ✗ | ✗ | ✗ |
 
 **Tablenotes**  
 [T1] Proposes underlying primitives needed for evaluation, but no dedicated protocol for the functionality.  

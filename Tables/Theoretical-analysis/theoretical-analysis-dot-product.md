@@ -22,10 +22,10 @@
 |   2 |  SH  | Iron [79](../../Bibliography/references.md#Iron/DBLP:conf/nips/HaoLCXXZ22)                           | —                                         | $\mathcal{O}\big(\sqrt{n}\,CT_{\text{BFV}}\big)$ | FHE     |
 |   2 |  SH  | SecFloat [146](../../Bibliography/references.md#SecFloat/DBLP:conf/sp/RatheeB00CR22)                       | —                                         | $\mathcal{O}\big(\Lambda n(\mu+\nu)\big)$    | SS      |
 |   2 |  SH  | Llama [78](../../Bibliography/references.md#Llama/DBLP:journals/popets/GuptaKCG22)                          | $\mathcal{O}\big(n\Lambda(\mu+\nu)\big)$ | $4\ell+2\mu+2\nu$                             | TTP     |
-|   2 |  SH  | Primer [199](../../Bibliography/references.md#Primer/DBLP:conf/dac/ZhengLJ23)                         | $\mathcal{O}\big(CT_{\text{BFV}}\big)$               | $n\ell$                                       | FHE     |
+|   2 |  SH  | Primer [202](../../Bibliography/references.md#Primer/DBLP:conf/dac/ZhengLJ23)                         | $\mathcal{O}\big(CT_{\text{BFV}}\big)$               | $n\ell$                                       | FHE     |
 |   2 |  SH  | FastSecNet [80](../../Bibliography/references.md#FastSecNet/DBLP:journals/tifs/HaoLCXZ23)                     | $2n\ell$                                  | $n\ell$                                       | TTP     |
 |   2 |  SH  | Rathee et al. [145](../../Bibliography/references.md#SecureFloatingTraining/DBLP:conf/uss/RatheeB00S23)                  | —                                         | $\mathcal{O}(\Lambda n\ell)$                  | SS      |
-|   2 |  SH  | FssNN [183](../../Bibliography/references.md#FSSNN/ProvSec24/10.1007/978-981-96-0957-4_8)                          | $\mathcal{O}(n\ell)$                      | $4n\ell$                                      | OT      |
+|   2 |  SH  | FssNN [184](../../Bibliography/references.md#FSSNN/ProvSec24/10.1007/978-981-96-0957-4_8)                          | $\mathcal{O}(n\ell)$                      | $4n\ell$                                      | OT      |
 |   2 |  SH  | Sigma [77](../../Bibliography/references.md#Sigma/DBLP:journals/popets/GuptaJMCGPS24)                          | $(4n+2)\ell$                              | $4n\ell$                                      | TTP     |
 |   2 |  SH  | BOLT [135](../../Bibliography/references.md#BOLT/DBLP:conf/sp/PangZMZS24)                           | —                                         | $\mathcal{O}\big(n\,CT_{\text{BFV}}\big)$        | FHE     |
 |   2 |  SH  | CipherGPT [86](../../Bibliography/references.md#CipherGPT/DBLP:journals/iacr/Hou0LLLH023)                      | $\mathcal{O}\big(CT_{\text{BFV}}\big)$               | $n\ell$                                       | FHE, OT |
@@ -68,8 +68,8 @@
 | $N$ |  SH  | Baccarini et al. [15](../../Bibliography/references.md#DBLP:journals/popets/BaccariniBY23)               | —                                         | $tN\ell$                                      | SS      |
 | $N$ |  SH  | Liu et al. [113](../../Bibliography/references.md#ScalableMPCforML/DBLP:conf/uss/LiuX024)                     | $\dfrac{3N^{2}}{t+1}\ell$                | $2N\ell$                                      | SS      |
 | $N$ |   A  | MPClan [102](../../Bibliography/references.md#MPClan/DBLP:journals/joc/KotiPPS23)                         | $3t\ell$                                  | $3t\ell$                                      | SS      |
-| $N$ |   A  | MD-ML [189](../../Bibliography/references.md#md-ml/DBLP:conf/uss/YuanYZ0G024)                          | $\mathcal{O}\big(N^{2}(\ell+s)^{2}\big)$ | $N(\ell+s)$                                   | SS      |
-| $N$ |   A  | MD-SONIC [196](../../Bibliography/references.md#MD-SONIC/DBLP:journals/tifs/ZhangCDZHLC25)                       | $\mathcal{O}\big(N^{2}(\ell+s)^{2}\big)$ | $N(\ell+s)$                                   | SS      |
+| $N$ |   A  | MD-ML [191](../../Bibliography/references.md#md-ml/DBLP:conf/uss/YuanYZ0G024)                          | $\mathcal{O}\big(N^{2}(\ell+s)^{2}\big)$ | $N(\ell+s)$                                   | SS      |
+| $N$ |   A  | MD-SONIC [199](../../Bibliography/references.md#MD-SONIC/DBLP:journals/tifs/ZhangCDZHLC25)                       | $\mathcal{O}\big(N^{2}(\ell+s)^{2}\big)$ | $N(\ell+s)$                                   | SS      |
 
 ---
 

@@ -210,19 +210,19 @@ flowchart TD
 | SiRnn [147](../../Bibliography/references.md#Sirnn/DBLP:conf/sp/RatheeRGGSCR21) | 2021 | 2 | ✗ | Additive, function-independent SS |
 | AdamInPrivate [12](../../Bibliography/references.md#AdamInPrivate/DBLP:journals/popets/AttrapadungHIKM22) | 2022 | 3 | ✓ | Additive, function-independent SS |
 | CECILIA [173](../../Bibliography/references.md#Cecilia/DBLP:journals/corr/abs-2202-03023) | 2022 | 3 | ✗ | Additive, function-independent SS |
-| Piranha [178](../../Bibliography/references.md#Piranha/DBLP:conf/uss/WatsonWP22) | 2022 | 3/4 | ✓ | Additive, function-independent SS |
+| Piranha [179](../../Bibliography/references.md#Piranha/DBLP:conf/uss/WatsonWP22) | 2022 | 3/4 | ✓ | Additive, function-independent SS |
 | SecFloat [146](../../Bibliography/references.md#SecFloat/DBLP:conf/sp/RatheeB00CR22) | 2022 | 2 | ✗ | Additive, function-independent SS |
 | pMPL [162](../../Bibliography/references.md#pMPL/DBLP:conf/ccs/SongWWTLRWH22) | 2022 | 3 | ✗ | Additive, function-independent SS |
 | Baccarini et al. [15](../../Bibliography/references.md#DBLP:journals/popets/BaccariniBY23) | 2023 | N | ✗ | Additive, function-independent SS |
 | FastSecNet [80](../../Bibliography/references.md#FastSecNet/DBLP:journals/tifs/HaoLCXZ23) | 2023 | 2<sup>†</sup> | ✗ | Additive, function-independent SS |
 | Rathee et al. [145](../../Bibliography/references.md#SecureFloatingTraining/DBLP:conf/uss/RatheeB00S23) | 2023 | 2 | ✗ | Additive, function-independent SS |
 | SONIC [117](../../Bibliography/references.md#SONIC/DBLP:journals/tdsc/LiuZYY23) | 2023 | 2<sup>†</sup> | ✗ | Additive, function-independent SS |
-| Fregata [185](../../Bibliography/references.md#Fregata/DBLP:journals/tifs/YangCLHHJBD24) | 2024 | 2 | ✗ | Additive, function-independent SS |
+| Fregata [186](../../Bibliography/references.md#Fregata/DBLP:journals/tifs/YangCLHHJBD24) | 2024 | 2 | ✗ | Additive, function-independent SS |
 | Liu et al. [113](../../Bibliography/references.md#ScalableMPCforML/DBLP:conf/uss/LiuX024) | 2024 | N | ✗ | Additive, function-independent SS |
-| MD-ML [189](../../Bibliography/references.md#md-ml/DBLP:conf/uss/YuanYZ0G024) | 2024 | N<sup>D</sup> | ✓ | Additive, function-independent SS |
+| MD-ML [191](../../Bibliography/references.md#md-ml/DBLP:conf/uss/YuanYZ0G024) | 2024 | N<sup>D</sup> | ✓ | Additive, function-independent SS |
 | FANNG-MPC [2](../../Bibliography/references.md#Fanng-MPC/DBLP:journals/tches/AarajAGMMPSSSSS25) | 2025 | N<sup>D</sup> | ✓ | Additive, function-independent SS |
-| Helix [197](../../Bibliography/references.md#Helix/DBLP:journals/iacr/ZhangCZDC25) | 2025 | N | ✓ | Additive, function-independent SS |
-| MD-SONIC [196](../../Bibliography/references.md#MD-SONIC/DBLP:journals/tifs/ZhangCDZHLC25) | 2025 | N<sup>D</sup> | ✓ | Additive, function-independent SS |
+| Helix [200](../../Bibliography/references.md#Helix/DBLP:journals/iacr/ZhangCZDC25) | 2025 | N | ✓ | Additive, function-independent SS |
+| MD-SONIC [199](../../Bibliography/references.md#MD-SONIC/DBLP:journals/tifs/ZhangCDZHLC25) | 2025 | N<sup>D</sup> | ✓ | Additive, function-independent SS |
 | Panther [70](../../Bibliography/references.md#Panther/DBLP:journals/tifs/FengWSZL25) | 2025 | 2 | ✗ | Additive, function-independent SS |
 | ASTRA [38](../../Bibliography/references.md#astra/DBLP:conf/ccs/ChaudhariCPS19) | 2019 | 3 | ✓ | Masking-based, function-dependent SS |
 | Blaze [137](../../Bibliography/references.md#BLAZE/DBLP:conf/ndss/PatraS20) | 2020 | 3 | ✓ | Masking-based, function-dependent SS |
@@ -252,7 +252,7 @@ flowchart TD
 | CipherGPT [86](../../Bibliography/references.md#CipherGPT/DBLP:journals/iacr/Hou0LLLH023) | 2023 | 2 | ✗ | Transformer-specific |
 | MPCFormer [107](../../Bibliography/references.md#MPCFORMER/DBLP:conf/iclr/LiWSGXZ23) | 2023 | 2 | ✗ | Transformer-specific |
 | PUMA [61](../../Bibliography/references.md#PUMA/DBLP:journals/corr/abs-2307-12533) | 2023 | 3 | ✗ | Transformer-specific |
-| Primer [199](../../Bibliography/references.md#Primer/DBLP:conf/dac/ZhengLJ23) | 2023 | 2 | ✗ | Transformer-specific |
+| Primer [202](../../Bibliography/references.md#Primer/DBLP:conf/dac/ZhengLJ23) | 2023 | 2 | ✗ | Transformer-specific |
 | Privformer [7](../../Bibliography/references.md#PrivFormer/DBLP:conf/eurosp/AkimotoFAS23) | 2023 | 3 | ✗ | Transformer-specific |
 | Bolt [135](../../Bibliography/references.md#BOLT/DBLP:conf/sp/PangZMZS24) | 2024 | 2 | ✗ | Transformer-specific |
 | Nimbus [110](../../Bibliography/references.md#Nimbus/DBLP:conf/nips/LiYTLWWYZZGL24) | 2024 | 2 | ✗ | Transformer-specific |
@@ -260,7 +260,7 @@ flowchart TD
 | SecFormer [123](../../Bibliography/references.md#SecFormer/DBLP:conf/acl/LuoZZZMW0X24) | 2024 | 2<sup>†</sup> | ✗ | Transformer-specific |
 | Sigma [77](../../Bibliography/references.md#Sigma/DBLP:journals/popets/GuptaJMCGPS24) | 2024 | 2<sup>†</sup> | ✗ | Transformer-specific |
 | BumbleBee [121](../../Bibliography/references.md#BumbleBee/DBLP:conf/ndss/LuHGL000WC25) | 2025 | 2 | ✗ | Transformer-specific |
-| FssNN [183](../../Bibliography/references.md#FSSNN/ProvSec24/10.1007/978-981-96-0957-4_8) | 2025 | 2 | ✗ | Transformer-specific |
+| FssNN [184](../../Bibliography/references.md#FSSNN/ProvSec24/10.1007/978-981-96-0957-4_8) | 2025 | 2 | ✗ | Transformer-specific |
 | MLFormer [115](../../Bibliography/references.md#MLFormer/DBLP:journals/jce/LiuLCDZLCK25) | 2025 | 2 | ✗ | Transformer-specific |
 | Mosformer [42](../../Bibliography/references.md#Mosformer/DBLP:journals/iacr/ChengXSFQSZ25) | 2025 | 3 | ✓ | Transformer-specific |
 | SHAFT [94](../../Bibliography/references.md#SHAFT/DBLP:conf/ndss/KeiC25) | 2025 | 2<sup>†</sup> | ✗ | Transformer-specific |

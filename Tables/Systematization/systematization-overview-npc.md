@@ -9,12 +9,12 @@
 | MPClan [102](../../Bibliography/references.md#MPClan/DBLP:journals/joc/KotiPPS23)           | 2023 |   HM  |  ✗  |  ✗  |  ✗  |  ✗  |  ✓  |    O    | SH/A |     ✗    |     ✓     |      ✓      |       ✓      |
 | Baccarini et al. [15](../../Bibliography/references.md#DBLP:journals/popets/BaccariniBY23) | 2023 |   HM  |  ✗  |  ✗  |  ✗  |  ✗  |  ✓  |    O    |  SH  |     ✗    |     ✓     |      ✓      |       ✓      |
 | Liu et al. [113](../../Bibliography/references.md#ScalableMPCforML/DBLP:conf/uss/LiuX024)       | 2024 |   HM  |  ✗  |  ✗  |  ✗  |  ✗  |  ✓  |    O    |  SH  |     ✗    |     ✓     |      ✓      |     ◐ [T1]    |
-| MD-ML [189](../../Bibliography/references.md#md-ml/DBLP:conf/uss/YuanYZ0G024)            | 2024 |   DM  |  ✗  |  ✓  |  ✗  |  ✗  |  ✓  |    O    |   A  |     ✗    |     ✓     |    ◐ [T2]    |       ✓      |
-| MD-SONIC [196](../../Bibliography/references.md#MD-SONIC/DBLP:journals/tifs/ZhangCDZHLC25)         | 2025 |   DM  |  ✗  |  ✓  |  ✗  |  ✓  |  ✓  |    O    |   A  |     ✗    |     ✓     |    ◐ [T2]    |       ✓      |
+| MD-ML [191](../../Bibliography/references.md#md-ml/DBLP:conf/uss/YuanYZ0G024)            | 2024 |   DM  |  ✗  |  ✓  |  ✗  |  ✗  |  ✓  |    O    |   A  |     ✗    |     ✓     |    ◐ [T2]    |       ✓      |
+| MD-SONIC [199](../../Bibliography/references.md#MD-SONIC/DBLP:journals/tifs/ZhangCDZHLC25)         | 2025 |   DM  |  ✗  |  ✓  |  ✗  |  ✓  |  ✓  |    O    |   A  |     ✗    |     ✓     |    ◐ [T2]    |       ✓      |
 | FANNG-MPC [2](../../Bibliography/references.md#Fanng-MPC/DBLP:journals/tches/AarajAGMMPSSSSS25)        | 2025 |   DM  |  ✓  |  ✓  |  ✓  |  ✓  |  ✓  |    O    |   A  |     ✗    |     ✓     |      ✗      |       ✓      |
-| Zhou [201](../../Bibliography/references.md#zhou2026scalable) | 2026 | HM | ✗ | ✗ | ✗ | ✗ | ✓ | O | SH | ✓ | ✓ | ✗ | ◐ [T1] |
+| Zhou [204](../../Bibliography/references.md#zhou2026scalable) | 2026 | HM | ✗ | ✗ | ✗ | ✗ | ✓ | O | SH | ✓ | ✓ | ✗ | ◐ [T1] |
 | SMASH [125](../../Bibliography/references.md#lv2026smash) | 2026 | DM | ✓ | ✗ | ✗ | ✓ | ✓ | O | A | ✗ | ✓ | ✓ | ✓ |
-| Yuan et al. [0](../../Bibliography/references.md#yuan2026maliciously) | 2026 | HM | ✗ | ✗ | ✗ | ✓ | ✓ | O | A | ✓ | ✓ | ✓ | ✓ |
+| Yuan et al. [190](../../Bibliography/references.md#yuan2026maliciously) | 2026 | HM | ✗ | ✗ | ✗ | ✓ | ✓ | O | A | ✓ | ✓ | ✓ | ✓ |
 
 ---
 **Tablenotes**

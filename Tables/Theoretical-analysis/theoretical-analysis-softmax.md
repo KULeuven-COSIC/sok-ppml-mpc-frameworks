@@ -15,15 +15,15 @@
 |  2 |  SH  | Sigma [77](../../Bibliography/references.md#Sigma/DBLP:journals/popets/GuptaJMCGPS24) |   ✗  |    ✗   |     ✗     |  ✓  |      ✓      |        ✗       |   ✗   |   FSS  |
 |  2 |  SH  | Iron [79](../../Bibliography/references.md#Iron/DBLP:conf/nips/HaoLCXXZ22) |   ✗  |    ✗   |     ✗     |  ✓  |      ✓      |        ✗       |   ✗   |   OT   |
 |  2 |  SH  | CipherGPT [86](../../Bibliography/references.md#CipherGPT/DBLP:journals/iacr/Hou0LLLH023) |   ✗  |    ✗   |     ✗     |  ✓  |      ✓      |        ✗       |   ✗   |   OT   |
-|  2 |  SH  | MPCViT [192](../../Bibliography/references.md#DBLP:conf/iccv/ZengL0TLTWH23) |   ✓  |    ✗   |     ✗     |  ✗  |      ✗      |        ✗       |   ✗   | SS, GC |
-|  2 |  SH  | Primer [199](../../Bibliography/references.md#Primer/DBLP:conf/dac/ZhengLJ23) |   ✗  |    ✗   |     ✗     |  ✗  |      ✗      |        ✗       |   ✓   |   GC   |
-|  2 |  SH  | PriFFT [188](../../Bibliography/references.md#PriFFT/DBLP:journals/corr/abs-2503-03146) |   ✗  |    ✗   |     ✓     |  ✗  |      ✗      |        ✗       |   ✗   |   SS   |
+|  2 |  SH  | MPCViT [195](../../Bibliography/references.md#DBLP:conf/iccv/ZengL0TLTWH23) |   ✓  |    ✗   |     ✗     |  ✗  |      ✗      |        ✗       |   ✗   | SS, GC |
+|  2 |  SH  | Primer [202](../../Bibliography/references.md#Primer/DBLP:conf/dac/ZhengLJ23) |   ✗  |    ✗   |     ✗     |  ✗  |      ✗      |        ✗       |   ✓   |   GC   |
+|  2 |  SH  | PriFFT [189](../../Bibliography/references.md#PriFFT/DBLP:journals/corr/abs-2503-03146) |   ✗  |    ✗   |     ✓     |  ✗  |      ✗      |        ✗       |   ✗   |   SS   |
 |  2 |  SH  | SecFormer [123](../../Bibliography/references.md#SecFormer/DBLP:conf/acl/LuoZZZMW0X24) |   ✗  |    ✓   |     ✓     |  ✗  |      ✓      |        ✗       |   ✗   |   SS   |
 |  2 |  SH  | SirNN [147](../../Bibliography/references.md#Sirnn/DBLP:conf/sp/RatheeRGGSCR21) |   ✗  |    ✗   |     ✗     |  ✓  |      ✓      |        ✗       |   ✗   |   OT   |
 |  2 |  SH  | Nimbus [110](../../Bibliography/references.md#Nimbus/DBLP:conf/nips/LiYTLWWYZZGL24) |   ✗  |    ✗   |     ✓     |  ✗  |      ✓      |        ✓       |   ✗   |   SS   |
 |  2 |  SH  | Bolt [135](../../Bibliography/references.md#BOLT/DBLP:conf/sp/PangZMZS24) |   ✗  |    ✗   |     ✗     |  ✓  |      ✓      |        ✓       |   ✗   |   OT   |
 |  2 |  SH  | BumbleBee [121](../../Bibliography/references.md#BumbleBee/DBLP:conf/ndss/LuHGL000WC25) |   ✗  |    ✗   |     ✓     |  ✗  |      ✓      |        ✓       |   ✗   |   SS   |
-|  2 |  SH  | Zheng et al. [200](../../Bibliography/references.md#SecureSoftmax/DBLP:conf/acsac/0021ZCPTLY23) |   ✗  |    ✗   |     ✓     |  ✗  |      ✗      |        ✗       |   ✗   |   SS   |
+|  2 |  SH  | Zheng et al. [203](../../Bibliography/references.md#SecureSoftmax/DBLP:conf/acsac/0021ZCPTLY23) |   ✗  |    ✗   |     ✓     |  ✗  |      ✗      |        ✗       |   ✗   |   SS   |
 |  2 |  SH  | SHAFT [94](../../Bibliography/references.md#SHAFT/DBLP:conf/ndss/KeiC25) |   ✗  |    ✗   |     ✓     |  ✗  |      ✗      |        ✗       |   ✗   |   SS   |
 |  2 |  SH  | Shark [76](../../Bibliography/references.md#Shark/DBLP:conf/sp/GuptaC0K025) |   ✓  |    ✗   |     ✗     |  ✓  |      ✗      |        ✗       |   ✗   |   FSS  |
 |  2 |  SH  | PrivTI [124](../../Bibliography/references.md#luo2026privti) |   ✗  |    ✗   |     ✗     |  ✓  |      ✗      |        ✓       |   ✗   |   SS   |
@@ -33,7 +33,7 @@
 |  3 |   A  | Mosformer [42](../../Bibliography/references.md#Mosformer/DBLP:journals/iacr/ChengXSFQSZ25) |   ✗  |    ✗   |     ✗     |  ✓  |      ✓      |        ✗       |   ✗   |   FSS  |
 |  4 |   F  | Trident [39](../../Bibliography/references.md#trident/DBLP:conf/ndss/ChaudhariRS20) |   ✓  |    ✗   |     ✗     |  ✗  |      ✗      |        ✗       |   ✗   | SS, GC |
 |  4 |   F  | Tetrad [103](../../Bibliography/references.md#tetrad/DBLP:conf/ndss/KotiPRS22) |   ✓  |    ✗   |     ✗     |  ✗  |      ✗      |        ✗       |   ✗   | SS, GC |
-|  n |  SH  | Zhou [201](../../Bibliography/references.md#zhou2026scalable) |   ✓  |    ✗   |     ✗     |  ✗  |      ✗      |        ✗       |   ✗   |   SS   |
+|  n |  SH  | Zhou [204](../../Bibliography/references.md#zhou2026scalable) |   ✓  |    ✗   |     ✗     |  ✗  |      ✗      |        ✗       |   ✗   |   SS   |
 |  n |   A  | SMASH [125](../../Bibliography/references.md#lv2026smash) |   ✗  |    ✗   |     ✗     |  ✓  |      ✗      |        ✗       |   ✗   | HE, SS |
 
 ---

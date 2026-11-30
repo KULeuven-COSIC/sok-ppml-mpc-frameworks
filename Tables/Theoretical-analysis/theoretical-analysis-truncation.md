@@ -10,7 +10,7 @@
 |  2 |    SH   | CryptFlow2 [148](../../Bibliography/references.md#cryptflow2/DBLP:conf/ccs/RatheeR0CGR020) |                 —                |  $\mathcal{O}(\Lambda\ell)$  |  $\lceil\log(\ell)\rceil+1$  |    Faithful   |   OT  |
 |  2 |    SH   | Cheetah [88](../../Bibliography/references.md#Cheetah/DBLP:conf/uss/HuangLHD22) |                 —                |         $16\ell+11k$         |    $\lceil\log(\ell)\rceil$    |    Faithful   |   OT  |
 |  2 |    SH   | Cheetah [88](../../Bibliography/references.md#Cheetah/DBLP:conf/uss/HuangLHD22) |                 —                |            $13\ell$            |    $\lceil\log(\ell)\rceil$    |   Stochastic  |   OT  |
-|  2 |    SH   | Zou et al. [205](../../Bibliography/references.md#DBLP:conf/icics/ZouXZ23) |                 —                |  $\mathcal{O}(\Lambda\ell)$  |  $\lceil\log(\ell)\rceil+1$  |    Faithful   |   OT  |
+|  2 |    SH   | Zou et al. [208](../../Bibliography/references.md#DBLP:conf/icics/ZouXZ23) |                 —                |  $\mathcal{O}(\Lambda\ell)$  |  $\lceil\log(\ell)\rceil+1$  |    Faithful   |   OT  |
 |  2 |    SH   | SirNN [147](../../Bibliography/references.md#Sirnn/DBLP:conf/sp/RatheeRGGSCR21) |                 —                |  $\mathcal{O}(\Lambda\ell)$  |         $\log\ell+3$         |    Faithful   |   OT  |
 |  2 |    SH   | Orca [91](../../Bibliography/references.md#Orca/DBLP:conf/sp/JawalkarGBCGS24) | $\mathcal{O}(\Lambda(\ell+k))$ |        $2(\ell-k+1)$       |                 3                 |   Stochastic  |  FSS  |
 |  2 |    SH   | Shark [76](../../Bibliography/references.md#Shark/DBLP:conf/sp/GuptaC0K025) | $(\Lambda+\kappa)(\ell+k)$ |         $\ell+s+2$         |                 2                 |    Faithful   |  FSS  |
@@ -20,7 +20,7 @@
 |  3 |    SH   | ABY3 [130](../../Bibliography/references.md#ABY3/DBLP:conf/ccs/MohasselR18) |                 —                |             $\ell$             |                 1                 | Probabilistic |   SS  |
 |  3 |    SH   | AdamInPrivate [12](../../Bibliography/references.md#AdamInPrivate/DBLP:journals/popets/AttrapadungHIKM22) |                 —                |           $5\ell+5$          |                 4                 |   Stochastic  |   SS  |
 |  3 |    A    | ABY3 [130](../../Bibliography/references.md#ABY3/DBLP:conf/ccs/MohasselR18) |         $20(2\ell-k)$        |             $3\ell$            |                 1                 | Probabilistic |   SS  |
-|  3 |    A    | MaSTer [191](../../Bibliography/references.md#Master/DBLP:conf/cans/ZbudilaPAP24) |                 —                |             $3\ell$            |                 1                 | Probabilistic |   SS  |
+|  3 |    A    | MaSTer [193](../../Bibliography/references.md#Master/DBLP:conf/cans/ZbudilaPAP24) |                 —                |             $3\ell$            |                 1                 | Probabilistic |   SS  |
 |  3 |    A    | AdamInPrivate [12](../../Bibliography/references.md#AdamInPrivate/DBLP:journals/popets/AttrapadungHIKM22) |                 —                |    $30\ell+21\kappa+15$    |                 5                 |   Stochastic  |   SS  |
 |  3 |    R    | SWIFT [101](../../Bibliography/references.md#swift/DBLP:conf/uss/KotiPPS21) |            $12\ell$            |             $\ell$             |                 1                 | Probabilistic |   SS  |
 |  3 |    R    | Fantastic Four [49](../../Bibliography/references.md#fantasticfour/DBLP:conf/uss/Dalskov0K21) |     $76(\ell+s)+54k+12$    |             $3\ell$            |                 1                 |   Stochastic  |   SS  |
@@ -34,8 +34,8 @@
 |  N | SH (HM) | Baccarini et al. [15](../../Bibliography/references.md#DBLP:journals/popets/BaccariniBY23) |        $\mathcal{O}(N)$        |         $Nt(2\ell+1)$        |                 2                 |   Stochastic  |   SS  |
 |  N | SH (HM) | Liu et al. [113](../../Bibliography/references.md#ScalableMPCforML/DBLP:conf/uss/LiuX024) |          $3N\ell^{2}$          |            $2N\ell$            |                 1                 |   Stochastic  |   SS  |
 |  N |  A (DM) | Escudero et al. [65](../../Bibliography/references.md#escudero2020improved) |  $\mathcal{O}(t^{2}\log\ell)$ | $\mathcal{O}(Nt^{2}\log\ell)$ | $\mathcal{O}(\log t\log\ell)$ |   Faithful    |   SS  |
-|  N |  A (DM) | MD-ML [189](../../Bibliography/references.md#md-ml/DBLP:conf/uss/YuanYZ0G024) |  $\mathcal{O}(t^{2}\log\ell)$ |       $N(\ell+\sigma)$       |                 1                 | Probabilistic |   SS  |
-|  N |  A (DM) | MD-SONIC [196](../../Bibliography/references.md#MD-SONIC/DBLP:journals/tifs/ZhangCDZHLC25) |  $\mathcal{O}(t^{2}\log\ell)$ |       $N(\ell+\sigma)$       |                 1                 | Probabilistic |   SS  |
+|  N |  A (DM) | MD-ML [191](../../Bibliography/references.md#md-ml/DBLP:conf/uss/YuanYZ0G024) |  $\mathcal{O}(t^{2}\log\ell)$ |       $N(\ell+\sigma)$       |                 1                 | Probabilistic |   SS  |
+|  N |  A (DM) | MD-SONIC [199](../../Bibliography/references.md#MD-SONIC/DBLP:journals/tifs/ZhangCDZHLC25) |  $\mathcal{O}(t^{2}\log\ell)$ |       $N(\ell+\sigma)$       |                 1                 | Probabilistic |   SS  |
 
 ---
 ## Related Tables & Navigation

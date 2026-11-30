@@ -82,7 +82,7 @@
 
 41. <a id="chen2020maliciously"></a>Chen, Hao and Kim, Miran and Razenshteyn, Ilya and Rotaru, Dragos and Song, Yongsoo and Wagh, Sameer. “Maliciously secure matrix multiplication with applications to private deep learning.” *ASIACRYPT* 2020.
 
-42. <a id="Mosformer/DBLP:journals/iacr/ChengXSFQSZ25"></a>Ke Cheng and Yuheng Xia and Anxiao Song and Jiaxuan Fu and Wenjie Qu and Yulong Shen and Jiaheng Zhang. “Mosformer: Maliciously Secure Three-Party Inference Framework for Large Transformers.” *{IACR} Cryptol. ePrint Arch.* 2025. URL: [https://eprint.iacr.org/2025/1510](https://eprint.iacr.org/2025/1510)
+42. <a id="Mosformer/DBLP:journals/iacr/ChengXSFQSZ25"></a>Ke Cheng and Yuheng Xia and Anxiao Song and Jiaxuan Fu and Wenjie Qu and Yulong Shen and Jiaheng Zhang. “Mosformer: Maliciously Secure Three-Party Inference Framework for Large Transformers.” *{ACM} {CCS}* 2025. URL: [https://eprint.iacr.org/2025/1510](https://eprint.iacr.org/2025/1510)
 
 43. <a id="APINT/DBLP:conf/iccad/ChoJH024"></a>Hyunjun Cho and Jaeho Jeon and Jaehoon Heo and Joo{-}Young Kim. “{APINT:} {A} Full-Stack Framework for Acceleration of Privacy-Preserving Inference of Transformers based on Garbled Circuits.” *Proceedings of the 43rd {IEEE/ACM} International Conference on Computer-Aided Design, {ICCAD} 2024, Newark Liberty International Airport Marriott, NJ, USA, October 27-31, 2024* 2024. DOI: [10.1145/3676536.3676786](https://doi.org/10.1145/3676536.3676786)
 
@@ -110,7 +110,7 @@
 
 55. <a id="ABY/DBLP:conf/ndss/Demmler0Z15"></a>Daniel Demmler and Thomas Schneider and Michael Zohner. “{ABY} - {A} Framework for Efficient Mixed-Protocol Secure Two-Party Computation.” *22nd Annual Network and Distributed System Security Symposium, {NDSS} 2015, San Diego, California, USA, February 8-11, 2015* 2015. URL: [https://www.ndss-symposium.org/ndss2015/aby---framework-efficient-mixed-protocol-secure-two-party-computation](https://www.ndss-symposium.org/ndss2015/aby---framework-efficient-mixed-protocol-secure-two-party-computation)
 
-56. <a id="desfontaines2019sok"></a>Damien Desfontaines and Bal{\'{a}}zs Pej{\'{o}}. “{SoK:} Differential Privacies.” *{PETS}* 2020.
+56. <a id="desfontaines2019sok"></a>Damien Desfontaines and Bal{\'{a}}zs Pej{\'{o}}. “{SoK:} Differential Privacies.” *PoPETS* 2020.
 
 57. <a id="DBLP:conf/ndss/DessoukyKS0ZZ17"></a>Ghada Dessouky and Farinaz Koushanfar and Ahmad{-}Reza Sadeghi and Thomas Schneider and Shaza Zeitouni and Michael Zohner. “Pushing the Communication Barrier in Secure Computation using Lookup Tables.” *24th Annual Network and Distributed System Security Symposium, {NDSS} 2017, San Diego, California, USA, February 26 - March 1, 2017* 2017. URL: [https://www.ndss-symposium.org/ndss2017/ndss-2017-programme/pushing-communication-barrier-secure-computation-using-lookup-tables/](https://www.ndss-symposium.org/ndss2017/ndss-2017-programme/pushing-communication-barrier-secure-computation-using-lookup-tables/)
 
@@ -124,7 +124,7 @@
 
 62. <a id="DBLP:series/ais/DuA01"></a>Wenliang Du and Mikhail J. Atallah. “Protocols for Secure Remote Database Access with Approximate Matching.” *E-Commerce Security and Privacy* 2001. DOI: [10.1007/978-1-4615-1467-1\_6](https://doi.org/10.1007/978-1-4615-1467-1\_6)
 
-63. <a id="duan2026echo"></a>Yufei Duan and Yun Li and Zhicong Huang and Cheng Hong and Tao Wei and Chao Zhang. "ECHO: Efficient Covertly-Secure Three-party Computation with Applications to Private Machine Learning." *Cryptology ePrint Archive, Paper 2026/216* 2026. URL: [https://eprint.iacr.org/2026/216](https://eprint.iacr.org/2026/216)
+63. <a id="duan2026echo"></a>Yufei Duan and Yun Li and Zhicong Huang and Cheng Hong and Tao Wei and Chao Zhang. "ECHO: Efficient Covertly-Secure Three-party Computation with Applications to Private Machine Learning." *{IEEE} Transactions on Information Forensics and Security* 2026. URL: [https://eprint.iacr.org/2026/216](https://eprint.iacr.org/2026/216)
 
 64. <a id="Brain/DBLP:conf/icits/EeriksonKOPP020"></a>Hendrik Eerikson and Marcel Keller and Claudio Orlandi and Pille Pullonen and Joonas Puura and Mark Simkin. “Use Your Brain! Arithmetic 3PC for Any Modulus with Active Security.” *1st Conference on Information-Theoretic Cryptography, {ITC} 2020, June 17-19, 2020, Boston, MA, {USA}* 2020. DOI: [10.4230/LIPICS.ITC.2020.5](https://doi.org/10.4230/LIPICS.ITC.2020.5)
 
@@ -148,7 +148,7 @@
 
 74. <a id="DBLP:conf/asiacrypt/GordonR018"></a>S. Dov Gordon and Samuel Ranellucci and Xiao Wang. “Secure Computation with Low Communication from Cross-Checking.” *Advances in Cryptology - {ASIACRYPT} 2018 - 24th International Conference on the Theory and Application of Cryptology and Information Security, Brisbane, QLD, Australia, December 2-6, 2018, Proceedings, Part {III}* 2018. DOI: [10.1007/978-3-030-03332-3\_3](https://doi.org/10.1007/978-3-030-03332-3\_3)
 
-75. <a id="Guo/DBLP:conf/uss/GuoPXPLH25"></a>Hao Guo and Liqiang Peng and Haiyang Xue and Li Peng and Weiran Liu and Zhe Liu and Lei Hu. “Improved Secure Two-party Computation from a Geometric Perspective.” *34rth {USENIX} Security Symposium, {USENIX} Security 2025, Seattle, WA, USA, August 13-15, 2025* 2025. URL: [https://www.usenix.org/conference/usenixsecurity25/presentation/guo-hao-improved](https://www.usenix.org/conference/usenixsecurity25/presentation/guo-hao-improved)
+75. <a id="Guo/DBLP:conf/uss/GuoPXPLH25"></a>Hao Guo and Liqiang Peng and Haiyang Xue and Li Peng and Weiran Liu and Zhe Liu and Lei Hu. “Improved Secure Two-party Computation from a Geometric Perspective.” *34th {USENIX} Security Symposium, {USENIX} Security 2025, Seattle, WA, USA, August 13-15, 2025* 2025. URL: [https://www.usenix.org/conference/usenixsecurity25/presentation/guo-hao-improved](https://www.usenix.org/conference/usenixsecurity25/presentation/guo-hao-improved)
 
 76. <a id="Shark/DBLP:conf/sp/GuptaC0K025"></a>Kanav Gupta and Nishanth Chandran and Divya Gupta and Jonathan Katz and Rahul Sharma. “{SHARK:} Actively Secure Inference Using Function Secret Sharing.” *{IEEE} Symposium on Security and Privacy, {SP} 2025, San Francisco, CA, USA, May 12-15, 2025* 2025. DOI: [10.1109/SP61157.2025.00175](https://doi.org/10.1109/SP61157.2025.00175)
 
@@ -164,7 +164,7 @@
 
 82. <a id="hpmpc/DBLP:journals/popets/HarthKitzerowSWYCA25"></a>Christopher Harth{-}Kitzerow and Ajith Suresh and Yongqin Wang and Hossein Yalame and Georg Carle and Murali Annavaram. “High-Throughput Secure Multiparty Computation with an Honest Majority in Various Network Settings.” *Proc. Priv. Enhancing Technol.* 2025. DOI: [10.56553/POPETS-2025-0015](https://doi.org/10.56553/POPETS-2025-0015)
 
-83. <a id="PIGEON/DBLP:journals/iacr/HarthKitzerowWRCA24"></a>Christopher Harth{-}Kitzerow and Yongqin Wang and Rachit Rajat and Georg Carle and Murali Annavaram. “{PIGEON:} {A} Framework for Private Inference of Neural Networks.” *Proc. Priv. Enhancing Technol.* 2025.
+83. <a id="PIGEON/DBLP:journals/iacr/HarthKitzerowWRCA24"></a>Christopher Harth{-}Kitzerow and Yongqin Wang and Rachit Rajat and Georg Carle and Murali Annavaram. “{PIGEON:} {A} High Throughput Framework for Private Inference of Neural Networks using Secure Multiparty Computation.” *Proc. Priv. Enhancing Technol.* 2025.
 
 84. <a id="he2024rhombus"></a>He, Jiaxing and Yang, Kang and Tang, Guofeng and Huang, Zhangjie and Lin, Li and Wei, Changzheng and Yan, Ying and Wang, Wei. “Rhombus: Fast Homomorphic Matrix-Vector Multiplication for Secure Two-Party Inference.” *CCS* 2024.
 
@@ -178,7 +178,7 @@
 
 89. <a id="COINN/DBLP:conf/ccs/HussainJSK21"></a>Siam Umar Hussain and Mojan Javaheripi and Mohammad Samragh and Farinaz Koushanfar. “{COINN:} Crypto/ML Codesign for Oblivious Inference via Neural Networks.” *{CCS} '21: 2021 {ACM} {SIGSAC} Conference on Computer and Communications Security, Virtual Event, Republic of Korea, November 15 - 19, 2021* 2021. DOI: [10.1145/3460120.3484797](https://doi.org/10.1145/3460120.3484797)
 
-90. <a id="Matchmaker/cryptoeprint:2025/424"></a>Neha Jawalkar and Nishanth Chandran and Divya Gupta and Rahul Sharma and Arkaprava Basu. “Matchmaker: Fast Secure Inference across Deployment Scenarios.” 2025. URL: [https://eprint.iacr.org/2025/424](https://eprint.iacr.org/2025/424)
+90. <a id="Matchmaker/cryptoeprint:2025/424"></a>Neha Jawalkar and Nishanth Chandran and Divya Gupta and Rahul Sharma and Arkaprava Basu. “Matchmaker: Fast Secure Inference across Deployment Scenarios.” *{IACR} Cryptol. ePrint Arch.* 2025. URL: [https://eprint.iacr.org/2025/424](https://eprint.iacr.org/2025/424)
 
 91. <a id="Orca/DBLP:conf/sp/JawalkarGBCGS24"></a>Neha Jawalkar and Kanav Gupta and Arkaprava Basu and Nishanth Chandran and Divya Gupta and Rahul Sharma. “Orca: FSS-based Secure Training and Inference with GPUs.” *{IEEE} Symposium on Security and Privacy, {SP} 2024, San Francisco, CA, USA, May 19-23, 2024* 2024. DOI: [10.1109/SP54263.2024.00063](https://doi.org/10.1109/SP54263.2024.00063)
 
@@ -212,7 +212,7 @@
 
 106. <a id="Muse/DBLP:conf/uss/LehmkuhlMSP21"></a>Ryan Lehmkuhl and Pratyush Mishra and Akshayaram Srinivasan and Raluca Ada Popa. “Muse: Secure Inference Resilient to Malicious Clients.” *30th {USENIX} Security Symposium, {USENIX} Security 2021, August 11-13, 2021* 2021. URL: [https://www.usenix.org/conference/usenixsecurity21/presentation/lehmkuhl](https://www.usenix.org/conference/usenixsecurity21/presentation/lehmkuhl)
 
-107. <a id="MPCFORMER/DBLP:conf/iclr/LiWSGXZ23"></a>Dacheng Li and Hongyi Wang and Rulin Shao and Han Guo and Eric P. Xing and Hao Zhang. “{MPCFORMER:} Fast, Performant and Provate Transformer Inference with {MPC}.” *The Eleventh International Conference on Learning Representations, {ICLR} 2023, Kigali, Rwanda, May 1-5, 2023* 2023. URL: [https://openreview.net/pdf?id=CWmvjOEhgH-](https://openreview.net/pdf?id=CWmvjOEhgH-)
+107. <a id="MPCFORMER/DBLP:conf/iclr/LiWSGXZ23"></a>Dacheng Li and Hongyi Wang and Rulin Shao and Han Guo and Eric P. Xing and Hao Zhang. “{MPCFORMER:} Fast, Performant and Private Transformer Inference with {MPC}.” *The Eleventh International Conference on Learning Representations, {ICLR} 2023, Kigali, Rwanda, May 1-5, 2023* 2023. URL: [https://openreview.net/pdf?id=CWmvjOEhgH-](https://openreview.net/pdf?id=CWmvjOEhgH-)
 
 108. <a id="PrivPy/DBLP:conf/kdd/LiX19"></a>Yi Li and Wei Xu. “PrivPy: General and Scalable Privacy-Preserving Data Mining.” *Proceedings of the 25th {ACM} {SIGKDD} International Conference on Knowledge Discovery {\&} Data Mining, {KDD} 2019, Anchorage, AK, USA, August 4-8, 2019* 2019. DOI: [10.1145/3292500.3330920](https://doi.org/10.1145/3292500.3330920)
 
@@ -230,15 +230,15 @@
 
 115. <a id="MLFormer/DBLP:journals/jce/LiuLCDZLCK25"></a>Siqi Liu and Zhusen Liu and Donglong Chen and Wangchen Dai and Lu Zhou and Zhe Liu and Ray C. C. Cheung and {\c{C}}etin Kaya Ko{\c{c}}. “MLFormer: a high performance {MPC} linear inference framework for transformers.” *J. Cryptogr. Eng.* 2025. DOI: [10.1007/S13389-024-00365-1](https://doi.org/10.1007/S13389-024-00365-1)
 
-116. <a id="MediSC/DBLP:conf/esorics/LiuZYY21"></a>Xiaoning Liu and Yifeng Zheng and Xingliang Yuan and Xun Yi. “[inline-graphic not available: see fulltext] : Towards Secure and Lightweight Deep Learning as a Medical Diagnostic Service.” *Computer Security - {ESORICS} 2021 - 26th European Symposium on Research in Computer Security, Darmstadt, Germany, October 4-8, 2021, Proceedings, Part {I}* 2021. DOI: [10.1007/978-3-030-88418-5\_25](https://doi.org/10.1007/978-3-030-88418-5\_25)
+116. <a id="MediSC/DBLP:conf/esorics/LiuZYY21"></a>Xiaoning Liu and Yifeng Zheng and Xingliang Yuan and Xun Yi. “MediSC: Towards Secure and Lightweight Deep Learning as a Medical Diagnostic Service.” *Computer Security - {ESORICS} 2021 - 26th European Symposium on Research in Computer Security, Darmstadt, Germany, October 4-8, 2021, Proceedings, Part {I}* 2021. DOI: [10.1007/978-3-030-88418-5\_25](https://doi.org/10.1007/978-3-030-88418-5\_25)
 
 117. <a id="SONIC/DBLP:journals/tdsc/LiuZYY23"></a>Xiaoning Liu and Yifeng Zheng and Xingliang Yuan and Xun Yi. “Securely Outsourcing Neural Network Inference to the Cloud With Lightweight Techniques.” *{IEEE} Trans. Dependable Secur. Comput.* 2023. DOI: [10.1109/TDSC.2022.3141391](https://doi.org/10.1109/TDSC.2022.3141391)
 
-118. <a id="DBLP:journals/access/LiuXWZXYV21"></a>Ximeng Liu and Lehui Xie and Yaopeng Wang and Jian Zou and Jinbo Xiong and Zuobin Ying and Athanasios V. Vasilakos. “Privacy and Security Issues in Deep Learning: {A} Survey.” *{IEEE} Access* 2020. DOI: [10.1109/ACCESS.2020.3045078](https://doi.org/10.1109/ACCESS.2020.3045078)
+118. <a id="DBLP:journals/access/LiuXWZXYV21"></a>Ximeng Liu and Lehui Xie and Yaopeng Wang and Jian Zou and Jinbo Xiong and Zuobin Ying and Athanasios V. Vasilakos. “Privacy and Security Issues in Deep Learning: {A} Survey.” *{IEEE} Access* 2021. DOI: [10.1109/ACCESS.2020.3045078](https://doi.org/10.1109/ACCESS.2020.3045078)
 
 119. <a id="Cavern/sp/YZF26"></a>Yang Liu and Liang Feng Zhang. "Cavern: Efficient Honest-Majority Maliciously Secure $(2+1)$-PC for $\mathbb{Z}_{2^n}$ via DPFs." *{SP}* 2026.
 
-120. <a id="LuZLZR/cryptoeprint:2023/1890"></a>Tianpei Lu and Bingsheng Zhang and Lichun Li and Yuzhou Zhao and Kui Ren. “Lightning Fast Secure Comparison for {3PC} {PPML}.” 2023. URL: [https://eprint.iacr.org/2023/1890](https://eprint.iacr.org/2023/1890)
+120. <a id="LuZLZR/cryptoeprint:2023/1890"></a>Tianpei Lu and Bingsheng Zhang and Lichun Li and Yuzhou Zhao and Kui Ren. “Lightning Fast Secure Comparison for {3PC} {PPML}.” *{IACR} Cryptol. ePrint Arch.* 2023. URL: [https://eprint.iacr.org/2023/1890](https://eprint.iacr.org/2023/1890)
 
 121. <a id="BumbleBee/DBLP:conf/ndss/LuHGL000WC25"></a>Wen{-}jie Lu and Zhicong Huang and Zhen Gu and Jingyu Li and Jian Liu and Cheng Hong and Kui Ren and Tao Wei and Wenguang Chen. “BumbleBee: Secure Two-party Inference Framework for Large Transformers.” *32nd Annual Network and Distributed System Security Symposium, {NDSS} 2025, San Diego, California, USA, February 24-28, 2025* 2025. URL: [https://www.ndss-symposium.org/ndss-paper/bumblebee-secure-two-party-inference-framework-for-large-transformers/](https://www.ndss-symposium.org/ndss-paper/bumblebee-secure-two-party-inference-framework-for-large-transformers/)
 
@@ -306,7 +306,7 @@
 
 153. <a id="RSA78"></a>Ronald L. Rivest and Adi Shamir and Leonard M. Adleman. “A Method for Obtaining Digital Signatures and Public-Key Cryptosystems.” *Commun. ACM* 1978.
 
-154. <a id="rivinius2023convolutions"></a>Rivinius, Marc and Reisert, Pascal and Hasler, Sebastian and K{\"u}sters, Ralf. “Convolutions in overdrive: maliciously secure convolutions for MPC.” *PETS* 2023.
+154. <a id="rivinius2023convolutions"></a>Rivinius, Marc and Reisert, Pascal and Hasler, Sebastian and K{\"u}sters, Ralf. “Convolutions in overdrive: maliciously secure convolutions for MPC.” *PoPETS* 2023.
 
 155. <a id="Deepsecure/DBLP:conf/dac/RouhaniRK18"></a>Bita Darvish Rouhani and M. Sadegh Riazi and Farinaz Koushanfar. “Deepsecure: scalable provably-secure deep learning.” *Proceedings of the 55th Annual Design Automation Conference, {DAC} 2018, San Francisco, CA, USA, June 24-29, 2018* 2018. DOI: [10.1145/3195970.3196023](https://doi.org/10.1145/3195970.3196023)
 
@@ -342,7 +342,7 @@
 
 171. <a id="touvron2023llama"></a>Touvron, Hugo and Martin, Louis and Stone, Kevin and Albert, Peter and Almahairi, Amjad and Babaei, Yasmine and Bashlykov, Nikolay and Batra, Soumya and Bhargava, Prajjwal and Bhosale, Shruti and others. “Llama 2: Open foundation and fine-tuned chat models.” *arXiv preprint arXiv:2307.09288* 2023.
 
-172. <a id="Fission/DBLP:journals/iacr/UgurbilMSCVS25"></a>Mehmet Ugurbil and Dimitris Mouris and Manuel B. Santos and Jos{\'{e}} Cabrero{-}Holgueras and Miguel de Vega and Shubho Sengupta. “Fission: Distributed Privacy-Preserving Large Language Model Inference.” *{IACR} Cryptol. ePrint Arch.* 2025. URL: [https://eprint.iacr.org/2025/653](https://eprint.iacr.org/2025/653)
+172. <a id="Fission/DBLP:journals/iacr/UgurbilMSCVS25"></a>Mehmet Ugurbil and Dimitris Mouris and Manuel B. Santos and Jos{\'{e}} Cabrero{-}Holgueras and Miguel de Vega and Shubho Sengupta. “Fission: Distributed Privacy-Preserving Large Language Model Inference.” *{IEEE} {CNS}* 2025. URL: [https://eprint.iacr.org/2025/653](https://eprint.iacr.org/2025/653)
 
 173. <a id="Cecilia/DBLP:journals/corr/abs-2202-03023"></a>Ali Burak {\"{U}}nal and Mete Akg{\"{u}}n and Nico Pfeifer. “{CECILIA:} Comprehensive Secure Machine Learning Framework.” *CoRR* 2022. URL: [https://arxiv.org/abs/2202.03023](https://arxiv.org/abs/2202.03023)
 
@@ -354,58 +354,64 @@
 
 177. <a id="Falcon/DBLP:journals/popets/WaghTBKMR21"></a>Sameer Wagh and Shruti Tople and Fabrice Benhamouda and Eyal Kushilevitz and Prateek Mittal and Tal Rabin. “Falcon: Honest-Majority Maliciously Secure Framework for Private Deep Learning.” *Proc. Priv. Enhancing Technol.* 2021. DOI: [10.2478/popets-2021-0011](https://doi.org/10.2478/popets-2021-0011)
 
-178. <a id="Piranha/DBLP:conf/uss/WatsonWP22"></a>Jean{-}Luc Watson and Sameer Wagh and Raluca Ada Popa. “Piranha: {A} {GPU} Platform for Secure Computation.” *31st {USENIX} Security Symposium, {USENIX} Security 2022, Boston, MA, USA, August 10-12, 2022* 2022. URL: [https://www.usenix.org/conference/usenixsecurity22/presentation/watson](https://www.usenix.org/conference/usenixsecurity22/presentation/watson)
+178. <a id="wang2026coprinet"></a>Fengwei Wang and Xiangyu Bai and Hui Zhu and Jiaqi Zhao and Wei Xu and Songnian Zhang and Yandong Zheng. “{CoPriNet:} Communication-Efficient and Private Convolutional Neural Network Inference with Two-Party {MPC}.” *{IEEE} Transactions on Dependable and Secure Computing* 2026.
 
-179. <a id="dFSS/DBLP:conf/ndss/Xing0HCHL25"></a>Pengzhi Xing and Hongwei Li and Meng Hao and Hanxiao Chen and Jia Hu and Dongxiao Liu. “Distributed Function Secret Sharing and Applications.” *32nd Annual Network and Distributed System Security Symposium, {NDSS} 2025, San Diego, California, USA, February 24-28, 2025* 2025. URL: [https://www.ndss-symposium.org/ndss-paper/distributed-function-secret-sharing-and-applications/](https://www.ndss-symposium.org/ndss-paper/distributed-function-secret-sharing-and-applications/)
+179. <a id="Piranha/DBLP:conf/uss/WatsonWP22"></a>Jean{-}Luc Watson and Sameer Wagh and Raluca Ada Popa. “Piranha: {A} {GPU} Platform for Secure Computation.” *31st {USENIX} Security Symposium, {USENIX} Security 2022, Boston, MA, USA, August 10-12, 2022* 2022. URL: [https://www.usenix.org/conference/usenixsecurity22/presentation/watson](https://www.usenix.org/conference/usenixsecurity22/presentation/watson)
 
-180. <a id="Simc2/DBLP:journals/tdsc/XuHZXNHLD24"></a>Guowen Xu and Xingshuo Han and Tianwei Zhang and Shengmin Xu and Jianting Ning and Xinyi Huang and Hongwei Li and Robert H. Deng. “{SIMC} 2.0: Improved Secure {ML} Inference Against Malicious Clients.” *{IEEE} Trans. Dependable Secur. Comput.* 2024. DOI: [10.1109/TDSC.2023.3288557](https://doi.org/10.1109/TDSC.2023.3288557)
+180. <a id="dFSS/DBLP:conf/ndss/Xing0HCHL25"></a>Pengzhi Xing and Hongwei Li and Meng Hao and Hanxiao Chen and Jia Hu and Dongxiao Liu. “Distributed Function Secret Sharing and Applications.” *32nd Annual Network and Distributed System Security Symposium, {NDSS} 2025, San Diego, California, USA, February 24-28, 2025* 2025. URL: [https://www.ndss-symposium.org/ndss-paper/distributed-function-secret-sharing-and-applications/](https://www.ndss-symposium.org/ndss-paper/distributed-function-secret-sharing-and-applications/)
 
-181. <a id="BLB2025"></a>Xu, Tianshi and Lu, Wen-jie and Yu, Jiangrui and Chen, Yi and Lin, Chenqi and Wang, Runsheng and Li, Meng. “Breaking the Layer Barrier: Remodeling Private Transformer Inference with Hybrid CKKS and MPC.” *USENIX Security* 2025.
+181. <a id="Simc2/DBLP:journals/tdsc/XuHZXNHLD24"></a>Guowen Xu and Xingshuo Han and Tianwei Zhang and Shengmin Xu and Jianting Ning and Xinyi Huang and Hongwei Li and Robert H. Deng. “{SIMC} 2.0: Improved Secure {ML} Inference Against Malicious Clients.” *{IEEE} Trans. Dependable Secur. Comput.* 2024. DOI: [10.1109/TDSC.2023.3288557](https://doi.org/10.1109/TDSC.2023.3288557)
 
-182. <a id="Comet/DBLP:journals/corr/abs-2405-17485"></a>Xiangrui Xu and Qiao Zhang and Rui Ning and Chunsheng Xin and Hongyi Wu. “Comet: {A} Communication-efficient and Performant Approximation for Private Transformer Inference.” *CoRR* 2024. DOI: [10.48550/ARXIV.2405.17485](https://doi.org/10.48550/ARXIV.2405.17485)
+182. <a id="BLB2025"></a>Xu, Tianshi and Lu, Wen-jie and Yu, Jiangrui and Chen, Yi and Lin, Chenqi and Wang, Runsheng and Li, Meng. “Breaking the Layer Barrier: Remodeling Private Transformer Inference with Hybrid CKKS and MPC.” *USENIX Security* 2025.
 
-183. <a id="FSSNN/ProvSec24/10.1007/978-981-96-0957-4_8"></a>Yang, Peng and Jiang, Zoe Lin and Gao, Shiqi and Wang, Hongxiao and Zhou, Jun and Jin, Yangyiye and Yiu, Siu-Ming and Fang, Junbin. “Communication-Efficient Secure Neural Network via Key-Reduced Distributed Comparison Function.” *Provable and Practical Security: 18th International Conference, ProvSec 2024, Gold Coast, QLD, Australia, September 25–27, 2024, Proceedings, Part II* 2025. DOI: [10.1007/978-981-96-0957-4_8](https://doi.org/10.1007/978-981-96-0957-4_8)
+183. <a id="Comet/DBLP:journals/corr/abs-2405-17485"></a>Xiangrui Xu and Qiao Zhang and Rui Ning and Chunsheng Xin and Hongyi Wu. “Comet: {A} Communication-efficient and Performant Approximation for Private Transformer Inference.” *CoRR* 2024. DOI: [10.48550/ARXIV.2405.17485](https://doi.org/10.48550/ARXIV.2405.17485)
 
-184. <a id="DBLP:conf/ml4cs/Yang20"></a>Ruidi Yang. “Survey on Privacy-Preserving Machine Learning Protocols.” *Machine Learning for Cyber Security - Third International Conference, {ML4CS} 2020, Guangzhou, China, October 8-10, 2020, Proceedings, Part {I}* 2020. DOI: [10.1007/978-3-030-62223-7\_36](https://doi.org/10.1007/978-3-030-62223-7\_36)
+184. <a id="FSSNN/ProvSec24/10.1007/978-981-96-0957-4_8"></a>Yang, Peng and Jiang, Zoe Lin and Gao, Shiqi and Wang, Hongxiao and Zhou, Jun and Jin, Yangyiye and Yiu, Siu-Ming and Fang, Junbin. “Communication-Efficient Secure Neural Network via Key-Reduced Distributed Comparison Function.” *Provable and Practical Security: 18th International Conference, ProvSec 2024, Gold Coast, QLD, Australia, September 25–27, 2024, Proceedings, Part II* 2025. DOI: [10.1007/978-981-96-0957-4_8](https://doi.org/10.1007/978-981-96-0957-4_8)
 
-185. <a id="Fregata/DBLP:journals/tifs/YangCLHHJBD24"></a>Xuanang Yang and Jing Chen and Yuqing Li and Kun He and Xiaojie Huang and Zikuan Jiang and Hao Bai and Ruiying Du. “Fregata: Fast Private Inference With Unified Secure Two-Party Protocols.” *{IEEE} Trans. Inf. Forensics Secur.* 2024. DOI: [10.1109/TIFS.2024.3444327](https://doi.org/10.1109/TIFS.2024.3444327)
+185. <a id="DBLP:conf/ml4cs/Yang20"></a>Ruidi Yang. “Survey on Privacy-Preserving Machine Learning Protocols.” *Machine Learning for Cyber Security - Third International Conference, {ML4CS} 2020, Guangzhou, China, October 8-10, 2020, Proceedings, Part {I}* 2020. DOI: [10.1007/978-3-030-62223-7\_36](https://doi.org/10.1007/978-3-030-62223-7\_36)
 
-186. <a id="DBLP:conf/focs/Yao82b"></a>Andrew Chi{-}Chih Yao. “Protocols for Secure Computations (Extended Abstract).” *23rd Annual Symposium on Foundations of Computer Science, Chicago, Illinois, USA, 3-5 November 1982* 1982. DOI: [10.1109/SFCS.1982.38](https://doi.org/10.1109/SFCS.1982.38)
+186. <a id="Fregata/DBLP:journals/tifs/YangCLHHJBD24"></a>Xuanang Yang and Jing Chen and Yuqing Li and Kun He and Xiaojie Huang and Zikuan Jiang and Hao Bai and Ruiying Du. “Fregata: Fast Private Inference With Unified Secure Two-Party Protocols.” *{IEEE} Trans. Inf. Forensics Secur.* 2024. DOI: [10.1109/TIFS.2024.3444327](https://doi.org/10.1109/TIFS.2024.3444327)
 
-187. <a id="Yao1986"></a>Yao, Andrew Chi-Chih. “How to Generate and Exchange Secrets.” *FOCS'86* 1986. DOI: [10.1109/SFCS.1986.25](https://doi.org/10.1109/SFCS.1986.25)
+187. <a id="DBLP:conf/focs/Yao82b"></a>Andrew Chi{-}Chih Yao. “Protocols for Secure Computations (Extended Abstract).” *23rd Annual Symposium on Foundations of Computer Science, Chicago, Illinois, USA, 3-5 November 1982* 1982. DOI: [10.1109/SFCS.1982.38](https://doi.org/10.1109/SFCS.1982.38)
 
-188. <a id="PriFFT/DBLP:journals/corr/abs-2503-03146"></a>Zhichao You and Xuewen Dong and Ke Cheng and Xutong Mu and Jiaxuan Fu and Shiyang Ma and Qiang Qu and Yulong Shen. “PriFFT: Privacy-preserving Federated Fine-tuning of Large Language Models via Function Secret Sharing.” *{IEEE} Trans. Dependable Secur. Comput.* 2026.
+188. <a id="Yao1986"></a>Yao, Andrew Chi-Chih. “How to Generate and Exchange Secrets.” *FOCS'86* 1986. DOI: [10.1109/SFCS.1986.25](https://doi.org/10.1109/SFCS.1986.25)
 
-189. <a id="md-ml/DBLP:conf/uss/YuanYZ0G024"></a>Boshi Yuan and Shixuan Yang and Yongxiang Zhang and Ning Ding and Dawu Gu and Shi{-}Feng Sun. “{MD-ML:} Super Fast Privacy-Preserving Machine Learning for Malicious Security with a Dishonest Majority.” *33rd {USENIX} Security Symposium, {USENIX} Security 2024, Philadelphia, PA, USA, August 14-16, 2024* 2024. URL: [https://www.usenix.org/conference/usenixsecurity24/presentation/yuan](https://www.usenix.org/conference/usenixsecurity24/presentation/yuan)
+189. <a id="PriFFT/DBLP:journals/corr/abs-2503-03146"></a>Zhichao You and Xuewen Dong and Ke Cheng and Xutong Mu and Jiaxuan Fu and Shiyang Ma and Qiang Qu and Yulong Shen. “PriFFT: Privacy-preserving Federated Fine-tuning of Large Language Models via Function Secret Sharing.” *{IEEE} Trans. Dependable Secur. Comput.* 2026.
 
-190. <a id="DBLP:conf/ih/ZbudilaAP25"></a>Martin Zbudila and Aysajan Abidin and Bart Preneel. “Exploring Adversarial Attacks on the MaSTer Truncation Protocol.” *IH{\&}MMSEC 2025* 2025.
+190. <a id="yuan2026maliciously"></a>Boshi Yuan and Ning Ding and Tianyi Ma and Shi-Feng Sun and Dawu Gu. “Maliciously Secure and Scalable Privacy-Preserving Machine Learning with an Honest Majority.” *{IEEE} Transactions on Dependable and Secure Computing* 2026.
 
-191. <a id="Master/DBLP:conf/cans/ZbudilaPAP24"></a>Martin Zbudila and Erik Pohle and Aysajan Abidin and Bart Preneel. “MaSTer: Maliciously Secure Truncation for Replicated Secret Sharing Without Pre-processing.” *Cryptology and Network Security - 23rd International Conference, {CANS} 2024, Cambridge, UK, September 24-27, 2024, Proceedings, Part {I}* 2024. DOI: [10.1007/978-981-97-8013-6\_3](https://doi.org/10.1007/978-981-97-8013-6\_3)
+191. <a id="md-ml/DBLP:conf/uss/YuanYZ0G024"></a>Boshi Yuan and Shixuan Yang and Yongxiang Zhang and Ning Ding and Dawu Gu and Shi{-}Feng Sun. “{MD-ML:} Super Fast Privacy-Preserving Machine Learning for Malicious Security with a Dishonest Majority.” *33rd {USENIX} Security Symposium, {USENIX} Security 2024, Philadelphia, PA, USA, August 14-16, 2024* 2024. URL: [https://www.usenix.org/conference/usenixsecurity24/presentation/yuan](https://www.usenix.org/conference/usenixsecurity24/presentation/yuan)
 
-192. <a id="DBLP:conf/iccv/ZengL0TLTWH23"></a>Zeng, Wenxuan and Li, Meng and Xiong, Wenjie and Tong, Tong and Lu, Wen-jie and Tan, Jin and Wang, Runsheng and Huang, Ru. “Mpcvit: Searching for accurate and efficient mpc-friendly vision transformer with heterogeneous attention.” *Proceedings of the IEEE/CVF International Conference on Computer Vision* 2023.
+192. <a id="DBLP:conf/ih/ZbudilaAP25"></a>Martin Zbudila and Aysajan Abidin and Bart Preneel. “Exploring Adversarial Attacks on the MaSTer Truncation Protocol.” *IH{\&}MMSEC 2025* 2025.
 
-193. <a id="zeng2025towards"></a>Wenxuan Zeng and Tianshi Xu and Yi Chen and Yifan Zhou and Mingzhe Zhang and Jin Tan and Cheng Hong and Meng Li. “Towards Efficient Privacy-Preserving Machine Learning: A Systematic Review from Protocol, Model, and System Perspectives.” *CoRR* 2025.
+193. <a id="Master/DBLP:conf/cans/ZbudilaPAP24"></a>Martin Zbudila and Erik Pohle and Aysajan Abidin and Bart Preneel. “MaSTer: Maliciously Secure Truncation for Replicated Secret Sharing Without Pre-processing.” *Cryptology and Network Security - 23rd International Conference, {CANS} 2024, Cambridge, UK, September 24-27, 2024, Proceedings, Part {I}* 2024. DOI: [10.1007/978-981-97-8013-6\_3](https://doi.org/10.1007/978-981-97-8013-6\_3)
 
-194. <a id="GALA/DBLP:conf/ndss/ZhangXW21"></a>Qiao Zhang and Chunsheng Xin and Hongyi Wu. “{GALA:} Greedy ComputAtion for Linear Algebra in Privacy-Preserved Neural Networks.” *28th Annual Network and Distributed System Security Symposium, {NDSS} 2021, virtually, February 21-25, 2021* 2021. URL: [https://www.ndss-symposium.org/ndss-paper/gala-greedy-computation-for-linear-algebra-in-privacy-preserved-neural-networks/](https://www.ndss-symposium.org/ndss-paper/gala-greedy-computation-for-linear-algebra-in-privacy-preserved-neural-networks/)
+194. <a id="LightSharkDBLP:journals/iacr/ZengFHL26"></a>Chenkai Zeng and Qi Feng and Debiao He and Min Luo. “{LightShark:} Actively Secure Machine-Learning Inference Based on Lightweight Authenticated Distributed Comparison Function.” *{IACR} Cryptol. ePrint Arch.* 2026.
 
-195. <a id="ZhangXW21/9352960"></a>Zhang, Qiao and Xin, Chunsheng and Wu, Hongyi. “Privacy-Preserving Deep Learning Based on Multiparty Secure Computation: A Survey.” *IEEE Internet of Things Journal* 2021. DOI: [10.1109/JIOT.2021.3058638](https://doi.org/10.1109/JIOT.2021.3058638)
+195. <a id="DBLP:conf/iccv/ZengL0TLTWH23"></a>Zeng, Wenxuan and Li, Meng and Xiong, Wenjie and Tong, Tong and Lu, Wen-jie and Tan, Jin and Wang, Runsheng and Huang, Ru. “Mpcvit: Searching for accurate and efficient mpc-friendly vision transformer with heterogeneous attention.” *Proceedings of the IEEE/CVF International Conference on Computer Vision* 2023.
 
-196. <a id="MD-SONIC/DBLP:journals/tifs/ZhangCDZHLC25"></a>Yansong Zhang and Xiaojun Chen and Ye Dong and Qinghui Zhang and Rui Hou and Qiang Liu and Xudong Chen. “{MD-SONIC:} Maliciously-Secure Outsourcing Neural Network Inference With Reduced Online Communication.” *{IEEE} Trans. Inf. Forensics Secur.* 2025. DOI: [10.1109/TIFS.2025.3550834](https://doi.org/10.1109/TIFS.2025.3550834)
+196. <a id="zeng2025towards"></a>Wenxuan Zeng and Tianshi Xu and Yi Chen and Yifan Zhou and Mingzhe Zhang and Jin Tan and Cheng Hong and Meng Li. “Towards Efficient Privacy-Preserving Machine Learning: A Systematic Review from Protocol, Model, and System Perspectives.” *CoRR* 2025.
 
-197. <a id="Helix/DBLP:journals/iacr/ZhangCZDC25"></a>Yansong Zhang and Xiaojun Chen and Qinghui Zhang and Ye Dong and Xudong Chen. “Helix: Scalable Multi-Party Machine Learning Inference against Malicious Adversaries.” *{IACR} Cryptol. ePrint Arch.* 2025. URL: [https://eprint.iacr.org/2025/347](https://eprint.iacr.org/2025/347)
+197. <a id="GALA/DBLP:conf/ndss/ZhangXW21"></a>Qiao Zhang and Chunsheng Xin and Hongyi Wu. “{GALA:} Greedy ComputAtion for Linear Algebra in Privacy-Preserved Neural Networks.” *28th Annual Network and Distributed System Security Symposium, {NDSS} 2021, virtually, February 21-25, 2021* 2021. URL: [https://www.ndss-symposium.org/ndss-paper/gala-greedy-computation-for-linear-algebra-in-privacy-preserved-neural-networks/](https://www.ndss-symposium.org/ndss-paper/gala-greedy-computation-for-linear-algebra-in-privacy-preserved-neural-networks/)
 
-198. <a id="PermLLM/DBLP:journals/corr/abs-2405-18744"></a>Fei Zheng and Chaochao Chen and Zhongxuan Han and Xiaolin Zheng. “PermLLM: Private Inference of Large Language Models within 3 Seconds under {WAN}.” *CoRR* 2024. DOI: [10.48550/ARXIV.2405.18744](https://doi.org/10.48550/ARXIV.2405.18744)
+198. <a id="ZhangXW21/9352960"></a>Zhang, Qiao and Xin, Chunsheng and Wu, Hongyi. “Privacy-Preserving Deep Learning Based on Multiparty Secure Computation: A Survey.” *IEEE Internet of Things Journal* 2021. DOI: [10.1109/JIOT.2021.3058638](https://doi.org/10.1109/JIOT.2021.3058638)
 
-199. <a id="Primer/DBLP:conf/dac/ZhengLJ23"></a>Mengxin Zheng and Qian Lou and Lei Jiang. “Primer: Fast Private Transformer Inference on Encrypted Data.” *60th {ACM/IEEE} Design Automation Conference, {DAC} 2023, San Francisco, CA, USA, July 9-13, 2023* 2023. DOI: [10.1109/DAC56929.2023.10247719](https://doi.org/10.1109/DAC56929.2023.10247719)
+199. <a id="MD-SONIC/DBLP:journals/tifs/ZhangCDZHLC25"></a>Yansong Zhang and Xiaojun Chen and Ye Dong and Qinghui Zhang and Rui Hou and Qiang Liu and Xudong Chen. “{MD-SONIC:} Maliciously-Secure Outsourcing Neural Network Inference With Reduced Online Communication.” *{IEEE} Trans. Inf. Forensics Secur.* 2025. DOI: [10.1109/TIFS.2025.3550834](https://doi.org/10.1109/TIFS.2025.3550834)
 
-200. <a id="SecureSoftmax/DBLP:conf/acsac/0021ZCPTLY23"></a>Yu Zheng and Qizhi Zhang and Sherman S. M. Chow and Yuxiang Peng and Sijun Tan and Lichun Li and Shan Yin. “Secure Softmax/Sigmoid for Machine-learning Computation.” *Annual Computer Security Applications Conference, {ACSAC} 2023, Austin, TX, USA, December 4-8, 2023* 2023. DOI: [10.1145/3627106.3627175](https://doi.org/10.1145/3627106.3627175)
+200. <a id="Helix/DBLP:journals/iacr/ZhangCZDC25"></a>Yansong Zhang and Xiaojun Chen and Qinghui Zhang and Ye Dong and Xudong Chen. “Helix: Scalable Multi-Party Machine Learning Inference against Malicious Adversaries.” *{IACR} Cryptol. ePrint Arch.* 2025. URL: [https://eprint.iacr.org/2025/347](https://eprint.iacr.org/2025/347)
 
-201. <a id="zhou2026scalable"></a>Hengcheng Zhou. "Scalable Privacy-Preserving Neural Network Training over $\mathbb{Z}_{2^k}$ via RMFE-Based Packing and Mixed-Circuit Computation." *AAAI* 2026.
+201. <a id="PermLLM/DBLP:journals/corr/abs-2405-18744"></a>Fei Zheng and Chaochao Chen and Zhongxuan Han and Xiaolin Zheng. “PermLLM: Private Inference of Large Language Models within 3 Seconds under {WAN}.” *CoRR* 2024. DOI: [10.48550/ARXIV.2405.18744](https://doi.org/10.48550/ARXIV.2405.18744)
 
-202. <a id="DBLP:journals/access/ZhouTPAFL24"></a>Ian Zhou and Farzad Tofigh and Massimo Piccardi and Mehran Abolhasan and Daniel Robert Franklin and Justin Lipman. “Secure Multi-Party Computation for Machine Learning: {A} Survey.” *{IEEE} Access* 2024. DOI: [10.1109/ACCESS.2024.3388992](https://doi.org/10.1109/ACCESS.2024.3388992)
+202. <a id="Primer/DBLP:conf/dac/ZhengLJ23"></a>Mengxin Zheng and Qian Lou and Lei Jiang. “Primer: Fast Private Transformer Inference on Encrypted Data.” *60th {ACM/IEEE} Design Automation Conference, {DAC} 2023, San Francisco, CA, USA, July 9-13, 2023* 2023. DOI: [10.1109/DAC56929.2023.10247719](https://doi.org/10.1109/DAC56929.2023.10247719)
 
-203. <a id="Bicoptor/DBLP:conf/sp/ZhouWCSY23"></a>Lijing Zhou and Ziyu Wang and Hongrui Cui and Qingrui Song and Yu Yu. “Bicoptor: Two-round Secure Three-party Non-linear Computation without Preprocessing for Privacy-preserving Machine Learning.” *44th {IEEE} Symposium on Security and Privacy, {SP} 2023, San Francisco, CA, USA, May 21-25, 2023* 2023. DOI: [10.1109/SP46215.2023.10179449](https://doi.org/10.1109/SP46215.2023.10179449)
+203. <a id="SecureSoftmax/DBLP:conf/acsac/0021ZCPTLY23"></a>Yu Zheng and Qizhi Zhang and Sherman S. M. Chow and Yuxiang Peng and Sijun Tan and Lichun Li and Shan Yin. “Secure Softmax/Sigmoid for Machine-learning Computation.” *Annual Computer Security Applications Conference, {ACSAC} 2023, Austin, TX, USA, December 4-8, 2023* 2023. DOI: [10.1145/3627106.3627175](https://doi.org/10.1145/3627106.3627175)
 
-204. <a id="Bicoptor2/DBLP:conf/aaai/ZhouZWLSZC025"></a>Lijing Zhou and Bingsheng Zhang and Ziyu Wang and Tianpei Lu and Qingrui Song and Su Zhang and Hongrui Cui and Yu Yu. “On Probabilistic Truncation in Privacy-preserving Machine Learning.” *{AAAI}* 2025.
+204. <a id="zhou2026scalable"></a>Hengcheng Zhou. "Scalable Privacy-Preserving Neural Network Training over $\mathbb{Z}_{2^k}$ via RMFE-Based Packing and Mixed-Circuit Computation." *AAAI* 2026.
 
-205. <a id="DBLP:conf/icics/ZouXZ23"></a>Huan Zou and Yuting Xiao and Rui Zhang. “Semi-Honest 2-Party Faithful Truncation from Two-Bit Extraction.” *ICICS* 2023.
+205. <a id="DBLP:journals/access/ZhouTPAFL24"></a>Ian Zhou and Farzad Tofigh and Massimo Piccardi and Mehran Abolhasan and Daniel Robert Franklin and Justin Lipman. “Secure Multi-Party Computation for Machine Learning: {A} Survey.” *{IEEE} Access* 2024. DOI: [10.1109/ACCESS.2024.3388992](https://doi.org/10.1109/ACCESS.2024.3388992)
+
+206. <a id="Bicoptor/DBLP:conf/sp/ZhouWCSY23"></a>Lijing Zhou and Ziyu Wang and Hongrui Cui and Qingrui Song and Yu Yu. “Bicoptor: Two-round Secure Three-party Non-linear Computation without Preprocessing for Privacy-preserving Machine Learning.” *44th {IEEE} Symposium on Security and Privacy, {SP} 2023, San Francisco, CA, USA, May 21-25, 2023* 2023. DOI: [10.1109/SP46215.2023.10179449](https://doi.org/10.1109/SP46215.2023.10179449)
+
+207. <a id="Bicoptor2/DBLP:conf/aaai/ZhouZWLSZC025"></a>Lijing Zhou and Bingsheng Zhang and Ziyu Wang and Tianpei Lu and Qingrui Song and Su Zhang and Hongrui Cui and Yu Yu. “On Probabilistic Truncation in Privacy-preserving Machine Learning.” *{AAAI}* 2025.
+
+208. <a id="DBLP:conf/icics/ZouXZ23"></a>Huan Zou and Yuting Xiao and Rui Zhang. “Semi-Honest 2-Party Faithful Truncation from Two-Bit Extraction.” *ICICS* 2023.
