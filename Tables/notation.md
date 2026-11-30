@@ -10,18 +10,18 @@
 | :--- | :--- |
 | $N$ | Number of parties |
 | $t$ | Corruption threshold |
-| $\ell$ | Size of the ring $\mathbb{Z}_{\ell}$ in bits |
-| $p$ | Size of the field $\mathbb{F}_p$ in bits |
+| $\ell$ | Size of the ring $\mathbb{Z}_{2^{\ell}}$ in bits |
+| $p$ | Prime modulus of the field $\mathbb{F}_p$ |
 | $\ell_x$ | Input magnitude in fixed-point arithmetic |
 | $n$ | Vector size, unless mentioned explicitly |
 | $\mu / \nu$ | Input/Output bitwidth in mixed computation |
 | $f(\cdot)$ | Function |
-| $\lambda$ | Computation security parameter |
+| $\Lambda$ | Computation security parameter |
 | $\kappa$ | Statistical security parameter |
-| $s$ | slack in SPDZ2k; $s + \log s = \kappa$ |
+| $s$ | slack in SPDZ2k [45](../Bibliography/references.md#SPDZ2K/DBLP:conf/crypto/CramerDESX18); $s + \log s = \kappa$ |
 | $\mathsf{CT}$ | Size of an HE ciphertext |
 | $\mathsf{a / r / m}$ | additive / replicated / masked secret sharing |
-| $\xleftarrow{i,j} M$ | Uniform random sampling from a set $M$ from a shared PRNG seed between parties $P_i$ and $P_j$ |
+| $\xleftarrow{\$_{i,j}} M$ | Uniform random sampling from a set $M$ from a shared PRNG seed between parties $P_i$ and $P_j$ |
 
 ### Abbreviations
 
@@ -30,11 +30,11 @@
 | Sec. | Security |
 | Tech. | Technique |
 | Comm. | Communication |
-| SH | Semi-honest |
-| A $^C$ / A $^S$ | Malicious client / server |
-| A / F / R | Abort / Fairness / Robustness |
-| Cov | Covert Security |
+| SH | Semi-honest security |
 | HM / DM | Honest / Dishonest Majority |
+| A$^C$ / A$^S$ | Malicious client / server |
+| A / F / R | Security with Abort / Fairness / Robustness |
+| Cov | Covert Security |
 | TTP | Trusted Third Party |
 | BT | Beaver Triples |
 | A-B-G | Arithmetic-Boolean-Garbled |
