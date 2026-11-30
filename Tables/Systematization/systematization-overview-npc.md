@@ -14,6 +14,7 @@
 | FANNG-MPC [2](../../Bibliography/references.md#Fanng-MPC/DBLP:journals/tches/AarajAGMMPSSSSS25)        | 2025 |   DM  |  ✓  |  ✓  |  ✓  |  ✓  |  ✓  |    O    |   A  |     ✗    |     ✓     |      ✗      |       ✓      |
 | Zhou [201](../../Bibliography/references.md#zhou2026scalable) | 2026 | HM | ✗ | ✗ | ✗ | ✗ | ✓ | O | SH | ✓ | ✓ | ✗ | ◐ [T1] |
 | SMASH [125](../../Bibliography/references.md#lv2026smash) | 2026 | DM | ✓ | ✗ | ✗ | ✓ | ✓ | O | A | ✗ | ✓ | ✓ | ✓ |
+| Yuan et al. [0](../../Bibliography/references.md#yuan2026maliciously) | 2026 | HM | ✗ | ✗ | ✗ | ✓ | ✓ | O | A | ✓ | ✓ | ✓ | ✓ |
 
 ---
 **Tablenotes**

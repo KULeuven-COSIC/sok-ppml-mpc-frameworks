@@ -48,6 +48,8 @@
 | Cavern [119](../../Bibliography/references.md#Cavern/sp/YZF26) | 2026 | ✓ | ◐ [T1] | ✗ | ✗ | ✗ | ✗ | ✗ | **FSS** | O | A | ✗ | ✓ | ◐ [T3] | ◐ [T2] |
 | CRISP [69](../../Bibliography/references.md#CRISP/DBLP:conf/ndss/FangZG26) | 2026 | ✓ | ✗ | ✗ | ✓ | ✗ | ✗ | ✗ | **FSS** | C-S | $A^C$ | ✗ | ✓ | ✗ | ◐ [T2] |
 | PrivTI [124](../../Bibliography/references.md#luo2026privti) | 2026 | ✓ | ✗ | ✗ | ✓ | ✓ | ✗ | ✗ | ✓ | C-S | SH | ✗ | ✓ | ✗ | ✓ |
+| LightShark [0](../../Bibliography/references.md#LightSharkDBLP:journals/iacr/ZengFHL26) | 2026 | ✓ | ◐ [T1] | ✗ | ✗ | ✗ | ✗ | ✗ | **FSS** | O | A | ✗ | ✓ | ✓ | ✓ |
+| CoPriNet [0](../../Bibliography/references.md#wang2026coprinet) | 2026 | ✓ | ✗ | ✗ | ✗ | ✓ | ✗ | ✗ | ✓ | O | SH | ✗ | ✓ | ✓ | ◐ [T2] |
 
 
 ### Tablenotes

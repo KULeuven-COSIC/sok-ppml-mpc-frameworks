@@ -36,6 +36,7 @@
 | FANNG-MPC [2](../../Bibliography/references.md#Fanng-MPC/DBLP:journals/tches/AarajAGMMPSSSSS25)      | 2025 |    n    |    ✓   |   ✓  | Probabilistic |   ✓   |  ◐ [T1]  |    ✗    |     ◐ [T1]     |   ✗  |
 | Zhou [201](../../Bibliography/references.md#zhou2026scalable) | 2026 | n | ✓ | ✓ | Stochastic | ✓ | ◐ [T1] | ✗ | ◐ [T1] | ✗ |
 | SMASH [125](../../Bibliography/references.md#lv2026smash) | 2026 | n | ✗ | ✗ | ✗ | ◐ [T1] | ◐ [T1] | ◐ [T1] | ◐ [T1] | ◐ [T1] |
+| Yuan et al. [0](../../Bibliography/references.md#yuan2026maliciously) | 2026 | n | ✓ | ✓ | Probabilistic | ✓ | ✗ | ✗ | ✗ | ✗ |
 
 **Tablenotes**  
 [T1] Proposes underlying primitives needed for evaluation, but no dedicated protocol for the functionality.  
