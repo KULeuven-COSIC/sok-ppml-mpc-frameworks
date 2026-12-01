@@ -8,7 +8,7 @@
 | -: | :-----: | :------------------- | :-----------------------------------: | :----------------------------: | :------------------------: | :---: |
 |  2 |    SH   | SecureML [133](../../Bibliography/references.md#SecureML/DBLP:conf/sp/MohasselZ17) |                   -                   |  $\mathcal{O}(\Lambda\ell)$ |              2             |   GC  |
 |  2 |    SH   | Cryptflow2 [150](../../Bibliography/references.md#cryptflow2/DBLP:conf/ccs/RatheeR0CGR020) |                   -                   |    $\Lambda\ell+18\ell$   |      $\log\ell+2$     |   OT  |
-|  2 |    SH   | Delphi (square) [131](../../Bibliography/references.md#delphi/DBLP:conf/uss/MishraLSZP20) |    $3\mathsf{CT}_{\mathsf{DGK}}$    |            $4\ell$           |              1             |   HE  |
+|  2 |    SH   | Delphi (square) [131](../../Bibliography/references.md#delphi/DBLP:conf/uss/MishraLSZP20) |    $3\mathsf{CT}$    |            $4\ell$           |              1             |   HE  |
 |  2 |    SH   | Delphi (GC) [131](../../Bibliography/references.md#delphi/DBLP:conf/uss/MishraLSZP20) | $\mathcal{O}(\Lambda\ell)$ | $\mathcal{O}(\Lambda\ell)$ | $\mathcal{O}(1)$ |   GC  |
 |  2 |    SH   | MediSC [117](../../Bibliography/references.md#MediSC/DBLP:conf/esorics/LiuZYY21) |         $\mathcal{O}(\ell)$         |      $\mathcal{O}(\ell)$     | $\mathcal{O}(\log\ell)$ |   SS  |
 |  2 |    SH   | COINN [90](../../Bibliography/references.md#COINN/DBLP:conf/ccs/HussainJSK21) |        $\mathcal{O}(\ell^2)$        |  $\mathcal{O}(\Lambda\ell)$ |     $\mathcal{O}(1)$     |   GC  |

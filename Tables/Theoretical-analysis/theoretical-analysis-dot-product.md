@@ -7,7 +7,7 @@
 |   N | Sec. | Protocol                            | Offline (bits)                            | Online (bits)                                 | Tech    |
 | --: | :--: | :---------------------------------- | :---------------------------------------- | :-------------------------------------------- | :------ |
 |   2 |  SH  | Chameleon [154](../../Bibliography/references.md#Chameleon/DBLP:conf/ccs/RiaziWTS0K18)                       | $2\ell$                                   | $4n\ell$                                      | TTP     |
-|   2 |  SH  | SecureML [133](../../Bibliography/references.md#SecureML/DBLP:conf/sp/MohasselZ17)                        | $2n\ell(\kappa+\ell)$                     | $4n\ell$                                      | SS      |
+|   2 |  SH  | SecureML [133](../../Bibliography/references.md#SecureML/DBLP:conf/sp/MohasselZ17)                        | $2n\ell(\Lambda+\ell)$                     | $4n\ell$                                      | SS      |
 |   2 |  SH  | Delphi [131](../../Bibliography/references.md#delphi/DBLP:conf/uss/MishraLSZP20)                          | $\mathcal{O}\big(n\,CT_{\text{Pai}}\big)$    | $n\ell$                                       | LHE     |
 |   2 |  SH  | Cheetah [89](../../Bibliography/references.md#Cheetah/DBLP:conf/uss/HuangLHD22)                         | —                                         | $\mathcal{O}\big(n\,CT_{\text{BFV}}\big)$        | FHE     |
 |   2 |  SH  | MediSC [117](../../Bibliography/references.md#MediSC/DBLP:conf/esorics/LiuZYY21)                          | $5n\ell$                                  | $n\ell$                                       | TTP     |
@@ -15,7 +15,7 @@
 |   2 |  SH  | SONIC [118](../../Bibliography/references.md#SONIC/DBLP:journals/tdsc/LiuZYY23)                           | $(4n+2)\ell$                              | $4n\ell$                                      | TTP     |
 |   2 |  SH  | Sphinx [170](../../Bibliography/references.md#Sphinx/DBLP:conf/sp/TianZRCZ0022)                          | $CT_{\text{CKKS}}$                        | $n\ell$                                       | FHE     |
 |   2 |  SH  | AriaNN [158](../../Bibliography/references.md#ariann/DBLP:journals/popets/RyffelTPB22)                          | $(4n+2)\ell$                              | $4n\ell$                                      | TTP     |
-|   2 |  SH  | ABY2.0 [138](../../Bibliography/references.md#ABY2/DBLP:conf/uss/Patra0SY21)                         | $2n\ell(\kappa+\ell)$                     | $2\ell$                                       | SS      |
+|   2 |  SH  | ABY2.0 [138](../../Bibliography/references.md#ABY2/DBLP:conf/uss/Patra0SY21)                         | $2n\ell(\Lambda+\ell)$                     | $2\ell$                                       | SS      |
 |   2 |  SH  | SirNN [149](../../Bibliography/references.md#Sirnn/DBLP:conf/sp/RatheeRGGSCR21)                          | —                                         | $\mathcal{O}(n\Lambda\ell)$                   | OT      |
 |   2 |  SH  | pMPL [164](../../Bibliography/references.md#pMPL/DBLP:conf/ccs/SongWWTLRWH22)                           | $\mathcal{O}(n\ell)$                      | $6n\ell$                                      | SS      |
 |   2 |  SH  | $\text{pMPL}^{\mathsf{Tr}}$ [164](../../Bibliography/references.md#pMPL/DBLP:conf/ccs/SongWWTLRWH22)           | $\mathcal{O}(n\ell\log\ell)$              | $6n\ell+\ell$                                 | SS      |

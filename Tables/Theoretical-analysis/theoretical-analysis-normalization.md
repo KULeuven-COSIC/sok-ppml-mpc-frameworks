@@ -7,7 +7,7 @@
 |  N | Sec. | Protocol           | Iterative | LUT | Piecewise Pol. | Exact | Tech. |
 | -: | :--: | :----------------- | :-------: | :-: | :------------: | :---: | :---: |
 |  2 |  SH  | DeepSecure [157](../../Bibliography/references.md#Deepsecure/DBLP:conf/dac/RouhaniRK18) |     ✗     |  ✗  |        ✗       |   ✓   |   GC  |
-|  2 |  SH  | SirNN [149](../../Bibliography/references.md#Sirnn/DBLP:conf/sp/RatheeRGGSCR21) |     ✓     |  ✗  |        ✗       |   ✗   |   SS  |
+|  2 |  SH  | SirNN [149](../../Bibliography/references.md#Sirnn/DBLP:conf/sp/RatheeRGGSCR21) |     ✓     |  ✓  |        ✗       |   ✗   |   SS  |
 |  2 |  SH  | Llama [79](../../Bibliography/references.md#Llama/DBLP:journals/popets/GuptaKCG22) |     ✗     |  ✗  |        ✓       |   ✗   |  FSS  |
 |  2 |  SH  | AriaNN [158](../../Bibliography/references.md#ariann/DBLP:journals/popets/RyffelTPB22) |     ✓     |  ✗  |        ✗       |   ✗   |  FSS  |
 |  2 |  SH  | Sigma [78](../../Bibliography/references.md#Sigma/DBLP:journals/popets/GuptaJMCGPS24) |     ✗     |  ✓  |        ✗       |   ✗   |  FSS  |
