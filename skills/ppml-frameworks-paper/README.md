@@ -24,6 +24,6 @@ Open the [decision guide](references/decision-guide.md) for framework selection,
 
 ## Source and scope
 
-Cite the [paper (IACR ePrint 2025/1679)](https://eprint.iacr.org/2025/1679) when using its findings. The companion reflects the bundled manuscript and documented author corrections; its section, table, and bibliography references use that manuscript's numbering. The actively maintained [repository tables](https://github.com/KULeuven-COSIC/sok-ppml-mpc-frameworks/tree/main/Tables) may include later updates.
+The companion bundles the latest manuscript of the paper ([PDF](../../Paper/sok-ppml-connecting-the-dots.pdf)); its section, table, and bibliography references use that manuscript's numbering. An earlier version is available as [IACR ePrint 2025/1679](https://eprint.iacr.org/2025/1679); cite it when using the paper's findings. The actively maintained [repository tables](https://github.com/KULeuven-COSIC/sok-ppml-mpc-frameworks/tree/main/Tables) may include later updates.
 
 The companion provides a first-stage literature shortlist and evidence for further reading. Verify AI-generated answers against the cited sources; a deployment decision still depends on the target model, threat assumptions, and measurements in the target environment.

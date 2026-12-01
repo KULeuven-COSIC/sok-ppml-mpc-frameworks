@@ -140,6 +140,11 @@ jobs:
             '**Explore interactively:** *(the live site link is omitted for double-blind review — [screenshots](docs/website-preview/) are included instead)* —'
           );
 
+          // 2d. The non-anonymous PDF (Paper/) is removed from this branch, so drop its Contents
+          //     row and rewrite the paper-links sentence that points to the ePrint and the PDF.
+          readme = readme.split('\n').filter(l => !l.includes('Paper/sok-ppml-connecting-the-dots.pdf') || !l.startsWith('|')).join('\n');
+          readme = readme.split('\n').map(l => l.startsWith('The full version of our paper is on the') ? 'The full version of this paper is omitted from this repository for double-blind review.' : l).join('\n');
+
           // 3. Any link to this specific paper's eprint entry (not eprint.iacr.org in general,
           //    which is used throughout Bibliography/references.md for unrelated citations).
           //    Stop at markdown-special characters AND a trailing "." (sentence-ending
@@ -207,6 +212,33 @@ jobs:
 
           fs.writeFileSync('README.md', readme);
           console.log('README.md scrubbed.');
+
+          // 6. AI agent skill: the bundled README and paper text link the ePrint entry and the
+          //    org-named repository. Point them at this repository instead.
+          const SKILL_README = 'skills/ppml-frameworks-paper/README.md';
+          const SKILL_PAPER = 'skills/ppml-frameworks-paper/references/paper.md';
+          if (fs.existsSync(SKILL_README)) {
+            let s = fs.readFileSync(SKILL_README, 'utf8');
+            s = s.replace('Clone or download the [repository](https://github.com/KULeuven-COSIC/sok-ppml-mpc-frameworks) and locate', 'Clone or download this repository and locate');
+            s = s.replace('Cite the [paper (IACR ePrint 2025/1679)](https://eprint.iacr.org/2025/1679) when using its findings.', 'Cite the paper when using its findings.');
+            s = s.replace('[repository tables](https://github.com/KULeuven-COSIC/sok-ppml-mpc-frameworks/tree/main/Tables)', '[repository tables](../../Tables)');
+            s = s.replace(' An earlier version is available as [IACR ePrint 2025/1679](https://eprint.iacr.org/2025/1679); cite it when using the paper\'s findings.', '');
+            fs.writeFileSync(SKILL_README, s);
+          }
+          const SKILL_MD = 'skills/ppml-frameworks-paper/SKILL.md';
+          if (fs.existsSync(SKILL_MD)) {
+            let s = fs.readFileSync(SKILL_MD, 'utf8');
+            s = s.replace(' An earlier version is available as [IACR ePrint 2025/1679](https://eprint.iacr.org/2025/1679).', '');
+            fs.writeFileSync(SKILL_MD, s);
+          }
+          if (fs.existsSync(SKILL_PAPER)) {
+            let s = fs.readFileSync(SKILL_PAPER, 'utf8');
+            s = s.replace('in an open-source repository available at https://github.com/KULeuven-COSIC/sok-ppml-mpc-frameworks.', 'in an open-source repository (this repository).');
+            s = s.replace('are in an open-source repository at https://github.com/KULeuven-COSIC/sok-ppml-mpc-frameworks, which we will keep up to date.', 'are in an open-source repository (this repository), which we will keep up to date.');
+            s = s.replace('presents the systematization interactively at https://kuleuven-cosic.github.io/sok-ppml-mpc-frameworks/, and', 'presents the systematization interactively (screenshots in the repository, for anonymity), and');
+            fs.writeFileSync(SKILL_PAPER, s);
+          }
+          console.log('Skill files scrubbed.');
           EOF
           node scrub.js
 
@@ -220,6 +252,9 @@ jobs:
           # the orphan commit -- only docs/website-preview/*.png should survive.
           rm -rf .github node_modules package.json package-lock.json capture.js scrub.js
 
+          # The non-anonymous paper PDF carries the author block, so it never goes on this branch.
+          rm -rf Paper
+
       - name: Safety net -- fail if any author/org fingerprint remains
         run: |
           # Author surnames: excludes Bibliography/references.md and Tables/, since both are
@@ -231,7 +266,8 @@ jobs:
           AUTHOR_MATCHES=$(grep -rniE "$AUTHOR_PATTERN" . \
             --include='*.md' --include='*.yml' --include='*.yaml' --include='LICENSE' \
             --exclude-dir='.git' --exclude-dir='docs' --exclude-dir='Tables' \
-            | grep -v '^\./Bibliography/references\.md:' || true)
+            | grep -v '^\./Bibliography/references\.md:' \
+            | grep -v '^\./skills/ppml-frameworks-paper/references/paper\.md:' || true)
 
           # Org name: checked everywhere, including LICENSE (real copyright holder on main).
           # Matches "KU Leuven" with or without a space/hyphen, and "kuleuven-cosic" for the
@@ -245,6 +281,10 @@ jobs:
           EPRINT_MATCHES=$(grep -rniE 'eprint\.iacr\.org/2025/1679' . \
             --include='*.md' --include='*.yml' --include='*.yaml' --include='LICENSE' \
             --exclude-dir='.git' --exclude-dir='docs' || true)
+
+          # No PDFs on this branch (the paper PDF in Paper/ is not anonymous).
+          PDF_MATCHES=$(find . -name '*.pdf' -not -path './.git/*' || true)
+          if [ -n "$PDF_MATCHES" ]; then echo "PDF found: $PDF_MATCHES"; exit 1; fi
 
           ALL_MATCHES=$(printf '%s\n%s\n%s\n' "$AUTHOR_MATCHES" "$ORG_MATCHES" "$EPRINT_MATCHES" | sed '/^$/d')
           if [ -n "$ALL_MATCHES" ]; then
@@ -276,5 +316,6 @@ jobs:
             echo ""
             echo "- Pushed a single squashed commit to \`anonymous-submission\`, authored by a generic \`Anonymous\` identity (no real names or personal emails in the git history)."
             echo "- Scrubbed: README citation block (author + title only, no venue/year/link), eprint link, live-site badge/links (replaced with freshly captured screenshots under \`docs/website-preview/\`, with the site's footer and homepage author/citation section hidden before capture), and \`.github/\` workflow config."
+            echo "- The non-anonymous paper PDF (\`Paper/\`) is removed. Add the anonymous build of the paper as \`Paper/sok-ppml-connecting-the-dots.pdf\` by amending this single commit (author and committer \`Anonymous <anonymous@example.com>\`), and point the README paper sentence to it."
             echo "- **This repo still lives under the \`KULeuven-COSIC\` GitHub org** -- sharing this branch's raw GitHub URL with reviewers would still reveal the affiliation. Submit via a URL-masking proxy such as https://anonymous.4open.science/ pointed at this repo + the \`anonymous-submission\` branch instead."
           } >> "$GITHUB_STEP_SUMMARY"

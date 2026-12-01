@@ -1,7 +1,8 @@
 Reference,Year,Techniques: MPC,Techniques: FSS,Techniques: FHE,Techniques: Hybrid,Setting: C/S,Setting: TTP,Setting: Outsourcing,ML: Inference,ML: Training,Added value
-Riazi et al. [150],2019,●,○,○,●,●,●,●,●,●,Overview of attacks on ML
+Riazi et al. [152],2019,●,○,○,●,●,●,●,●,●,Overview of attacks on ML
 Azraoui et al. [13],2019,●,○,●,●,●,○,●,●,●,Limited experimental evaluation
 Cabrero-Holgueras et al. [34],2021,●,○,●,●,●,○,●,●,●,Bridge between research and industry
-Ng et al. [132],2023,●,○,●,●,●,○,●,●,●,Genealogy
-Khan et al. [98],2024,●,○,●,○,○,○,●,○,●,Experimental evaluation
+Ng and Chow [134],2023,●,○,●,●,●,○,●,●,●,Genealogy
+Khan et al. [99],2024,●,○,●,○,○,○,●,○,●,Experimental evaluation
+Chen et al. [42],2026,●,●,●,●,●,●,●,●,○,Transformer inference benchmarks
 This Work,2026,●,●,○,●,●,●,●,●,●,"Low-level protocol analysis, Conversion protocols, Genealogy"

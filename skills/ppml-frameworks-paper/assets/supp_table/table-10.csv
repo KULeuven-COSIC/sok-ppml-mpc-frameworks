@@ -1,0 +1,30 @@
+Group,Symbol,Meaning
+Notation,N,Number of parties
+Notation,t,Corruption threshold
+Notation,ℓ,Size of the ring ℤ_(2^ℓ) in bits
+Notation,p,Prime modulus of the field 𝔽_p
+Notation,ℓ_x,Input magnitude in fixed-point arithmetic
+Notation,n,"Vector size, unless mentioned explicitly"
+Notation,μ / ν,Input/Output bitwidth in mixed computation
+Notation,f(·),Function
+Notation,Λ,Computational security parameter
+Notation,κ,Statistical security parameter
+Notation,s,"Slack in SPDZ2k [46], chosen such that s - log(s+1) ≥ κ"
+Notation,"k, σ","Protocol-specific extra bits, as defined in the cited work (Appendix D)"
+Notation,CT,Size of an HE ciphertext
+Notation,a / r / m,additive / replicated / masked secret sharing
+Notation,"←(i,j) M",Uniform random sampling from a set M from a shared PRNG seed between parties P_i and P_j.
+Abbreviations,Sec.,Security
+Abbreviations,Tech.,Technique
+Abbreviations,Comm.,Communication
+Abbreviations,SH,Semi-honest security
+Abbreviations,HM / DM,Honest / Dishonest Majority
+Abbreviations,A^C / A^S,Malicious client / server
+Abbreviations,A / F / R,Security with Abort / Fairness / Robustness
+Abbreviations,Cov,Covert Security
+Abbreviations,TTP,Trusted Third Party
+Abbreviations,BT,Beaver Triples
+Abbreviations,A-B-G,Arithmetic-Boolean-Garbled
+Abbreviations,PRNG,Pseudo-random number generator
+Abbreviations,O,Outsourcing Model
+Abbreviations,C-S,Client-Server Model
