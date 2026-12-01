@@ -16,6 +16,8 @@ Beyond reproducing the paper's content, this repository is actively maintained t
 
 The full version of our paper is available on the Cryptology ePrint Archive: https://eprint.iacr.org/2025/1679.
 
+The latest version of the paper (December 2026), which the tables in this repository follow, is available here: [Paper/sok-ppml-connecting-the-dots.pdf](Paper/sok-ppml-connecting-the-dots.pdf).
+
 ---
 
 ## AI companion
@@ -53,6 +55,7 @@ New to this SoK? A suggested reading path:
 | 🔐 Theoretical Costs Analysis | What's the concrete communication/round cost for a specific operation? | [Dot-Product](Tables/Theoretical-analysis/theoretical-analysis-dot-product.md), [Truncation](Tables/Theoretical-analysis/theoretical-analysis-truncation.md), [ReLU](Tables/Theoretical-analysis/theoretical-analysis-relu.md), [Softmax](Tables/Theoretical-analysis/theoretical-analysis-softmax.md), [Sigmoid](Tables/Theoretical-analysis/theoretical-analysis-sigmoid.md), [GELU](Tables/Theoretical-analysis/theoretical-analysis-gelu.md), [Normalization](Tables/Theoretical-analysis/theoretical-analysis-normalization.md) | [Cost Analysis](https://kuleuven-cosic.github.io/sok-ppml-mpc-frameworks/cost-analysis) |
 | 🧩 [Unification and Conversions](Tables/MPC-Puzzle/mpc-puzzle.md) | How do I convert between 2-, 3-, and 4-party secret-sharing schemes (the MPC Puzzle)? | [MPC Puzzle](Tables/MPC-Puzzle/mpc-puzzle.md) | [MPC Puzzle](https://kuleuven-cosic.github.io/sok-ppml-mpc-frameworks/mpc-puzzle) |
 | 📌 [Findings & Gaps](Tables/Findings/findings.md) | What are the main findings, who do they concern, and where are the open research gaps? | [Findings & Research Gaps](Tables/Findings/findings.md) | — |
+| 📄 [Latest Paper](Paper/sok-ppml-connecting-the-dots.pdf) | What does the latest version of the paper say? | [PDF](Paper/sok-ppml-connecting-the-dots.pdf) | — |
 | 📖 Bibliography | Where do I find the full citation for a referenced work? | [Bibliography](Bibliography/references.md) | [Bibliography](https://kuleuven-cosic.github.io/sok-ppml-mpc-frameworks/bibliography) |
 
 ---
