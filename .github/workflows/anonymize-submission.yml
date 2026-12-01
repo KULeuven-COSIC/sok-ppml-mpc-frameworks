@@ -140,6 +140,11 @@ jobs:
             '**Explore interactively:** *(the live site link is omitted for double-blind review — [screenshots](docs/website-preview/) are included instead)* —'
           );
 
+          // 2d. The non-anonymous PDF (Paper/) is removed from this branch, so drop its Contents
+          //     row and rewrite the paper-links sentence that points to the ePrint and the PDF.
+          readme = readme.split('\n').filter(l => !l.includes('Paper/sok-ppml-connecting-the-dots.pdf') || !l.startsWith('|')).join('\n');
+          readme = readme.split('\n').map(l => l.startsWith('The full version of our paper is on the') ? 'The full version of this paper is omitted from this repository for double-blind review.' : l).join('\n');
+
           // 3. Any link to this specific paper's eprint entry (not eprint.iacr.org in general,
           //    which is used throughout Bibliography/references.md for unrelated citations).
           //    Stop at markdown-special characters AND a trailing "." (sentence-ending
@@ -207,6 +212,24 @@ jobs:
 
           fs.writeFileSync('README.md', readme);
           console.log('README.md scrubbed.');
+
+          // 6. AI agent skill: the bundled README and paper text link the ePrint entry and the
+          //    org-named repository. Point them at this repository instead.
+          const SKILL_README = 'skills/ppml-frameworks-paper/README.md';
+          const SKILL_PAPER = 'skills/ppml-frameworks-paper/references/paper.md';
+          if (fs.existsSync(SKILL_README)) {
+            let s = fs.readFileSync(SKILL_README, 'utf8');
+            s = s.replace('Clone or download the [repository](https://github.com/KULeuven-COSIC/sok-ppml-mpc-frameworks) and locate', 'Clone or download this repository and locate');
+            s = s.replace('Cite the [paper (IACR ePrint 2025/1679)](https://eprint.iacr.org/2025/1679) when using its findings.', 'Cite the paper when using its findings.');
+            s = s.replace('[repository tables](https://github.com/KULeuven-COSIC/sok-ppml-mpc-frameworks/tree/main/Tables)', '[repository tables](../../Tables)');
+            fs.writeFileSync(SKILL_README, s);
+          }
+          if (fs.existsSync(SKILL_PAPER)) {
+            let s = fs.readFileSync(SKILL_PAPER, 'utf8');
+            s = s.replace('in an open-source repository available at https://github.com/KULeuven-COSIC/sok-ppml-mpc-frameworks.', 'in an open-source repository (this repository).');
+            fs.writeFileSync(SKILL_PAPER, s);
+          }
+          console.log('Skill files scrubbed.');
           EOF
           node scrub.js
 
@@ -220,6 +243,9 @@ jobs:
           # the orphan commit -- only docs/website-preview/*.png should survive.
           rm -rf .github node_modules package.json package-lock.json capture.js scrub.js
 
+          # The non-anonymous paper PDF carries the author block, so it never goes on this branch.
+          rm -rf Paper
+
       - name: Safety net -- fail if any author/org fingerprint remains
         run: |
           # Author surnames: excludes Bibliography/references.md and Tables/, since both are
@@ -231,7 +257,8 @@ jobs:
           AUTHOR_MATCHES=$(grep -rniE "$AUTHOR_PATTERN" . \
             --include='*.md' --include='*.yml' --include='*.yaml' --include='LICENSE' \
             --exclude-dir='.git' --exclude-dir='docs' --exclude-dir='Tables' \
-            | grep -v '^\./Bibliography/references\.md:' || true)
+            | grep -v '^\./Bibliography/references\.md:' \
+            | grep -v '^\./skills/ppml-frameworks-paper/references/paper\.md:' || true)
 
           # Org name: checked everywhere, including LICENSE (real copyright holder on main).
           # Matches "KU Leuven" with or without a space/hyphen, and "kuleuven-cosic" for the
@@ -245,6 +272,10 @@ jobs:
           EPRINT_MATCHES=$(grep -rniE 'eprint\.iacr\.org/2025/1679' . \
             --include='*.md' --include='*.yml' --include='*.yaml' --include='LICENSE' \
             --exclude-dir='.git' --exclude-dir='docs' || true)
+
+          # No PDFs on this branch (the paper PDF in Paper/ is not anonymous).
+          PDF_MATCHES=$(find . -name '*.pdf' -not -path './.git/*' || true)
+          if [ -n "$PDF_MATCHES" ]; then echo "PDF found: $PDF_MATCHES"; exit 1; fi
 
           ALL_MATCHES=$(printf '%s\n%s\n%s\n' "$AUTHOR_MATCHES" "$ORG_MATCHES" "$EPRINT_MATCHES" | sed '/^$/d')
           if [ -n "$ALL_MATCHES" ]; then
