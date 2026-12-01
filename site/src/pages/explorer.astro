@@ -36,13 +36,23 @@ function getPaperUrl(cell) {
   return null
 }
 
+// Support marks keep their table-note marker, e.g. "◐ [T1]", so the notes listed
+// under each table still apply. Anything that is not a mark is returned as text.
 function norm(s) {
-  const t = (s || '').trim()
-  if (t === '✓' || t.startsWith('✓')) return '✓'
-  if (t === '✗') return '✗'
-  if (t.startsWith('◐') || t === '◐') return '◐'
-  if (t === '—' || t === '-') return '—'
-  return t.replace(/^\*\*(.+)\*\*$/, '$1') || '—'
+  const t = (s || '').replace(/\*\*/g, '').trim()
+  if (!t || t === '-') return '—'
+  const note = (t.match(/\[(T\d+)\]/) || [])[1]
+  const sym = t.startsWith('✓') ? '✓' : t.startsWith('◐') ? '◐' : t.startsWith('✗') ? '✗' : t === '—' ? '—' : null
+  if (!sym) return t
+  return note ? `${sym} [${note}]` : sym
+}
+
+// Table notes ("[T1] Dealer in the offline phase.") listed below each source table
+function parseNotes(filePath) {
+  try {
+    const content = readFileSync(repoPath(filePath), 'utf-8')
+    return [...content.matchAll(/^\[(T\d+)\]\s*(.+?)\s*$/gm)].map(m => ({ tag: m[1], text: m[2] }))
+  } catch { return [] }
 }
 
 function cleanSec(s) {
@@ -60,9 +70,10 @@ function buildFramework(row, parties) {
     paperUrl: getPaperUrl(nameCell),
     year: parseInt(row['Year'] || '0') || 0,
     parties,
-    has2: norm(row['2']),
-    has3: norm(row['3']),
-    has4: norm(row['4']),
+    has2: parties === 'nPC' ? '—' : norm(row['2']),
+    has3: parties === 'nPC' ? '—' : norm(row['3']),
+    has4: parties === 'nPC' ? '—' : norm(row['4']),
+    hmdm: (row['HM/DM'] || '—').trim(),
     he: norm(row['HE']),
     ot: norm(row['OT']),
     gc: norm(row['GC']),
@@ -157,27 +168,53 @@ const frameworks34pc = rows34pc.map(r => buildFramework(r, '3/4PC'))
 const frameworksNpc = rowsNpc.map(r => buildFramework(r, 'nPC'))
 const allFrameworks = [...frameworks2pc, ...frameworks34pc, ...frameworksNpc]
 
-// Build ML lookup keyed by framework name
-const mlData = {}
-for (const r of [...rowsML2pc, ...rowsMLMpc]) {
-  const name = cleanName(r['Scheme'] || r['Work'] || Object.values(r)[0] || '')
-  mlData[name] = {
+// ML support rows come straight from the two ML tables (they list a slightly
+// different set of works than the overview tables, as in the paper)
+const col = (r, ...keys) => { for (const k of keys) if (r[k] !== undefined) return r[k]; return '' }
+function mlParties(raw, group) {
+  if (group === '2PC') return '2PC'
+  const t = (raw || '').trim().toLowerCase()
+  return t === 'n' ? 'nPC' : '3/4PC'
+}
+const mlRows = [
+  ...rowsML2pc.map(r => [r, '2PC']),
+  ...rowsMLMpc.map(r => [r, 'MPC']),
+].map(([r, group]) => {
+  const nameCell = r['Scheme'] || Object.values(r)[0] || ''
+  return {
+    name: cleanName(nameCell),
+    refNum: getRefNum(nameCell),
+    paperUrl: getPaperUrl(nameCell),
+    year: parseInt(r['Year'] || '0') || 0,
+    partiesRaw: (r['Parties'] || '').trim(),
+    parties: mlParties(r['Parties'], group),
     linear: norm(r['Linear']),
     conv: norm(r['Conv']),
-    trunc: (r['Truncation'] || '').replace(/\[[^\]]+\]/g, '').trim() || '—',
+    trunc: norm(r['Truncation']),
     relu: norm(r['ReLU']),
-    softmax: norm(r['SoftMax']),
+    softmax: norm(col(r, 'Softmax', 'SoftMax')),
     sigmoid: norm(r['Sigmoid']),
-    norm: norm(r['Normalisation']),
-    gelu: norm(r['GeLU']),
+    norm: norm(col(r, 'Normalization', 'Normalisation')),
+    gelu: norm(col(r, 'GELU', 'GeLU')),
   }
+})
+
+const noteGroups = {
+  overview: [
+    { label: '2PC table', notes: parseNotes('Tables/Systematization/systematization-overview-2pc.md') },
+    { label: '3/4PC table', notes: parseNotes('Tables/Systematization/systematization-overview-34pc.md') },
+    { label: 'n-party table', notes: parseNotes('Tables/Systematization/systematization-overview-npc.md') },
+  ],
+  ml: [
+    { label: 'ML support tables', notes: parseNotes('Tables/Systematization/systematization-ml-2pc.md') },
+  ],
 }
 
 // Build design data
 const designRows = rowsMpcDesign.map(r => buildDesignRow(r))
 
 const frameworksJson = JSON.stringify(allFrameworks)
-const mlJson = JSON.stringify(mlData)
+const mlJson = JSON.stringify(mlRows)
 const designJson = JSON.stringify(designRows)
 ---
 
@@ -186,7 +223,7 @@ const designJson = JSON.stringify(designRows)
 
   <script define:vars={{ frameworksJson, mlJson, designJson }}>
     window.__FRAMEWORKS__ = JSON.parse(frameworksJson)
-    window.__ML_DATA__ = JSON.parse(mlJson)
+    window.__ML_ROWS__ = JSON.parse(mlJson)
     window.__DESIGN_DATA__ = JSON.parse(designJson)
   </script>
 
@@ -210,7 +247,7 @@ const designJson = JSON.stringify(designRows)
     <div
       x-data="{
         frameworks: window.__FRAMEWORKS__,
-        mlData: window.__ML_DATA__,
+        mlRows: window.__ML_ROWS__,
         designData: window.__DESIGN_DATA__,
         activeTab: 'overview',
         search: '',
@@ -225,6 +262,16 @@ const designJson = JSON.stringify(designRows)
             if (this.filterParty !== 'all' && f.parties !== this.filterParty) return false
             if (this.filterSec !== 'all' && !f.sec.includes(this.filterSec)) return false
             if (this.filterSetting !== 'all' && f.setting !== this.filterSetting) return false
+            if (this.filterYear === 'early' && f.year > 2019) return false
+            if (this.filterYear === 'mid' && (f.year < 2020 || f.year > 2022)) return false
+            if (this.filterYear === 'recent' && f.year < 2023) return false
+            return true
+          })
+        },
+        get filteredML() {
+          return this.mlRows.filter(f => {
+            if (this.search && !f.name.toLowerCase().includes(this.search.toLowerCase())) return false
+            if (this.filterParty !== 'all' && f.parties !== this.filterParty) return false
             if (this.filterYear === 'early' && f.year > 2019) return false
             if (this.filterYear === 'mid' && (f.year < 2020 || f.year > 2022)) return false
             if (this.filterYear === 'recent' && f.year < 2023) return false
@@ -246,10 +293,18 @@ const designJson = JSON.stringify(designRows)
           })
         },
         statusClass(s) {
-          if (s === '✓') return 'status-yes text-center'
-          if (s === '◐') return 'status-partial text-center'
-          if (s === '✗' || s === '—') return 'status-no text-center'
+          const c = (s || '').charAt(0)
+          if (c === '✓') return 'status-yes text-center whitespace-nowrap'
+          if (c === '◐') return 'status-partial text-center whitespace-nowrap'
+          if (c === '✗' || c === '—') return 'status-no text-center'
           return 'text-slate-400 text-center text-xs'
+        },
+        // Turns a note marker like [T1] into a superscript tag
+        mark(s) {
+          const t = String(s || '—')
+          const i = t.indexOf(' [T')
+          if (i < 0) return t
+          return t.slice(0, i) + '<sup class=note-tag>' + t.slice(i + 2, t.indexOf(']', i)) + '</sup>'
         },
         boolClass(v) {
           if (v === 'yes') return 'text-center text-emerald-400'
@@ -272,12 +327,11 @@ const designJson = JSON.stringify(designRows)
             return out
           } catch (e) { return str }
         },
-        mlForFw(name) {
-          return this.mlData[name] || null
+        get shownCount() {
+          return this.activeTab === 'design' ? this.filteredDesign.length : this.activeTab === 'ml-support' ? this.filteredML.length : this.filtered.length
         },
-        mlCell(name, field) {
-          const d = this.mlData[name]
-          return d ? (d[field] || '—') : '—'
+        get totalCount() {
+          return this.activeTab === 'design' ? this.designData.length : this.activeTab === 'ml-support' ? this.mlRows.length : this.frameworks.length
         }
       }"
       x-cloak
@@ -303,7 +357,7 @@ const designJson = JSON.stringify(designRows)
             <option value="3/4PC">3/4PC / HM</option>
             <option value="nPC">n-Party / Super HM</option>
           </select>
-          <select x-model="filterSec" aria-label="Security model" class="input-field" x-show="activeTab !== 'design'">
+          <select x-model="filterSec" aria-label="Security model" class="input-field" x-show="activeTab === 'overview'">
             <option value="all">All security</option>
             <option value="SH">Semi-Honest</option>
             <option value="A">Active</option>
@@ -320,8 +374,7 @@ const designJson = JSON.stringify(designRows)
         </div>
         <div class="flex flex-col-reverse items-start gap-2 sm:flex-row sm:items-center justify-between mt-3">
           <span class="text-slate-500 text-xs tabular" aria-live="polite">
-            <span x-show="activeTab !== 'design'" x-text="`Showing ${filtered.length} of ${frameworks.length} frameworks`"></span>
-            <span x-show="activeTab === 'design'" x-text="`Showing ${filteredDesign.length} of ${designData.length} MPC design entries`"></span>
+            <span x-text="`Showing ${shownCount} of ${totalCount} ${activeTab === 'design' ? 'MPC design entries' : 'frameworks'}`"></span>
           </span>
           <div class="flex gap-1 overflow-x-auto max-w-full whitespace-nowrap" role="group" aria-label="Table view">
             <button
@@ -353,7 +406,11 @@ const designJson = JSON.stringify(designRows)
             <tr>
               <th>Framework</th>
               <th>Year</th>
-              <th>Parties</th>
+              <th>Group</th>
+              <th class="text-center" title="Supports 2 parties">2</th>
+              <th class="text-center" title="Supports 3 parties">3</th>
+              <th class="text-center" title="Supports 4 parties">4</th>
+              <th class="text-center" title="Honest or dishonest majority (n-party)">HM/DM</th>
               <th class="text-center">HE</th>
               <th class="text-center">OT</th>
               <th class="text-center">GC</th>
@@ -390,21 +447,25 @@ const designJson = JSON.stringify(designRows)
                     x-text="f.parties"
                   ></span>
                 </td>
-                <td :class="statusClass(f.he)" x-text="f.he"></td>
-                <td :class="statusClass(f.ot)" x-text="f.ot"></td>
-                <td :class="statusClass(f.gc)" x-text="f.gc"></td>
-                <td :class="statusClass(f.zk)" x-text="f.zk"></td>
-                <td :class="statusClass(f.ss)" x-text="f.ss"></td>
+                <td :class="statusClass(f.has2)" x-html="mark(f.has2)"></td>
+                <td :class="statusClass(f.has3)" x-html="mark(f.has3)"></td>
+                <td :class="statusClass(f.has4)" x-html="mark(f.has4)"></td>
+                <td class="text-center text-xs text-slate-300 font-mono" x-text="f.hmdm"></td>
+                <td :class="statusClass(f.he)" x-html="mark(f.he)"></td>
+                <td :class="statusClass(f.ot)" x-html="mark(f.ot)"></td>
+                <td :class="statusClass(f.gc)" x-html="mark(f.gc)"></td>
+                <td :class="statusClass(f.zk)" x-html="mark(f.zk)"></td>
+                <td :class="statusClass(f.ss)" x-html="mark(f.ss)"></td>
                 <td class="text-slate-400 text-xs" x-text="f.setting"></td>
                 <td class="text-slate-300 text-xs font-mono" x-html="renderLatex(f.sec)"></td>
-                <td :class="statusClass(f.training)" x-text="f.training"></td>
-                <td :class="statusClass(f.inference)" x-text="f.inference"></td>
-                <td :class="statusClass(f.theoretical)" x-text="f.theoretical"></td>
-                <td :class="statusClass(f.experimental)" x-text="f.experimental"></td>
+                <td :class="statusClass(f.training)" x-html="mark(f.training)"></td>
+                <td :class="statusClass(f.inference)" x-html="mark(f.inference)"></td>
+                <td :class="statusClass(f.theoretical)" x-html="mark(f.theoretical)"></td>
+                <td :class="statusClass(f.experimental)" x-html="mark(f.experimental)"></td>
               </tr>
             </template>
             <template x-if="filtered.length === 0">
-              <tr><td colspan="14" class="text-center py-8 text-slate-500">No frameworks match the current filters.</td></tr>
+              <tr><td colspan="18" class="text-center py-8 text-slate-500">No frameworks match the current filters.</td></tr>
             </template>
           </tbody>
         </table>
@@ -417,18 +478,19 @@ const designJson = JSON.stringify(designRows)
             <tr>
               <th>Framework</th>
               <th>Year</th>
+              <th class="text-center">Parties</th>
               <th class="text-center">Linear</th>
               <th class="text-center">Conv</th>
               <th>Truncation</th>
               <th class="text-center">ReLU</th>
-              <th class="text-center">SoftMax</th>
+              <th class="text-center">Softmax</th>
               <th class="text-center">Sigmoid</th>
-              <th class="text-center">Norm</th>
-              <th class="text-center">GeLU</th>
+              <th class="text-center">Normalization</th>
+              <th class="text-center">GELU</th>
             </tr>
           </thead>
           <tbody>
-            <template x-for="f in filtered" :key="f.name + '-ml'">
+            <template x-for="f in filteredML" :key="f.name + f.year + '-ml'">
               <tr>
                 <td>
                   <div class="flex items-center gap-1.5">
@@ -439,18 +501,19 @@ const designJson = JSON.stringify(designRows)
                   </div>
                 </td>
                 <td class="text-slate-400" x-text="f.year || '—'"></td>
-                <td :class="statusClass(mlCell(f.name, 'linear'))" x-text="mlCell(f.name, 'linear')"></td>
-                <td :class="statusClass(mlCell(f.name, 'conv'))" x-text="mlCell(f.name, 'conv')"></td>
-                <td class="text-slate-400 text-xs" x-text="mlCell(f.name, 'trunc')"></td>
-                <td :class="statusClass(mlCell(f.name, 'relu'))" x-text="mlCell(f.name, 'relu')"></td>
-                <td :class="statusClass(mlCell(f.name, 'softmax'))" x-text="mlCell(f.name, 'softmax')"></td>
-                <td :class="statusClass(mlCell(f.name, 'sigmoid'))" x-text="mlCell(f.name, 'sigmoid')"></td>
-                <td :class="statusClass(mlCell(f.name, 'norm'))" x-text="mlCell(f.name, 'norm')"></td>
-                <td :class="statusClass(mlCell(f.name, 'gelu'))" x-text="mlCell(f.name, 'gelu')"></td>
+                <td class="text-center text-xs font-mono text-slate-300" x-text="f.partiesRaw || '—'"></td>
+                <td :class="statusClass(f.linear)" x-html="mark(f.linear)"></td>
+                <td :class="statusClass(f.conv)" x-html="mark(f.conv)"></td>
+                <td :class="statusClass(f.trunc).replace('text-center', 'text-left')" x-html="mark(f.trunc)"></td>
+                <td :class="statusClass(f.relu)" x-html="mark(f.relu)"></td>
+                <td :class="statusClass(f.softmax)" x-html="mark(f.softmax)"></td>
+                <td :class="statusClass(f.sigmoid)" x-html="mark(f.sigmoid)"></td>
+                <td :class="statusClass(f.norm)" x-html="mark(f.norm)"></td>
+                <td :class="statusClass(f.gelu)" x-html="mark(f.gelu)"></td>
               </tr>
             </template>
-            <template x-if="filtered.length === 0">
-              <tr><td colspan="10" class="text-center py-8 text-slate-500">No frameworks match the current filters.</td></tr>
+            <template x-if="filteredML.length === 0">
+              <tr><td colspan="11" class="text-center py-8 text-slate-500">No frameworks match the current filters.</td></tr>
             </template>
           </tbody>
         </table>
@@ -550,7 +613,7 @@ const designJson = JSON.stringify(designRows)
             <div class="flex items-center gap-3 mt-1 text-sm text-slate-400">
               <span x-text="'Year: ' + (selectedFw?.year || '—')"></span>
               <span x-text="'Parties: ' + (selectedFw?.parties || '—')"></span>
-              <span x-text="'Security: ' + (selectedFw?.sec || '—')"></span>
+              <span>Security: <span x-html="renderLatex(selectedFw?.sec)"></span></span>
             </div>
           </div>
           <div class="flex items-center gap-2">
@@ -568,23 +631,23 @@ const designJson = JSON.stringify(designRows)
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div class="bg-navy-900 rounded-lg p-3">
             <div class="text-slate-500 text-xs mb-1">HE</div>
-            <div class="text-slate-200 font-medium text-sm" x-text="selectedFw?.he || '—'"></div>
+            <div class="text-slate-200 font-medium text-sm" x-html="mark(selectedFw?.he)"></div>
           </div>
           <div class="bg-navy-900 rounded-lg p-3">
             <div class="text-slate-500 text-xs mb-1">OT</div>
-            <div class="text-slate-200 font-medium text-sm" x-text="selectedFw?.ot || '—'"></div>
+            <div class="text-slate-200 font-medium text-sm" x-html="mark(selectedFw?.ot)"></div>
           </div>
           <div class="bg-navy-900 rounded-lg p-3">
             <div class="text-slate-500 text-xs mb-1">GC</div>
-            <div class="text-slate-200 font-medium text-sm" x-text="selectedFw?.gc || '—'"></div>
+            <div class="text-slate-200 font-medium text-sm" x-html="mark(selectedFw?.gc)"></div>
           </div>
           <div class="bg-navy-900 rounded-lg p-3">
             <div class="text-slate-500 text-xs mb-1">ZK</div>
-            <div class="text-slate-200 font-medium text-sm" x-text="selectedFw?.zk || '—'"></div>
+            <div class="text-slate-200 font-medium text-sm" x-html="mark(selectedFw?.zk)"></div>
           </div>
           <div class="bg-navy-900 rounded-lg p-3">
             <div class="text-slate-500 text-xs mb-1">SS</div>
-            <div class="text-slate-200 font-medium text-sm" x-text="selectedFw?.ss || '—'"></div>
+            <div class="text-slate-200 font-medium text-sm" x-html="mark(selectedFw?.ss)"></div>
           </div>
           <div class="bg-navy-900 rounded-lg p-3">
             <div class="text-slate-500 text-xs mb-1">Setting</div>
@@ -592,11 +655,11 @@ const designJson = JSON.stringify(designRows)
           </div>
           <div class="bg-navy-900 rounded-lg p-3">
             <div class="text-slate-500 text-xs mb-1">Training</div>
-            <div class="text-slate-200 font-medium text-sm" x-text="selectedFw?.training || '—'"></div>
+            <div class="text-slate-200 font-medium text-sm" x-html="mark(selectedFw?.training)"></div>
           </div>
           <div class="bg-navy-900 rounded-lg p-3">
             <div class="text-slate-500 text-xs mb-1">Inference</div>
-            <div class="text-slate-200 font-medium text-sm" x-text="selectedFw?.inference || '—'"></div>
+            <div class="text-slate-200 font-medium text-sm" x-html="mark(selectedFw?.inference)"></div>
           </div>
         </div>
       </div>
@@ -608,8 +671,26 @@ const designJson = JSON.stringify(designRows)
         <span><span class="status-partial">◐</span> Partial / Primitives only</span>
         <span><span class="status-no">✗</span> Not supported</span>
         <span class="text-slate-500">— Not applicable</span>
-        <span x-show="activeTab !== 'design'" class="ml-auto">Click a row to expand details</span>
+        <span x-show="activeTab === 'overview'" class="ml-auto">Click a row to expand details</span>
         <span x-show="activeTab === 'design'" class="ml-auto">DM = Dishonest Majority · HM = Honest Majority · SuperHM = Super Honest Majority</span>
+      </div>
+
+      <!-- Table notes, as listed under each table in the paper -->
+      <div x-show="activeTab === 'overview'" class="mt-4 grid gap-4 sm:grid-cols-3 text-xs text-slate-400">
+        {noteGroups.overview.map(g => (
+          <div>
+            <div class="eyebrow mb-1">Notes · {g.label}</div>
+            <ul class="space-y-0.5">{g.notes.map(n => <li><sup class="note-tag">{n.tag}</sup> {n.text}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+      <div x-show="activeTab === 'ml-support'" class="mt-4 text-xs text-slate-400">
+        {noteGroups.ml.map(g => (
+          <div>
+            <div class="eyebrow mb-1">Notes · {g.label}</div>
+            <ul class="space-y-0.5">{g.notes.map(n => <li><sup class="note-tag">{n.tag}</sup> {n.text}</li>)}</ul>
+          </div>
+        ))}
       </div>
     </div>
   </div>

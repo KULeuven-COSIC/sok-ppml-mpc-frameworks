@@ -12,6 +12,25 @@ import { join } from 'path'
 // as plain text, so strip them.
 const stripBraces = (s) => s.replace(/[{}]/g, '')
 
+// BibTeX accents and symbols to Unicode, e.g. G{\"{u}}neysu -> Güneysu, {\aa} -> å
+const ACCENTS = { "'": '́', '"': '̈', '`': '̀', '^': '̂', '~': '̃', '=': '̄', '.': '̇', c: '̧', v: '̌', u: '̆', H: '̋' }
+const LETTERS = { aa: 'å', AA: 'Å', o: 'ø', O: 'Ø', ss: 'ß', l: 'ł', L: 'Ł', ae: 'æ', AE: 'Æ' }
+function delatex(s) {
+  return s
+    // inline math such as \(\mathbb{Z}\)\({}_{\mbox{2^k}}\) -> Z_2^k in plain text
+    .replace(/\\\(|\\\)/g, '')
+    .replace(/\\mathbb\{Z\}/g, 'ℤ')
+    .replace(/\\mbox/g, '')
+    .replace(/\{\}/g, '')
+    .replace(/\\([cvuH])\{(\w)\}/g, (_, a, ch) => ch + ACCENTS[a])
+    .replace(/\\(['"`^~=.])\{?(\w)\}?/g, (_, a, ch) => ch + ACCENTS[a])
+    .replace(/\\(aa|AA|ss|ae|AE|o|O|l|L)\b/g, (_, k) => LETTERS[k])
+    .replace(/\\&/g, '&')
+    .replace(/\{-\}/g, '-')
+    .normalize('NFC')
+}
+const clean = (s) => stripBraces(delatex(s)).replace(/\$/g, '').replace(/\s{2,}/g, ' ')
+
 function parseRefs(filePath) {
   const content = readFileSync(repoPath(filePath), 'utf-8')
   const refs = []
@@ -20,7 +39,10 @@ function parseRefs(filePath) {
   for (const line of content.split('\n')) {
     const m = line.match(lineRe)
     if (!m) continue
-    const [, num, anchor, rest] = m
+    const [, num, anchor, rawRest] = m
+    // Convert BibTeX accents first: \"{u} contains a straight quote that would
+    // otherwise be taken for the start of the title
+    const rest = delatex(rawRest)
     // Most entries use curly quotes (" ") but a handful of newer ones use straight
     // quotes ("); authors end at whichever opening quote character appears first.
     const straightIdx = rest.indexOf('"')
@@ -31,15 +53,15 @@ function parseRefs(filePath) {
     // before trimming never matched (the last character was a space, not a period),
     // leaving every entry's authors ending in a stray period that then combined with
     // the template's own separator into "Rabin..".
-    const authors = stripBraces(quoteIdx > 0 ? rest.slice(0, quoteIdx).trim().replace(/\.$/, '') : rest.trim())
+    const authors = clean(quoteIdx > 0 ? rest.slice(0, quoteIdx).trim().replace(/\.$/, '') : rest.trim())
     // title: between the first pair of quotes, curly or straight. Titles in the source
     // already end with their own "." inside the closing quote, so strip it here too --
     // the template appends its own "." unconditionally when rendering.
     const titleM = rest.match(/“([^”]+)”/) || rest.match(/"([^"]+)"/)
-    const title = titleM ? stripBraces(titleM[1].replace(/\.$/, '')) : ''
+    const title = titleM ? clean(titleM[1].replace(/\.$/, '')) : ''
     // venue: between * *
     const venueM = rest.match(/\*([^*]+)\*/)
-    const venue = venueM ? stripBraces(venueM[1]) : ''
+    const venue = venueM ? clean(venueM[1]) : ''
     // year: last 4-digit number before any URL
     const yearM = rest.match(/\b(19|20)\d{2}\b/)
     const year = yearM ? yearM[0] : ''

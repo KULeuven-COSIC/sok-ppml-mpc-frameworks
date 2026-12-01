@@ -6,6 +6,7 @@ import Footer from '../components/Footer.astro'
 import '../styles/global.css'
 import { readFileSync } from 'fs'
 import { join } from 'path'
+import { section, intro, firstTable, mdInline } from '../lib/mdtable.mjs'
 
 const base = import.meta.env.BASE_URL
 
@@ -27,13 +28,12 @@ function parseNaive(content) {
   return m ? m[1].trim() : ''
 }
 
+// The share-conversion finding (headed "Finding F10: Share Conversions" in the table file)
 function parseInsight(content) {
-  const idx = content.indexOf('#### Insight: Share Conversions')
-  if (idx === -1) return ''
-  const after = content.slice(idx)
-  const m = after.match(/#### Insight: Share Conversions\s*\n\n([^\n]+(?:\n[^\n]+)*)/)
-  if (!m) return ''
-  return m[1].replace(/\n/g, ' ').replace(/`/g, '').replace(/\*(.+?)\*/g, '$1').trim()
+  const m = content.match(/^#### (?:Insight|Finding F\d+): Share Conversions\s*$/m)
+  if (!m) return { title: '', text: '' }
+  const title = m[0].replace(/^#### /, '').trim()
+  return { title, text: intro(section(content, m[0])) }
 }
 
 function splitTitle(title) {
@@ -64,22 +64,25 @@ function parseTableBlocks(section) {
 }
 
 function parseConversionTables(content) {
-  const sameStart = content.indexOf('#### Same-Party-Set Conversion Costs')
-  const crossStart = content.indexOf('#### Cross-Party-Set Conversion Costs')
-  const insightStart = content.indexOf('#### Insight: Share Conversions')
-  const sameSection = content.slice(sameStart, crossStart)
-  const crossSection = content.slice(crossStart, insightStart)
+  const same = section(content, '#### Same-Party-Set Conversion Costs')
+  const cross = section(content, '#### Adding or Omitting Parties')
   return {
-    sameSet: parseTableBlocks(sameSection),
-    crossSet: parseTableBlocks(crossSection),
+    sameSet: parseTableBlocks(same),
+    crossSet: parseTableBlocks(cross),
+    sameIntro: intro(same),
+    crossIntro: intro(cross),
   }
 }
 
 let schemes = []
 let naive = ''
-let insight = ''
+let insight = { title: '', text: '' }
 let sameSet = []
 let crossSet = []
+let sameIntro = ''
+let crossIntro = ''
+// Reference tables shown as written in the appendix
+let refTables = []
 try {
   const raw = readFileSync(repoPath('Tables/MPC-Puzzle/mpc-puzzle.md'), 'utf-8')
   schemes = parseSchemes(raw)
@@ -88,6 +91,24 @@ try {
   const parsed = parseConversionTables(raw)
   sameSet = parsed.sameSet
   crossSet = parsed.crossSet
+  sameIntro = parsed.sameIntro
+  crossIntro = parsed.crossIntro
+  refTables = [
+    { id: 'unified-schemes', title: 'Unified secret-sharing schemes', heading: '#### Unified secret-sharing schemes' },
+    { id: 'notation-mapping', title: 'Mapping prior notations to the unified schemes', heading: '#### Mapping prior notations to the unified schemes' },
+    { id: 'local-conversions', title: 'Local conversion formulas', heading: '##### Local conversion formulas', lead: '#### Local conversions (Proposition 1)' },
+  ].map(t => {
+    const sec = section(raw, t.heading)
+    const tbl = firstTable(sec)
+    const leadText = t.lead ? section(raw, t.lead).split('\n#####')[0].split(/\n\s*\n/).map(p => p.trim()).filter(p => p && p !== '---') : []
+    return {
+      ...t,
+      lead: leadText.map(p => mdInline(p.replace(/\n/g, ' '), base)),
+      intro: mdInline(intro(sec), base),
+      headers: tbl.headers.map(h => mdInline(h, base)),
+      rows: tbl.rows.map(r => r.map(c => mdInline(c, base))),
+    }
+  }).filter(t => t.rows.length)
 } catch (e) {}
 
 const dataJson = JSON.stringify({ sameSet, crossSet })
@@ -246,13 +267,29 @@ const baseUrl = base
       </div>
     </div>
 
+
+    {refTables.filter(t => t.id !== 'local-conversions').map(t => (
+      <section id={t.id} class="mb-16 scroll-mt-24" aria-labelledby={t.id + '-h'}>
+        <h2 id={t.id + '-h'} class="section-heading">{t.title}</h2>
+        {t.lead.map(p => <p class="text-slate-400 text-sm leading-relaxed max-w-3xl mb-3" set:html={p} />)}
+        <p class="section-subheading max-w-3xl" set:html={t.intro} />
+        <div class="overflow-x-auto rounded-lg border border-slate-700">
+          <table class="ref-table">
+            <thead><tr>{t.headers.map(h => <th set:html={h} />)}</tr></thead>
+            <tbody>{t.rows.map(r => <tr>{r.map(c => <td set:html={c} />)}</tr>)}</tbody>
+          </table>
+        </div>
+      </section>
+    ))}
+
     <!-- Conversion Costs -->
     <div class="mb-16" id="conversion-costs" x-data="mpcPuzzle()" x-cloak>
       <h2 class="section-heading flex items-center gap-2">
         <i class="ph ph-arrows-left-right text-purple-400"></i>
         Conversion Costs
       </h2>
-      <p class="section-subheading">Communication cost per secret-shared element, from the paper's Appendix E</p>
+      <p class="section-subheading max-w-3xl" x-show="!isCross" set:html={mdInline(sameIntro, base)} />
+      <p class="section-subheading max-w-3xl" x-show="isCross" x-cloak set:html={mdInline(crossIntro, base)} />
 
       <div class="flex flex-wrap items-center gap-2 mb-3">
         <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider mr-1">Same party set</span>
@@ -267,7 +304,7 @@ const baseUrl = base
         </template>
       </div>
       <div class="flex flex-wrap items-center gap-2 mb-5">
-        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider mr-1">Cross party set</span>
+        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider mr-1">Adding or omitting parties</span>
         <template x-for="t in crossSet" :key="t.key">
           <button
             @click="active = t.key"
@@ -313,12 +350,27 @@ const baseUrl = base
       </div>
     </div>
 
+
+    {refTables.filter(t => t.id === 'local-conversions').map(t => (
+      <section id={t.id} class="mb-16 scroll-mt-24" aria-labelledby={t.id + '-h'}>
+        <h2 id={t.id + '-h'} class="section-heading">{t.title}</h2>
+        {t.lead.map(p => <p class="text-slate-400 text-sm leading-relaxed max-w-3xl mb-3" set:html={p} />)}
+        <p class="section-subheading max-w-3xl" set:html={t.intro} />
+        <div class="overflow-x-auto rounded-lg border border-slate-700">
+          <table class="ref-table">
+            <thead><tr>{t.headers.map(h => <th set:html={h} />)}</tr></thead>
+            <tbody>{t.rows.map(r => <tr>{r.map(c => <td set:html={c} />)}</tr>)}</tbody>
+          </table>
+        </div>
+      </section>
+    ))}
+
     <!-- Key Insight -->
     <div class="mb-12">
       <aside class="card border-l-2 border-l-brand-500 sm:p-8">
-        <p class="eyebrow">Insight</p>
-        <h2 class="mt-2 font-serif font-semibold text-xl text-white">Share conversions</h2>
-        <p class="mt-3 text-slate-300 max-w-3xl leading-relaxed">{insight}</p>
+        <p class="eyebrow">Finding</p>
+        <h2 class="mt-2 font-serif font-semibold text-xl text-white">{insight.title || 'Share conversions'}</h2>
+        <p class="mt-3 text-slate-300 max-w-3xl leading-relaxed" set:html={mdInline(insight.text, base)} />
         <div class="mt-6 flex flex-wrap gap-3">
           <a href={base + '/paper'} class="btn-primary"><i class="ph ph-file-text" aria-hidden="true"></i> Read the paper</a>
           <a href="https://eprint.iacr.org/2025/1679" target="_blank" rel="noopener noreferrer" class="btn-secondary">
@@ -358,6 +410,9 @@ const baseUrl = base
         ellSymbol: '$\\ell$',
         rangeExample: '$4$–$5\\ell$',
 
+        get isCross() {
+          return this.crossSet.some(t => t.key === this.active)
+        },
         get currentTable() {
           return this.sameSet.find(t => t.key === this.active) || this.crossSet.find(t => t.key === this.active) || null
         },

@@ -57,7 +57,8 @@ for (const op of operations) {
     dataHeaders,
     rows: rows.map(r => {
       const obj = {
-        _N: r['N'] || '—',
+        // n-party rows are written $N$, N or n across the tables
+        _N: (r['N'] || '').replace(/\$/g, '').trim().toUpperCase() || '—',
         _sec: r['Sec.'] || '—',
         _protocol: cleanProtocol(r['Protocol'] || ''),
         _paperUrl: getPaperUrl(r['Protocol'] || ''),

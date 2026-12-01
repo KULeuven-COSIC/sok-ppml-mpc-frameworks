@@ -45,6 +45,8 @@ function parseGenealogyMd(content: string) {
     const line = raw.trim()
     if (line.startsWith('#### Nodes')) { section = 'nodes'; continue }
     if (line.startsWith('#### Edges')) { section = 'edges'; continue }
+    // Any other heading ends the current section (the file closes with a navigation table)
+    if (line.startsWith('#')) { section = ''; continue }
     if (!line.startsWith('|') || /^\|\s*[-:]+/.test(line)) continue
 
     const cells = line.split('|').slice(1, -1).map(c => c.trim())
@@ -107,7 +109,7 @@ const maxYear = nodeYears.length ? Math.max(...nodeYears) : new Date().getFullYe
     <h1 class="page-title mt-2">Protocol Genealogy</h1>
     <p class="page-lede">
       How MPC-based PPML frameworks have evolved and influenced each other from {minYear} to {maxYear}.
-      Arrows show lineage — <em>extends</em> (solid) or <em>inspires</em> (dashed).
+      Arrows show which works influenced or directly extended others.
     </p>
   </section>
 
@@ -147,13 +149,11 @@ const maxYear = nodeYears.length ? Math.max(...nodeYears) : new Date().getFullYe
       <!-- Legend -->
       <div class="flex items-center gap-4 ml-auto text-xs text-slate-500">
         <span class="flex items-center gap-1.5">
-          <span class="inline-block w-6 border-t-2 border-slate-300"></span>
-          extends
+          <span class="inline-block w-6 border-t-2 border-slate-500" aria-hidden="true"></span>
+          influenced or extended
         </span>
-        <span class="flex items-center gap-1.5">
-          <span class="inline-block w-6 border-t-2 border-dashed border-slate-500"></span>
-          inspires
-        </span>
+        <span class="flex items-center gap-1.5"><i class="ph ph-shield-check" aria-hidden="true"></i> malicious security</span>
+        <span class="flex items-center gap-1.5"><i class="ph ph-sparkle" aria-hidden="true"></i> transformer-specific</span>
       </div>
     </div>
 

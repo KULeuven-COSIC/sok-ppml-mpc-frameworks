@@ -15,23 +15,27 @@ function getPaperUrl(cell) {
   return null
 }
 
-function parseMdTable(filePath) {
+// The file holds two tables: a short summary of SoKs, then the full comparison
+// with surveys (the appendix table). Read every table and use the full one.
+function parseMdTables(filePath) {
   try {
     const content = readFileSync(repoPath(filePath), 'utf-8')
-    const lines = content.split('\n')
-    const tableLines = []
-    let inTable = false
-    for (const line of lines) {
-      if (line.trim().startsWith('|')) { inTable = true; tableLines.push(line.trim()) }
-      else if (inTable && line.trim() === '') break
+    const tables = []
+    let cur = null
+    for (const raw of content.split('\n')) {
+      const line = raw.trim()
+      if (line.startsWith('|')) { (cur ||= []).push(line) }
+      else if (cur) { tables.push(cur); cur = null }
     }
-    if (tableLines.length < 3) return []
-    const headers = tableLines[0].split('|').slice(1, -1).map(h => h.trim())
-    return tableLines.slice(2).map(line => {
-      const cells = line.split('|').slice(1, -1).map(c => c.trim())
-      const obj = {}
-      headers.forEach((h, i) => { obj[h] = cells[i] || '' })
-      return obj
+    if (cur) tables.push(cur)
+    return tables.filter(t => t.length >= 3).map(t => {
+      const headers = t[0].split('|').slice(1, -1).map(h => h.trim())
+      return t.slice(2).map(line => {
+        const cells = line.split('|').slice(1, -1).map(c => c.trim())
+        const obj = {}
+        headers.forEach((h, i) => { obj[h] = cells[i] || '' })
+        return obj
+      })
     })
   } catch { return [] }
 }
@@ -49,7 +53,8 @@ function norm(s) {
   return t
 }
 
-const rawRows = parseMdTable('Tables/Related-work/related-work-comparison.md')
+const rawRows = parseMdTables('Tables/Related-work/related-work-comparison.md')
+  .find(t => t.length && 'SoK/Survey' in t[0]) || []
 
 const boolCols = ['MPC', 'FSS', 'FHE', 'TEE', 'Hybrid', 'C/S', 'TTP', 'Outsourcing', 'Inference', 'Training']
 
@@ -68,7 +73,9 @@ const rows = rawRows.map((r, idx) => {
     isOurs,
   }
   for (const col of boolCols) {
-    obj[col] = norm(r[col])
+    // "Hybrid" is headed "Hybrid (MPC/(F)HE)" in the table
+    const key = Object.keys(r).find(k => k === col || k.startsWith(col + ' ')) || col
+    obj[col] = norm(r[key])
   }
   return obj
 })
