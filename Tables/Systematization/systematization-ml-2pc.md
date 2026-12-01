@@ -4,19 +4,19 @@
 
 ### Overview of supported ML functionalities in 2PC frameworks. (✓) indicates explicit protocol support; (◐) denotes availability of underlying primitives; (✗) denotes no support.
 
-| Scheme                                                 | Year | Parties | Linear |  Conv | Truncation    |  ReLU | SoftMax | Sigmoid | Normalisation |  GeLU |
+| Scheme                                                 | Year | Parties | Linear |  Conv | Truncation    |  ReLU | Softmax | Sigmoid | Normalization |  GELU |
 | ------------------------------------------------------ | ---: | :-----: | :----: | :---: | :------------ | :---: | :-----: | :-----: | :-----------: | :---: |
 | SecureML [133](../../Bibliography/references.md#SecureML/DBLP:conf/sp/MohasselZ17)      | 2017 |    2    |    ✓   |   ✓   | Probabilistic |   ✓   |    ✓    |    ✗    |       ✗       |   ✗   |
 | DeepSecure [157](../../Bibliography/references.md#Deepsecure/DBLP:conf/dac/RouhaniRK18) | 2017 |    2    |    ✓   |   ✓   | ✗             | ◐ [T2] |  ◐ [T2]  |  ◐ [T2]  |       ✗       |   ✗   |
-| MiniONN [115](../../Bibliography/references.md#MiniONN/DBLP:conf/ccs/LiuJLA17)          | 2017 |    2    |    ✓   |   ✓   | ✓             |   ✓   |    ✗    |    ✓    |       ✗       |   ✗   |
-| Chameleon [154](../../Bibliography/references.md#Chameleon/DBLP:conf/ccs/RiaziWTS0K18)  | 2017 |    2    |    ✓   |   ✓   | ✓             |   ✓   |    ✗    |    ✓    |       ✗       |   ✗   |
+| MiniONN [115](../../Bibliography/references.md#MiniONN/DBLP:conf/ccs/LiuJLA17)          | 2017 |    2    |    ✓   |   ✓   | Not specified |   ✓   |    ✗    |    ✓    |       ✗       |   ✗   |
+| Chameleon [154](../../Bibliography/references.md#Chameleon/DBLP:conf/ccs/RiaziWTS0K18)  | 2017 |    2    |    ✓   |   ✓   | Not specified |   ✓   |    ✗    |    ✓    |       ✗       |   ✗   |
 | Gazelle [94](../../Bibliography/references.md#Gazelle/DBLP:conf/uss/JuvekarVC18)       | 2018 |    2    |    ✓   |   ✓   | ✗             |   ✓   |    ✗    |    ✗    |       ✗       |   ✗   |
 | Quotient [6](../../Bibliography/references.md#Quotient/DBLP:conf/ccs/0002SKG19)       | 2019 |    2    |    ✓   |   ✓   | ✗             |   ✓   |    ✗    |    ✗    |       ◐       |   ✗   |
 | Delphi [131](../../Bibliography/references.md#delphi/DBLP:conf/uss/MishraLSZP20)        | 2020 |    2    |    ✓   |   ✓   | Probabilistic |   ✓   |    ✗    |    ✗    |       ✗       |   ✗   |
 | CryptFlow2 [150](../../Bibliography/references.md#cryptflow2/DBLP:conf/ccs/RatheeR0CGR020) | 2020 |  2  |    ✓   |   ✓   | Faithful      |   ✓   |    ✗    |    ✗    |       ✗       |   ✗   |
 | MediSC [117](../../Bibliography/references.md#MediSC/DBLP:conf/esorics/LiuZYY21)       | 2021 |    2    |    ✓   |   ✓   | Probabilistic |   ✓   |    ✗    |    ✗    |       ✗       |   ✗   |
 | COINN [90](../../Bibliography/references.md#COINN/DBLP:conf/ccs/HussainJSK21)         | 2021 |    2    |    ✓   |   ✓   | ✗             |   ✓   |    ✗    |    ✗    |       ✗       |   ✗   |
-| Muse [107](../../Bibliography/references.md#Muse/DBLP:conf/uss/LehmkuhlMSP21)           | 2021 |    2    |    ✓   |   ✓   | ✓             |   ✓   |    ✗    |    ✗    |       ✗       |   ✗   |
+| Muse [107](../../Bibliography/references.md#Muse/DBLP:conf/uss/LehmkuhlMSP21)           | 2021 |    2    |    ✓   |   ✓   | Not specified |   ✓   |    ✗    |    ✗    |       ✗       |   ✗   |
 | AriaNN [158](../../Bibliography/references.md#ariann/DBLP:journals/popets/RyffelTPB22)  | 2021 |    2    |    ✓   |   ✓   | Probabilistic |   ✓   |    ✗    |    ✗    |       ✓       |   ✗   |
 | SirNN [149](../../Bibliography/references.md#Sirnn/DBLP:conf/sp/RatheeRGGSCR21)         | 2021 |    2    |    ✓   |   ✓   | Faithful      |   ✓   |  ◐ [T1]  |    ✓    |       ✓       |   ✗   |
 | ABY2.0 [138](../../Bibliography/references.md#ABY2/DBLP:conf/uss/Patra0SY21)            | 2021 |    2    |    ✓   |   ✓   | Probabilistic |   ✓   |    ✓    |    ✓    |       ✗       |   ✗   |
@@ -29,12 +29,12 @@
 | SecFloat [148](../../Bibliography/references.md#SecFloat/DBLP:conf/sp/RatheeB00CR22)    | 2022 |    2    |  ◐ [T1] | ◐ [T1] | Faithful      | ◐ [T1] |  ◐ [T1]  |  ◐ [T1]  |       ✓       |   ✗   |
 | Llama [79](../../Bibliography/references.md#Llama/DBLP:journals/popets/GuptaKCG22)     | 2022 |    2    |    ✓   |   ✓   | Faithful      |   ✓   |    ✓    |    ✓    |     ◐ [T1]     |   ✗   |
 | MPCFormer [108](../../Bibliography/references.md#MPCFORMER/DBLP:conf/iclr/LiWSGXZ23)    | 2023 |    2    |    ✓   |   ✗   | Not specified |   ✗   |    ✓    |    ✗    |       ✗       |   ✓   |
-| Primer [204](../../Bibliography/references.md#Primer/DBLP:conf/dac/ZhengLJ23)          | 2023 |    2    |    ✓   |   ✓   | Not specified |   ✗   |    ✗    |    ✗    |       ✗       |   ✗   |
+| Primer [204](../../Bibliography/references.md#Primer/DBLP:conf/dac/ZhengLJ23)          | 2023 |    2    |    ✓   |   ✓   | Not specified |   ✗   | ◐ [T2]  |    ✗    |       ✗       |   ✗   |
 | FastSecNet [81](../../Bibliography/references.md#FastSecNet/DBLP:journals/tifs/HaoLCXZ23) | 2023 | 2 |  ✓ | ✓ | Probabilistic | ✓ | ✗ | ✗ | ✗ | ✗ |
 | Rathee et al. [147](../../Bibliography/references.md#SecureFloatingTraining/DBLP:conf/uss/RatheeB00S23) | 2023 | 2 | ✓ | ✓ | Faithful | ✗ | ✗ | ✗ | ✗ | ✗ |
 | Orca [92](../../Bibliography/references.md#Orca/DBLP:conf/sp/JawalkarGBCGS24)         | 2023 |    2    |    ✓   |   ✓   | Stochastic    |   ✓   |    ✓    |    ✗    |       ✗       |   ✗   |
 | FssNN [186](../../Bibliography/references.md#FSSNN/ProvSec24/10.1007/978-981-96-0957-4_8) | 2023 | 2 | ✓ | ✓ | Not specified | ✓ | ✗ | ✗ | ✗ | ✗ |
-| Sigma [78](../../Bibliography/references.md#Sigma/DBLP:journals/popets/GuptaJMCGPS24) | 2023 |    2    |    ✓   |   ✓   | Faithful      |   ✓   |    ✗    |    ✓    |       ✓       |   ✓   |
+| Sigma [78](../../Bibliography/references.md#Sigma/DBLP:journals/popets/GuptaJMCGPS24) | 2023 |    2    |    ✓   |   ✓   | Faithful      |   ✓   | ✓       |    ✓    |       ✓       |   ✓   |
 | Bolt [137](../../Bibliography/references.md#BOLT/DBLP:conf/sp/PangZMZS24)              | 2023 |    2    |    ✓   |   ✓   | Probabilistic |   ✗   |    ✓    |    ✗    |       ✓       |   ✓   |
 | Nimbus [111](../../Bibliography/references.md#Nimbus/DBLP:conf/nips/LiYTLWWYZZGL24)    | 2024 |    2    |    ✓   |   ✓   | Stochastic    |   ✗   |    ✓    |    ✗    |       ✗       |   ✓   |
 | SIMC 2.0 [183](../../Bibliography/references.md#Simc2/DBLP:journals/tdsc/XuHZXNHLD24)  | 2024 |    2    |    ✓   |   ✓   | ✗             | ◐ [T2] |    ✗    |    ✗    |       ✗       |   ✗   |

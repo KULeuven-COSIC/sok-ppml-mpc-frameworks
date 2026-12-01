@@ -4,7 +4,7 @@
 
 ### Overview of supported ML functionalities in multi-party frameworks. (✓) explicit protocol support; (◐) underlying primitives available; (✗) no support.
 
-| Scheme                                                      | Year | Parties | Linear | Conv | Truncation    |  ReLU | SoftMax | Sigmoid | Normalisation | GeLU |
+| Scheme                                                      | Year | Parties | Linear | Conv | Truncation    |  ReLU | Softmax | Sigmoid | Normalization | GELU |
 | ----------------------------------------------------------- | ---: | :-----: | :----: | :--: | :------------ | :---: | :-----: | :-----: | :-----------: | :--: |
 | ABY3 [132](../../Bibliography/references.md#ABY3/DBLP:conf/ccs/MohasselR18)                             | 2018 |    3    |    ✓   |   ✗  | Probabilistic |   ✓   |    ✗    |    ✓    |       ✗       |   ✗  |
 | SecureNN [178](../../Bibliography/references.md#SecureNN/DBLP:journals/popets/WaghGC19)                 | 2018 |    3    |    ✓   |   ✓  | Probabilistic |   ✓   |    ✗    |    ✓    |       ✓       |   ✗  |
