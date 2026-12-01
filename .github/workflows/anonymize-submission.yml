@@ -225,6 +225,12 @@ jobs:
             s = s.replace(' An earlier version is available as [IACR ePrint 2025/1679](https://eprint.iacr.org/2025/1679); cite it when using the paper\'s findings.', '');
             fs.writeFileSync(SKILL_README, s);
           }
+          const SKILL_MD = 'skills/ppml-frameworks-paper/SKILL.md';
+          if (fs.existsSync(SKILL_MD)) {
+            let s = fs.readFileSync(SKILL_MD, 'utf8');
+            s = s.replace(' An earlier version is available as [IACR ePrint 2025/1679](https://eprint.iacr.org/2025/1679).', '');
+            fs.writeFileSync(SKILL_MD, s);
+          }
           if (fs.existsSync(SKILL_PAPER)) {
             let s = fs.readFileSync(SKILL_PAPER, 'utf8');
             s = s.replace('in an open-source repository available at https://github.com/KULeuven-COSIC/sok-ppml-mpc-frameworks.', 'in an open-source repository (this repository).');
