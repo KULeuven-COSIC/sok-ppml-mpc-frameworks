@@ -18,7 +18,7 @@
 | $f(\cdot)$ | Function |
 | $\Lambda$ | Computation security parameter |
 | $\kappa$ | Statistical security parameter |
-| $s$ | slack in SPDZ2k [45](../Bibliography/references.md#SPDZ2K/DBLP:conf/crypto/CramerDESX18); $s + \log s = \kappa$ |
+| $s$ | slack in SPDZ2k [46](../Bibliography/references.md#SPDZ2K/DBLP:conf/crypto/CramerDESX18); $s + \log s = \kappa$ |
 | $\mathsf{CT}$ | Size of an HE ciphertext |
 | $\mathsf{a / r / m}$ | additive / replicated / masked secret sharing |
 | $\xleftarrow{\$_{i,j}} M$ | Uniform random sampling from a set $M$ from a shared PRNG seed between parties $P_i$ and $P_j$ |
