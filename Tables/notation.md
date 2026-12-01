@@ -16,9 +16,10 @@
 | $n$ | Vector size, unless mentioned explicitly |
 | $\mu / \nu$ | Input/Output bitwidth in mixed computation |
 | $f(\cdot)$ | Function |
-| $\Lambda$ | Computation security parameter |
+| $\Lambda$ | Computational security parameter |
 | $\kappa$ | Statistical security parameter |
-| $s$ | slack in SPDZ2k [45](../Bibliography/references.md#SPDZ2K/DBLP:conf/crypto/CramerDESX18); $s + \log s = \kappa$ |
+| $s$ | Slack in SPDZ2k [46](../Bibliography/references.md#SPDZ2K/DBLP:conf/crypto/CramerDESX18), chosen such that $s - \log(s+1) \geq \kappa$ |
+| $k$, $\sigma$ | Protocol-specific extra bits, as defined in the cited work (see the theoretical cost tables) |
 | $\mathsf{CT}$ | Size of an HE ciphertext |
 | $\mathsf{a / r / m}$ | additive / replicated / masked secret sharing |
 | $\xleftarrow{\$_{i,j}} M$ | Uniform random sampling from a set $M$ from a shared PRNG seed between parties $P_i$ and $P_j$ |
@@ -56,6 +57,7 @@
 | 🤖 ML Support | [2PC](Systematization/systematization-ml-2pc.md), [MPC](Systematization/systematization-ml-mpc.md) |
 | 🔐 Theoretical Costs | [Dot-Product](Theoretical-analysis/theoretical-analysis-dot-product.md), [Truncation](Theoretical-analysis/theoretical-analysis-truncation.md), [ReLU](Theoretical-analysis/theoretical-analysis-relu.md), [Softmax](Theoretical-analysis/theoretical-analysis-softmax.md), [Sigmoid](Theoretical-analysis/theoretical-analysis-sigmoid.md), [GELU](Theoretical-analysis/theoretical-analysis-gelu.md), [Normalization](Theoretical-analysis/theoretical-analysis-normalization.md) |
 | 🧩 MPC Puzzle | [MPC Puzzle](MPC-Puzzle/mpc-puzzle.md) |
+| 📌 Findings & Gaps | [Findings & Research Gaps](Findings/findings.md) |
 | 📖 Bibliography | [Bibliography](../Bibliography/references.md) |
 
 [← Back to README](../README.md)
