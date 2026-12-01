@@ -1,0 +1,68 @@
+---
+import '../styles/global.css'
+
+export interface Props {
+  title: string
+  description?: string
+}
+const {
+  title,
+  description = 'A living systematization of MPC-based privacy-preserving ML frameworks: protocols, security models and theoretical costs.',
+} = Astro.props
+const base = import.meta.env.BASE_URL
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title} | SoK PPML-MPC</title>
+  <meta name="description" content={description} />
+  <meta property="og:title" content={title + ' | SoK PPML-MPC'} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#fbfbf8" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0c0d10" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href={base + '/favicon.svg'} />
+
+  <!-- Theme: applied before first paint to avoid a flash -->
+  <script is:inline>
+    (function () {
+      var stored = null
+      try { stored = localStorage.getItem('theme') } catch (e) {}
+      var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
+      document.documentElement.classList.toggle('dark', dark)
+      window.__toggleTheme = function () {
+        var next = !document.documentElement.classList.contains('dark')
+        document.documentElement.classList.toggle('dark', next)
+        try { localStorage.setItem('theme', next ? 'dark' : 'light') } catch (e) {}
+      }
+    })()
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" />
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})">
+  </script>
+  <!-- Alpine.js -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.3/dist/cdn.min.js"></script>
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js"></script>
+</head>
+<body class="min-h-screen flex flex-col">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <slot name="navbar" />
+  <main id="main" class="flex-1">
+    <slot />
+  </main>
+  <slot name="footer" />
+</body>
+</html>

@@ -1,0 +1,136 @@
+---
+import { navGroups, isActive, REPO_URL } from '../lib/nav.mjs'
+
+const base = import.meta.env.BASE_URL
+const groups = navGroups(base)
+const currentPath = Astro.url.pathname
+const groupActive = (g) => g.items.some((i) => isActive(currentPath, i.href, base))
+---
+<header
+  x-data="{ open: null, mobile: false }"
+  @keydown.escape.window="open = null; mobile = false"
+  class="sticky top-0 z-50 border-b border-slate-700 bg-navy-950/85 backdrop-blur supports-[backdrop-filter]:bg-navy-950/75"
+>
+  <nav aria-label="Main" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-[var(--nav-h)] gap-4">
+      <!-- Wordmark -->
+      <a href={base} class="flex items-baseline gap-2 shrink-0" aria-label="SoK PPML-MPC, home">
+        <span class="font-serif font-semibold text-[1.05rem] tracking-tight text-white">SoK PPML-MPC</span>
+        <span class="hidden lg:inline font-mono text-[0.68rem] uppercase tracking-[0.12em] text-slate-500">living systematization</span>
+      </a>
+
+      <!-- Desktop: grouped menus -->
+      <ul class="hidden md:flex items-center gap-1" @click.outside="open = null">
+        {groups.map((g, gi) => (
+          <li class="relative" @focusout={`if (!$el.contains($event.relatedTarget) && open === ${gi}) open = null`}>
+            <button
+              type="button"
+              class={`inline-flex items-center gap-1 px-3 py-2 rounded-md text-sm font-medium transition-colors ${groupActive(g) ? 'text-white' : 'text-slate-400 hover:text-white'}`}
+              aria-haspopup="true"
+              x-bind:aria-expanded={`open === ${gi}`}
+              aria-controls={`menu-${gi}`}
+              @click={`open = open === ${gi} ? null : ${gi}`}
+            >
+              {g.label}
+              <i class="ph ph-caret-down text-xs transition-transform" x-bind:class={`open === ${gi} && 'rotate-180'`} aria-hidden="true"></i>
+            </button>
+            <div
+              id={`menu-${gi}`}
+              class="menu-panel absolute left-0 top-full mt-1 w-80 rounded-lg border border-slate-700 bg-navy-800 p-1.5 shadow-[0_12px_32px_-12px_rgb(0_0_0/0.25)]"
+              data-open="false"
+              x-bind:data-open={`open === ${gi} ? 'true' : 'false'`}
+            >
+              <ul>
+                {g.items.map((item) => (
+                  <li>
+                    <a
+                      href={item.href}
+                      class={`block rounded-md px-3 py-2 transition-colors hover:bg-navy-900 ${isActive(currentPath, item.href, base) ? 'bg-navy-900' : ''}`}
+                      aria-current={isActive(currentPath, item.href, base) ? 'page' : undefined}
+                      @click="open = null"
+                    >
+                      <span class="block text-sm font-medium text-white">{item.label}</span>
+                      <span class="block text-xs text-slate-500 mt-0.5">{item.desc}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+        <li>
+          <a
+            href={base + '/contribute'}
+            class={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${isActive(currentPath, base + '/contribute', base) ? 'text-white' : 'text-slate-400 hover:text-white'}`}
+            aria-current={isActive(currentPath, base + '/contribute', base) ? 'page' : undefined}
+          >Contribute</a>
+        </li>
+      </ul>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-1">
+        <button
+          type="button"
+          class="theme-toggle p-2 rounded-md text-slate-400 hover:text-white hover:bg-navy-900 transition-colors"
+          aria-label="Toggle dark mode"
+          onclick="window.__toggleTheme && window.__toggleTheme()"
+        >
+          <i class="ph ph-moon text-lg dark:hidden" aria-hidden="true"></i>
+          <i class="ph ph-sun text-lg hidden dark:inline" aria-hidden="true"></i>
+        </button>
+        <a
+          href={REPO_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="p-2 rounded-md text-slate-400 hover:text-white hover:bg-navy-900 transition-colors"
+          aria-label="GitHub repository (opens in a new tab)"
+        >
+          <i class="ph ph-github-logo text-lg" aria-hidden="true"></i>
+        </a>
+        <button
+          type="button"
+          class="md:hidden p-2 rounded-md text-slate-400 hover:text-white hover:bg-navy-900"
+          aria-controls="mobile-menu"
+          x-bind:aria-expanded="mobile"
+          x-bind:aria-label="mobile ? 'Close menu' : 'Open menu'"
+          aria-label="Open menu"
+          @click="mobile = !mobile"
+        >
+          <i class="ph ph-list text-xl" x-show="!mobile" aria-hidden="true"></i>
+          <i class="ph ph-x text-xl" x-show="mobile" x-cloak aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile: the same groups, stacked -->
+  <div
+    id="mobile-menu"
+    class="menu-panel md:hidden absolute inset-x-0 top-full border-b border-slate-700 bg-navy-950 max-h-[calc(100dvh-var(--nav-h))] overflow-y-auto"
+    style="--origin: top center"
+    data-open="false"
+    x-bind:data-open="mobile ? 'true' : 'false'"
+  >
+    <div class="px-4 py-3">
+      {groups.map((g) => (
+        <div class="py-2">
+          <div class="eyebrow px-3 pb-1">{g.label}</div>
+          <ul>
+            {g.items.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class={`block rounded-md px-3 py-2.5 text-[0.95rem] ${isActive(currentPath, item.href, base) ? 'text-white bg-navy-900' : 'text-slate-300 hover:bg-navy-900'}`}
+                  aria-current={isActive(currentPath, item.href, base) ? 'page' : undefined}
+                >{item.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <div class="py-2 border-t border-slate-700 mt-1">
+        <a href={base + '/contribute'} class="block rounded-md px-3 py-2.5 text-[0.95rem] text-slate-300 hover:bg-navy-900">Contribute a framework</a>
+      </div>
+    </div>
+  </div>
+</header>

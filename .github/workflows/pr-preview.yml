@@ -1,7 +1,7 @@
 name: PR Preview
 
-# Builds the live site (Astro app on the gh-pages branch) with this PR's
-# Tables/, Bibliography/, README.md and CONTRIBUTING.md, and publishes it to
+# Builds the site in site/ with this PR's content (Tables/, Bibliography/,
+# Paper/ and the site source itself), and publishes it to
 #   https://kuleuven-cosic.github.io/sok-ppml-mpc-frameworks/pr-preview/pr-<N>/
 # via the pages-deploy branch that GitHub Pages serves. A sticky comment on the
 # PR links to it, and the preview is removed when the PR is closed or merged.
@@ -9,10 +9,10 @@ on:
   pull_request:
     types: [opened, reopened, synchronize, closed]
     paths:
+      - 'site/**'
       - 'Tables/**'
       - 'Bibliography/**'
-      - 'README.md'
-      - 'CONTRIBUTING.md'
+      - 'Paper/**'
       - '.github/workflows/pr-preview.yml'
 
 concurrency:
@@ -35,19 +35,6 @@ jobs:
         if: github.event.action != 'closed'
         uses: actions/checkout@v4
 
-      - name: Checkout site source (gh-pages)
-        if: github.event.action != 'closed'
-        uses: actions/checkout@v4
-        with:
-          ref: gh-pages
-          path: site
-
-      - name: Copy PR content into the site
-        if: github.event.action != 'closed'
-        run: |
-          rm -rf site/Tables site/Bibliography
-          cp -R Tables Bibliography README.md CONTRIBUTING.md site/
-
       - name: Setup Node.js
         if: github.event.action != 'closed'
         uses: actions/setup-node@v4
@@ -61,12 +48,9 @@ jobs:
         working-directory: site
         run: |
           npm ci
+          node scripts/copy-paper.mjs
           npx astro build --base "$PREVIEW_BASE"
-          if [ -f scripts/generate-frameworks.cjs ]; then
-            node scripts/generate-frameworks.cjs dist
-          else
-            echo "scripts/generate-frameworks.cjs not on gh-pages yet, skipping frameworks.json"
-          fi
+          node scripts/generate-frameworks.cjs dist
           touch dist/.nojekyll
 
       - name: Deploy or remove preview

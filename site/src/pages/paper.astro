@@ -1,0 +1,64 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Navbar from '../components/Navbar.astro'
+import Footer from '../components/Footer.astro'
+import Citation from '../components/Citation.astro'
+import { EPRINT_URL, PAPER_PDF, REPO_URL } from '../lib/nav.mjs'
+
+const base = import.meta.env.BASE_URL
+const b = base.endsWith('/') ? base.slice(0, -1) : base
+const pdf = `${b}/${PAPER_PDF}`
+---
+
+<Layout title="Paper" description="Read the latest version of the SoK on MPC-based privacy-preserving ML in the browser.">
+  <Navbar slot="navbar" />
+
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-6">
+    <p class="eyebrow">Paper</p>
+    <h1 class="page-title mt-2 max-w-4xl">
+      SoK: Connecting the Dots in Privacy-Preserving ML — Systematization of MPC Protocols and Conversions Between Secret Sharing Schemes
+    </h1>
+    <p class="page-lede">
+      Martin Zbudila, Ajith Suresh, Hossein Yalame, Omid Mirzamohammadi, Aysajan Abidin, Bart Preneel
+    </p>
+    <p class="mt-1 text-sm text-slate-500">KU Leuven COSIC · Technology Innovation Institute · Robert Bosch GmbH</p>
+
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a href={pdf} download class="btn-primary"><i class="ph ph-download-simple" aria-hidden="true"></i> Download PDF</a>
+      <a href={pdf} target="_blank" rel="noopener" class="btn-secondary">
+        <i class="ph ph-arrow-square-out" aria-hidden="true"></i> Open in new tab
+      </a>
+      <a href={EPRINT_URL} target="_blank" rel="noopener noreferrer" class="btn-ghost">
+        ePrint 2025/1679 <i class="ph ph-arrow-up-right text-xs" aria-hidden="true"></i>
+      </a>
+    </div>
+    <p class="mt-4 text-sm text-slate-500 max-w-3xl">
+      This is the latest version of the paper, kept in the
+      <a href={REPO_URL + '/tree/main/Paper'} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-slate-500 hover:text-white">repository</a>.
+      It may be newer than the version on ePrint.
+    </p>
+  </section>
+
+  <!-- Inline viewer (desktop and tablet). Phones get the buttons above instead. -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Paper viewer">
+    <div class="hidden md:block border border-slate-700 rounded-lg overflow-hidden bg-navy-900">
+      <object data={pdf + '#view=FitH'} type="application/pdf" class="block w-full h-[calc(100dvh-8rem)] min-h-[640px]" aria-label="Paper PDF">
+        <div class="p-8 text-center text-slate-400">
+          <p>Your browser cannot show the PDF inline.</p>
+          <a href={pdf} class="btn-primary mt-4">Download the PDF</a>
+        </div>
+      </object>
+    </div>
+    <div class="md:hidden card text-center">
+      <i class="ph ph-file-pdf text-3xl text-brand-500" aria-hidden="true"></i>
+      <p class="mt-3 text-sm text-slate-400">The PDF reads best in your device's own viewer.</p>
+      <a href={pdf} target="_blank" rel="noopener" class="btn-primary mt-4 w-full">Open the PDF</a>
+    </div>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="max-w-3xl"><Citation /></div>
+  </section>
+
+  <Footer slot="footer" />
+</Layout>

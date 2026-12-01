@@ -1,0 +1,51 @@
+---
+// BibTeX block with an accessible copy button. Used on the home and paper pages.
+const citation = `@misc{zbudila2025sok,
+  title  = {{SoK}: Connecting the Dots in Privacy-Preserving {ML} ---
+             Systematization of {MPC} Protocols and Conversions
+             Between Secret Sharing Schemes},
+  author = {Zbudila, Martin and Suresh, Ajith and Yalame, Mohammad Hossein
+             and Mirzamohammadi, Saeid and Abidin, Aysajan and Preneel, Bart},
+  year   = {2025},
+  note   = {Cryptology ePrint Archive, Report 2025/1679}
+}`
+---
+<div class="citation min-w-0">
+  <div class="flex items-center justify-between mb-2">
+    <h3 class="eyebrow">BibTeX</h3>
+    <button type="button" class="copy-citation btn-ghost px-2 py-1 text-xs" aria-label="Copy BibTeX citation">
+      <span class="relative inline-grid place-items-center w-4 h-4" aria-hidden="true">
+        <i class="copy-icon ph ph-copy col-start-1 row-start-1" data-hidden="false"></i>
+        <i class="copy-icon ph ph-check col-start-1 row-start-1 text-emerald-500" data-hidden="true"></i>
+      </span>
+      <span class="copy-label">Copy</span>
+    </button>
+  </div>
+  <pre class="citation-block bg-navy-900 border border-slate-700 rounded-lg p-4 text-xs text-slate-300 overflow-x-auto leading-relaxed"><code>{citation}</code></pre>
+  <span class="copy-status sr-only" aria-live="polite"></span>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.citation').forEach((root) => {
+    const btn = root.querySelector<HTMLButtonElement>('.copy-citation')
+    const [copyIcon, checkIcon] = Array.from(root.querySelectorAll<HTMLElement>('.copy-icon'))
+    const label = root.querySelector<HTMLElement>('.copy-label')
+    const status = root.querySelector<HTMLElement>('.copy-status')
+    let timer: number | undefined
+    btn?.addEventListener('click', async () => {
+      const text = root.querySelector('.citation-block')?.textContent || ''
+      try { await navigator.clipboard.writeText(text) } catch { return }
+      copyIcon.dataset.hidden = 'true'
+      checkIcon.dataset.hidden = 'false'
+      if (label) label.textContent = 'Copied'
+      if (status) status.textContent = 'Citation copied to clipboard'
+      window.clearTimeout(timer)
+      timer = window.setTimeout(() => {
+        copyIcon.dataset.hidden = 'false'
+        checkIcon.dataset.hidden = 'true'
+        if (label) label.textContent = 'Copy'
+        if (status) status.textContent = ''
+      }, 2000)
+    })
+  })
+</script>
