@@ -1,0 +1,53 @@
+name: Build and Deploy the Site
+
+# Builds the Astro site in site/ from main (with Tables/, Bibliography/ and
+# Paper/ from the repository root) and publishes it to the pages-deploy
+# branch that GitHub Pages serves. PR previews live in pages-deploy's
+# pr-preview/ folder (see pr-preview.yml), so that folder is kept.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'Tables/**'
+      - 'Bibliography/**'
+      - 'Paper/**'
+      - '.github/workflows/deploy-site.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: site/package-lock.json
+
+      - name: Build site
+        working-directory: site
+        run: |
+          npm ci
+          npm run build
+          node scripts/generate-frameworks.cjs dist
+          touch dist/.nojekyll
+
+      - name: Publish to the pages-deploy branch
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: pages-deploy
+          folder: site/dist
+          clean-exclude: pr-preview/
+          force: false

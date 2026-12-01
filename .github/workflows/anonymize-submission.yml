@@ -255,6 +255,10 @@ jobs:
           # The non-anonymous paper PDF carries the author block, so it never goes on this branch.
           rm -rf Paper
 
+          # The website source links the live site and the org repository; reviewers get
+          # screenshots instead (docs/website-preview/), so the source is not needed here.
+          rm -rf site
+
       - name: Safety net -- fail if any author/org fingerprint remains
         run: |
           # Author surnames: excludes Bibliography/references.md and Tables/, since both are
