@@ -15,12 +15,16 @@ on:
       - '.github/workflows/deploy-site.yml'
   workflow_dispatch:
 
+# Own queue, separate from PR previews: GitHub keeps only one waiting run per
+# group, so a shared group let a queued preview cancel a waiting site deploy.
+# Pushes to pages-deploy that still overlap are retried by the deploy action.
 concurrency:
-  group: pages-deploy
+  group: site-deploy
   cancel-in-progress: false
 
 permissions:
   contents: write
+  pull-requests: read
 
 jobs:
   build:
@@ -44,10 +48,24 @@ jobs:
           node scripts/generate-frameworks.cjs dist
           touch dist/.nojekyll
 
+      # Previews of closed PRs are dropped here: only open PRs' folders are kept.
+      - name: List previews to keep
+        id: previews
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo 'keep<<EOF'
+            for n in $(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 200 --json number --jq '.[].number'); do
+              echo "pr-preview/pr-$n"
+            done
+            echo 'EOF'
+          } >> "$GITHUB_OUTPUT"
+
       - name: Publish to the pages-deploy branch
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           branch: pages-deploy
           folder: site/dist
-          clean-exclude: pr-preview/
+          clean-exclude: ${{ steps.previews.outputs.keep }}
           force: false

@@ -15,8 +15,9 @@ on:
       - 'Paper/**'
       - '.github/workflows/pr-preview.yml'
 
+# One queue per PR, separate from the site deploy (see deploy-site.yml).
 concurrency:
-  group: pages-deploy
+  group: pr-preview-${{ github.event.pull_request.number }}
   cancel-in-progress: false
 
 permissions:
@@ -31,8 +32,8 @@ jobs:
     env:
       PREVIEW_BASE: /${{ github.event.repository.name }}/pr-preview/pr-${{ github.event.pull_request.number }}
     steps:
+      # Also needed when the PR closes: the removal step commits from a git checkout.
       - name: Checkout PR content
-        if: github.event.action != 'closed'
         uses: actions/checkout@v4
 
       - name: Setup Node.js
