@@ -14,9 +14,7 @@ Beyond reproducing the paper's content, this repository is actively maintained t
 
 ## Full Version
 
-The full version of our paper is available on the Cryptology ePrint Archive: https://eprint.iacr.org/2025/1679.
-
-The latest version of the paper (December 2026), which the tables in this repository follow, is available here: [Paper/sok-ppml-connecting-the-dots.pdf](Paper/sok-ppml-connecting-the-dots.pdf).
+The full version of our paper is on the [Cryptology ePrint Archive](https://eprint.iacr.org/2025/1679), and its latest version (December 2026), which the tables in this repository follow, is [included here](Paper/sok-ppml-connecting-the-dots.pdf).
 
 ---
 
