@@ -1,7 +1,7 @@
 [
   {
     "name": "ABY",
-    "refNum": 55,
+    "refNum": 56,
     "paperUrl": "../../Bibliography/references.md#ABY/DBLP:conf/ndss/Demmler0Z15",
     "year": 2015,
     "parties": "2",
@@ -12,7 +12,7 @@
   },
   {
     "name": "DeepSecure",
-    "refNum": 155,
+    "refNum": 157,
     "paperUrl": "../../Bibliography/references.md#Deepsecure/DBLP:conf/dac/RouhaniRK18",
     "year": 2017,
     "parties": "2",
@@ -30,7 +30,7 @@
   },
   {
     "name": "MiniONN",
-    "refNum": 114,
+    "refNum": 115,
     "paperUrl": "../../Bibliography/references.md#MiniONN/DBLP:conf/ccs/LiuJLA17",
     "year": 2017,
     "parties": "2",
@@ -48,7 +48,7 @@
   },
   {
     "name": "SecureML",
-    "refNum": 131,
+    "refNum": 133,
     "paperUrl": "../../Bibliography/references.md#SecureML/DBLP:conf/sp/MohasselZ17",
     "year": 2017,
     "parties": "2",
@@ -66,7 +66,7 @@
   },
   {
     "name": "ABY3",
-    "refNum": 130,
+    "refNum": 132,
     "paperUrl": "../../Bibliography/references.md#ABY3/DBLP:conf/ccs/MohasselR18",
     "year": 2018,
     "parties": "3",
@@ -84,7 +84,7 @@
   },
   {
     "name": "Chameleon",
-    "refNum": 152,
+    "refNum": 154,
     "paperUrl": "../../Bibliography/references.md#Chameleon/DBLP:conf/ccs/RiaziWTS0K18",
     "year": 2018,
     "parties": "2<sup>†</sup>",
@@ -102,7 +102,7 @@
   },
   {
     "name": "Gazelle",
-    "refNum": 93,
+    "refNum": 94,
     "paperUrl": "../../Bibliography/references.md#Gazelle/DBLP:conf/uss/JuvekarVC18",
     "year": 2018,
     "parties": "2",
@@ -120,7 +120,7 @@
   },
   {
     "name": "Gordon et al.",
-    "refNum": 74,
+    "refNum": 75,
     "paperUrl": "../../Bibliography/references.md#DBLP:conf/asiacrypt/GordonR018",
     "year": 2018,
     "parties": "4",
@@ -160,7 +160,7 @@
   },
   {
     "name": "Cryptflow",
-    "refNum": 104,
+    "refNum": 105,
     "paperUrl": "../../Bibliography/references.md#cryptflow/DBLP:conf/sp/0001RCGR020",
     "year": 2019,
     "parties": "3",
@@ -178,7 +178,7 @@
   },
   {
     "name": "PrivPy",
-    "refNum": 108,
+    "refNum": 109,
     "paperUrl": "../../Bibliography/references.md#PrivPy/DBLP:conf/kdd/LiX19",
     "year": 2019,
     "parties": "4",
@@ -218,7 +218,7 @@
   },
   {
     "name": "Riazi et al.",
-    "refNum": 150,
+    "refNum": 152,
     "paperUrl": "../../Bibliography/references.md#DBLP:journals/ieeesp/RiaziRK19",
     "year": 2019,
     "parties": null,
@@ -229,7 +229,7 @@
   },
   {
     "name": "SecureNN",
-    "refNum": 176,
+    "refNum": 178,
     "paperUrl": "../../Bibliography/references.md#SecureNN/DBLP:journals/popets/WaghGC19",
     "year": 2019,
     "parties": "3",
@@ -247,7 +247,7 @@
   },
   {
     "name": "Tanuwidjaja et al.",
-    "refNum": 167,
+    "refNum": 169,
     "paperUrl": "../../Bibliography/references.md#DBLP:conf/ml4cs/TanuwidjajaCK19",
     "year": 2019,
     "parties": null,
@@ -258,7 +258,7 @@
   },
   {
     "name": "BLAZE",
-    "refNum": 137,
+    "refNum": 139,
     "paperUrl": "../../Bibliography/references.md#BLAZE/DBLP:conf/ndss/PatraS20",
     "year": 2020,
     "parties": "3",
@@ -276,7 +276,7 @@
   },
   {
     "name": "Blaze",
-    "refNum": 137,
+    "refNum": 139,
     "paperUrl": "../../Bibliography/references.md#BLAZE/DBLP:conf/ndss/PatraS20",
     "year": 2020,
     "parties": "3",
@@ -298,7 +298,7 @@
   },
   {
     "name": "CrypTFlow",
-    "refNum": 104,
+    "refNum": 105,
     "paperUrl": "../../Bibliography/references.md#cryptflow/DBLP:conf/sp/0001RCGR020",
     "year": 2020,
     "parties": "2/3",
@@ -309,7 +309,7 @@
   },
   {
     "name": "CrypTFlow2",
-    "refNum": 148,
+    "refNum": 150,
     "paperUrl": "../../Bibliography/references.md#cryptflow2/DBLP:conf/ccs/RatheeR0CGR020",
     "year": 2020,
     "parties": "2",
@@ -320,7 +320,7 @@
   },
   {
     "name": "CryptFlow2",
-    "refNum": 148,
+    "refNum": 150,
     "paperUrl": "../../Bibliography/references.md#cryptflow2/DBLP:conf/ccs/RatheeR0CGR020",
     "year": 2020,
     "parties": "2",
@@ -338,7 +338,7 @@
   },
   {
     "name": "Cryptflow2",
-    "refNum": 148,
+    "refNum": 150,
     "paperUrl": "../../Bibliography/references.md#cryptflow2/DBLP:conf/ccs/RatheeR0CGR020",
     "year": 2020,
     "parties": null,
@@ -349,7 +349,7 @@
   },
   {
     "name": "Delphi",
-    "refNum": 129,
+    "refNum": 131,
     "paperUrl": "../../Bibliography/references.md#delphi/DBLP:conf/uss/MishraLSZP20",
     "year": 2020,
     "parties": "2",
@@ -385,7 +385,7 @@
   },
   {
     "name": "Falcon",
-    "refNum": 177,
+    "refNum": 179,
     "paperUrl": "../../Bibliography/references.md#Falcon/DBLP:journals/popets/WaghTBKMR21",
     "year": 2020,
     "parties": "3",
@@ -414,7 +414,7 @@
   },
   {
     "name": "Pulido-Gaytan et al.",
-    "refNum": 139,
+    "refNum": 141,
     "paperUrl": "../../Bibliography/references.md#DBLP:conf/carla/Pulido-GaytanTC20",
     "year": 2020,
     "parties": null,
@@ -425,7 +425,7 @@
   },
   {
     "name": "QuantizedNN",
-    "refNum": 48,
+    "refNum": 49,
     "paperUrl": "../../Bibliography/references.md#DBLP:journals/popets/Dalskov0K20",
     "year": 2020,
     "parties": "2/3",
@@ -436,7 +436,7 @@
   },
   {
     "name": "SWIFT",
-    "refNum": 101,
+    "refNum": 102,
     "paperUrl": "../../Bibliography/references.md#swift/DBLP:conf/uss/KotiPPS21",
     "year": 2020,
     "parties": "3/4",
@@ -454,7 +454,7 @@
   },
   {
     "name": "Shen et al.",
-    "refNum": 160,
+    "refNum": 162,
     "paperUrl": "../../Bibliography/references.md#Efficient3pcNN/DBLP:conf/esorics/ShenCSDF20",
     "year": 2020,
     "parties": "3",
@@ -472,7 +472,7 @@
   },
   {
     "name": "Tanuwidjaja et al.",
-    "refNum": 166,
+    "refNum": 168,
     "paperUrl": "../../Bibliography/references.md#DBLP:journals/access/TanuwidjajaCBK20",
     "year": 2020,
     "parties": null,
@@ -501,7 +501,7 @@
   },
   {
     "name": "Yang",
-    "refNum": 185,
+    "refNum": 187,
     "paperUrl": "../../Bibliography/references.md#DBLP:conf/ml4cs/Yang20",
     "year": 2020,
     "parties": null,
@@ -512,7 +512,7 @@
   },
   {
     "name": "ABY2",
-    "refNum": 136,
+    "refNum": 138,
     "paperUrl": "../../Bibliography/references.md#ABY2/DBLP:conf/uss/Patra0SY21",
     "year": 2021,
     "parties": null,
@@ -523,7 +523,7 @@
   },
   {
     "name": "ABY2.0",
-    "refNum": 136,
+    "refNum": 138,
     "paperUrl": "../../Bibliography/references.md#ABY2/DBLP:conf/uss/Patra0SY21",
     "year": 2021,
     "parties": "2",
@@ -541,7 +541,7 @@
   },
   {
     "name": "COINN",
-    "refNum": 89,
+    "refNum": 90,
     "paperUrl": "../../Bibliography/references.md#COINN/DBLP:conf/ccs/HussainJSK21",
     "year": 2021,
     "parties": "2",
@@ -570,7 +570,7 @@
   },
   {
     "name": "CryptGPU",
-    "refNum": 165,
+    "refNum": 167,
     "paperUrl": "../../Bibliography/references.md#Cryptgpu/DBLP:conf/sp/TanKTW21",
     "year": 2021,
     "parties": "3",
@@ -581,7 +581,7 @@
   },
   {
     "name": "Crypten",
-    "refNum": 99,
+    "refNum": 100,
     "paperUrl": "../../Bibliography/references.md#Crypten/DBLP:conf/nips/KnottVHSIM21",
     "year": 2021,
     "parties": "N<sup>†</sup>",
@@ -592,7 +592,7 @@
   },
   {
     "name": "FALCON",
-    "refNum": 177,
+    "refNum": 179,
     "paperUrl": "../../Bibliography/references.md#Falcon/DBLP:journals/popets/WaghTBKMR21",
     "year": 2021,
     "parties": "3",
@@ -603,7 +603,7 @@
   },
   {
     "name": "Fantastic 4",
-    "refNum": 49,
+    "refNum": 50,
     "paperUrl": "../../Bibliography/references.md#fantasticfour/DBLP:conf/uss/Dalskov0K21",
     "year": 2021,
     "parties": "4",
@@ -614,7 +614,7 @@
   },
   {
     "name": "Fantastic Four",
-    "refNum": 49,
+    "refNum": 50,
     "paperUrl": "../../Bibliography/references.md#fantasticfour/DBLP:conf/uss/Dalskov0K21",
     "year": 2021,
     "parties": "3/4",
@@ -632,7 +632,7 @@
   },
   {
     "name": "Liu et al.",
-    "refNum": 118,
+    "refNum": 119,
     "paperUrl": "../../Bibliography/references.md#DBLP:journals/access/LiuXWZXYV21",
     "year": 2021,
     "parties": null,
@@ -643,7 +643,7 @@
   },
   {
     "name": "MUSE",
-    "refNum": 106,
+    "refNum": 107,
     "paperUrl": "../../Bibliography/references.md#Muse/DBLP:conf/uss/LehmkuhlMSP21",
     "year": 2021,
     "parties": "2<sup>C</sup>",
@@ -654,7 +654,7 @@
   },
   {
     "name": "MediSC",
-    "refNum": 116,
+    "refNum": 117,
     "paperUrl": "../../Bibliography/references.md#MediSC/DBLP:conf/esorics/LiuZYY21",
     "year": 2021,
     "parties": "2<sup>†</sup>",
@@ -672,7 +672,7 @@
   },
   {
     "name": "Muse",
-    "refNum": 106,
+    "refNum": 107,
     "paperUrl": "../../Bibliography/references.md#Muse/DBLP:conf/uss/LehmkuhlMSP21",
     "year": 2021,
     "parties": "2",
@@ -690,7 +690,7 @@
   },
   {
     "name": "Pulido-Gaytan et al.",
-    "refNum": 140,
+    "refNum": 142,
     "paperUrl": "../../Bibliography/references.md#DBLP:journals/ppna/Pulido-GaytanTC21",
     "year": 2021,
     "parties": null,
@@ -701,7 +701,7 @@
   },
   {
     "name": "SiRnn",
-    "refNum": 147,
+    "refNum": 149,
     "paperUrl": "../../Bibliography/references.md#Sirnn/DBLP:conf/sp/RatheeRGGSCR21",
     "year": 2021,
     "parties": "2",
@@ -712,7 +712,7 @@
   },
   {
     "name": "SirNN",
-    "refNum": 147,
+    "refNum": 149,
     "paperUrl": "../../Bibliography/references.md#Sirnn/DBLP:conf/sp/RatheeRGGSCR21",
     "year": 2021,
     "parties": "2",
@@ -730,7 +730,7 @@
   },
   {
     "name": "Sirnn",
-    "refNum": 147,
+    "refNum": 149,
     "paperUrl": "../../Bibliography/references.md#Sirnn/DBLP:conf/sp/RatheeRGGSCR21",
     "year": 2021,
     "parties": null,
@@ -741,7 +741,7 @@
   },
   {
     "name": "Swift",
-    "refNum": 101,
+    "refNum": 102,
     "paperUrl": "../../Bibliography/references.md#swift/DBLP:conf/uss/KotiPPS21",
     "year": 2021,
     "parties": "3/4",
@@ -752,7 +752,7 @@
   },
   {
     "name": "Tiwari et al.",
-    "refNum": 169,
+    "refNum": 171,
     "paperUrl": "../../Bibliography/references.md#KapilSJ21/10.1007/978-981-16-4486-3_3",
     "year": 2021,
     "parties": null,
@@ -763,7 +763,7 @@
   },
   {
     "name": "Zhang et al.",
-    "refNum": 198,
+    "refNum": 200,
     "paperUrl": "../../Bibliography/references.md#ZhangXW21/9352960",
     "year": 2021,
     "parties": null,
@@ -792,7 +792,7 @@
   },
   {
     "name": "AriaNN",
-    "refNum": 156,
+    "refNum": 158,
     "paperUrl": "../../Bibliography/references.md#ariann/DBLP:journals/popets/RyffelTPB22",
     "year": 2022,
     "parties": "2<sup>†</sup>",
@@ -810,7 +810,7 @@
   },
   {
     "name": "CECILIA",
-    "refNum": 173,
+    "refNum": 175,
     "paperUrl": "../../Bibliography/references.md#Cecilia/DBLP:journals/corr/abs-2202-03023",
     "year": 2022,
     "parties": "3",
@@ -821,7 +821,7 @@
   },
   {
     "name": "Cheetah",
-    "refNum": 88,
+    "refNum": 89,
     "paperUrl": "../../Bibliography/references.md#Cheetah/DBLP:conf/uss/HuangLHD22",
     "year": 2022,
     "parties": "2",
@@ -839,7 +839,7 @@
   },
   {
     "name": "Iron",
-    "refNum": 79,
+    "refNum": 80,
     "paperUrl": "../../Bibliography/references.md#Iron/DBLP:conf/nips/HaoLCXXZ22",
     "year": 2022,
     "parties": "2",
@@ -857,7 +857,7 @@
   },
   {
     "name": "Kuzniewski et al.",
-    "refNum": 105,
+    "refNum": 106,
     "paperUrl": "../../Bibliography/references.md#kuzniewski2022high",
     "year": 2022,
     "parties": null,
@@ -868,7 +868,7 @@
   },
   {
     "name": "Llama",
-    "refNum": 78,
+    "refNum": 79,
     "paperUrl": "../../Bibliography/references.md#Llama/DBLP:journals/popets/GuptaKCG22",
     "year": 2022,
     "parties": "2<sup>†</sup>",
@@ -886,7 +886,7 @@
   },
   {
     "name": "Pika",
-    "refNum": 175,
+    "refNum": 177,
     "paperUrl": "../../Bibliography/references.md#Pika/DBLP:journals/popets/Wagh22",
     "year": 2022,
     "parties": "2",
@@ -904,7 +904,7 @@
   },
   {
     "name": "Piranha",
-    "refNum": 179,
+    "refNum": 181,
     "paperUrl": "../../Bibliography/references.md#Piranha/DBLP:conf/uss/WatsonWP22",
     "year": 2022,
     "parties": "3/4",
@@ -915,7 +915,7 @@
   },
   {
     "name": "Podschwadt et al.",
-    "refNum": 138,
+    "refNum": 140,
     "paperUrl": "../../Bibliography/references.md#DBLP:journals/access/PodschwadtTHRC22",
     "year": 2022,
     "parties": null,
@@ -926,7 +926,7 @@
   },
   {
     "name": "Rechberger et al.",
-    "refNum": 149,
+    "refNum": 151,
     "paperUrl": "../../Bibliography/references.md#DBLP:series/lncs/RechbergerW22",
     "year": 2022,
     "parties": null,
@@ -955,7 +955,7 @@
   },
   {
     "name": "SecFloat",
-    "refNum": 146,
+    "refNum": 148,
     "paperUrl": "../../Bibliography/references.md#SecFloat/DBLP:conf/sp/RatheeB00CR22",
     "year": 2022,
     "parties": "2",
@@ -984,7 +984,7 @@
   },
   {
     "name": "Sphinx",
-    "refNum": 168,
+    "refNum": 170,
     "paperUrl": "../../Bibliography/references.md#Sphinx/DBLP:conf/sp/TianZRCZ0022",
     "year": 2022,
     "parties": "2",
@@ -1002,7 +1002,7 @@
   },
   {
     "name": "Tetrad",
-    "refNum": 103,
+    "refNum": 104,
     "paperUrl": "../../Bibliography/references.md#tetrad/DBLP:conf/ndss/KotiPRS22",
     "year": 2022,
     "parties": "4",
@@ -1020,7 +1020,7 @@
   },
   {
     "name": "pMPL",
-    "refNum": 162,
+    "refNum": 164,
     "paperUrl": "../../Bibliography/references.md#pMPL/DBLP:conf/ccs/SongWWTLRWH22",
     "year": 2022,
     "parties": "3",
@@ -1038,7 +1038,7 @@
   },
   {
     "name": "BOLT",
-    "refNum": 135,
+    "refNum": 137,
     "paperUrl": "../../Bibliography/references.md#BOLT/DBLP:conf/sp/PangZMZS24",
     "year": 2023,
     "parties": null,
@@ -1067,7 +1067,7 @@
   },
   {
     "name": "CipherGPT",
-    "refNum": 86,
+    "refNum": 87,
     "paperUrl": "../../Bibliography/references.md#CipherGPT/DBLP:journals/iacr/Hou0LLLH023",
     "year": 2023,
     "parties": "2",
@@ -1078,7 +1078,7 @@
   },
   {
     "name": "FUSION",
-    "refNum": 59,
+    "refNum": 60,
     "paperUrl": "../../Bibliography/references.md#Fusion/DBLP:conf/ndss/Dong0L0TYCH23",
     "year": 2023,
     "parties": "2<sup>C</sup>",
@@ -1089,7 +1089,7 @@
   },
   {
     "name": "FastSecNet",
-    "refNum": 80,
+    "refNum": 81,
     "paperUrl": "../../Bibliography/references.md#FastSecNet/DBLP:journals/tifs/HaoLCXZ23",
     "year": 2023,
     "parties": "2<sup>†</sup>",
@@ -1107,25 +1107,39 @@
   },
   {
     "name": "Force",
-    "refNum": 47,
+    "refNum": 48,
     "paperUrl": "../../Bibliography/references.md#Force/DBLP:conf/nordsec/DaiDJLMS23",
     "year": 2023,
-    "parties": null,
-    "setting": null,
-    "security": null,
-    "training": null,
-    "inference": null
+    "parties": "✗",
+    "setting": "O",
+    "security": "SH",
+    "training": "✓",
+    "inference": "✓",
+    "techniques": {
+      "HE": "✗",
+      "OT": "✗",
+      "GC": "✗",
+      "ZK": "✗",
+      "SS": "✓"
+    }
   },
   {
     "name": "Fusion",
-    "refNum": 59,
+    "refNum": 60,
     "paperUrl": "../../Bibliography/references.md#Fusion/DBLP:conf/ndss/Dong0L0TYCH23",
     "year": 2023,
-    "parties": null,
-    "setting": null,
-    "security": null,
-    "training": null,
-    "inference": null
+    "parties": "✓",
+    "setting": "C-S",
+    "security": "$A^S$",
+    "training": "✗",
+    "inference": "✓",
+    "techniques": {
+      "HE": "✓",
+      "OT": "✓",
+      "GC": "✗",
+      "ZK": "✗",
+      "SS": "✓"
+    }
   },
   {
     "name": "HELiKs",
@@ -1140,11 +1154,11 @@
   },
   {
     "name": "MPCFormer",
-    "refNum": 107,
+    "refNum": 108,
     "paperUrl": "../../Bibliography/references.md#MPCFORMER/DBLP:conf/iclr/LiWSGXZ23",
     "year": 2023,
     "parties": "2",
-    "setting": "O",
+    "setting": "C-S",
     "security": "SH",
     "training": "✗",
     "inference": "✓",
@@ -1158,7 +1172,7 @@
   },
   {
     "name": "MPClan",
-    "refNum": 102,
+    "refNum": 103,
     "paperUrl": "../../Bibliography/references.md#MPClan/DBLP:journals/joc/KotiPPS23",
     "year": 2023,
     "parties": "n",
@@ -1176,7 +1190,7 @@
   },
   {
     "name": "Meteor",
-    "refNum": 60,
+    "refNum": 61,
     "paperUrl": "../../Bibliography/references.md#meteor/DBLP:conf/www/DongCJLW23",
     "year": 2023,
     "parties": "3",
@@ -1194,7 +1208,7 @@
   },
   {
     "name": "Ng and Chow",
-    "refNum": 132,
+    "refNum": 134,
     "paperUrl": "../../Bibliography/references.md#DBLP:conf/sp/NgC23",
     "year": 2023,
     "parties": null,
@@ -1205,7 +1219,7 @@
   },
   {
     "name": "PUMA",
-    "refNum": 61,
+    "refNum": 62,
     "paperUrl": "../../Bibliography/references.md#PUMA/DBLP:journals/corr/abs-2307-12533",
     "year": 2023,
     "parties": "3",
@@ -1216,7 +1230,7 @@
   },
   {
     "name": "Primer",
-    "refNum": 202,
+    "refNum": 204,
     "paperUrl": "../../Bibliography/references.md#Primer/DBLP:conf/dac/ZhengLJ23",
     "year": 2023,
     "parties": "2",
@@ -1263,7 +1277,7 @@
   },
   {
     "name": "Rathee et al.",
-    "refNum": 145,
+    "refNum": 147,
     "paperUrl": "../../Bibliography/references.md#SecureFloatingTraining/DBLP:conf/uss/RatheeB00S23",
     "year": 2023,
     "parties": "2",
@@ -1281,7 +1295,7 @@
   },
   {
     "name": "SONIC",
-    "refNum": 117,
+    "refNum": 118,
     "paperUrl": "../../Bibliography/references.md#SONIC/DBLP:journals/tdsc/LiuZYY23",
     "year": 2023,
     "parties": "2<sup>†</sup>",
@@ -1299,7 +1313,7 @@
   },
   {
     "name": "Bolt",
-    "refNum": 135,
+    "refNum": 137,
     "paperUrl": "../../Bibliography/references.md#BOLT/DBLP:conf/sp/PangZMZS24",
     "year": 2024,
     "parties": "2",
@@ -1346,7 +1360,7 @@
   },
   {
     "name": "Fregata",
-    "refNum": 186,
+    "refNum": 188,
     "paperUrl": "../../Bibliography/references.md#Fregata/DBLP:journals/tifs/YangCLHHJBD24",
     "year": 2024,
     "parties": "2",
@@ -1364,7 +1378,7 @@
   },
   {
     "name": "Khan et al.",
-    "refNum": 98,
+    "refNum": 99,
     "paperUrl": "../../Bibliography/references.md#DBLP:journals/popets/KhanBNM24",
     "year": 2024,
     "parties": null,
@@ -1375,7 +1389,7 @@
   },
   {
     "name": "Liu et al.",
-    "refNum": 113,
+    "refNum": 114,
     "paperUrl": "../../Bibliography/references.md#ScalableMPCforML/DBLP:conf/uss/LiuX024",
     "year": 2024,
     "parties": "N",
@@ -1393,7 +1407,7 @@
   },
   {
     "name": "MD-ML",
-    "refNum": 191,
+    "refNum": 193,
     "paperUrl": "../../Bibliography/references.md#md-ml/DBLP:conf/uss/YuanYZ0G024",
     "year": 2024,
     "parties": "N<sup>D</sup>",
@@ -1411,7 +1425,7 @@
   },
   {
     "name": "Mann et al.",
-    "refNum": 127,
+    "refNum": 129,
     "paperUrl": "../../Bibliography/references.md#DBLP:journals/csur/MannWCB24",
     "year": 2024,
     "parties": null,
@@ -1422,7 +1436,7 @@
   },
   {
     "name": "Nimbus",
-    "refNum": 110,
+    "refNum": 111,
     "paperUrl": "../../Bibliography/references.md#Nimbus/DBLP:conf/nips/LiYTLWWYZZGL24",
     "year": 2024,
     "parties": "2",
@@ -1440,7 +1454,7 @@
   },
   {
     "name": "Orca",
-    "refNum": 91,
+    "refNum": 92,
     "paperUrl": "../../Bibliography/references.md#Orca/DBLP:conf/sp/JawalkarGBCGS24",
     "year": 2024,
     "parties": "2<sup>†</sup>",
@@ -1458,7 +1472,7 @@
   },
   {
     "name": "Qin et al.",
-    "refNum": 142,
+    "refNum": 144,
     "paperUrl": "../../Bibliography/references.md#DBLP:journals/tkde/QinHFKLC24",
     "year": 2024,
     "parties": null,
@@ -1469,7 +1483,7 @@
   },
   {
     "name": "Quad",
-    "refNum": 82,
+    "refNum": 83,
     "paperUrl": "../../Bibliography/references.md#hpmpc/DBLP:journals/popets/HarthKitzerowSWYCA25",
     "year": 2024,
     "parties": "4",
@@ -1487,7 +1501,7 @@
   },
   {
     "name": "SIMC 2.0",
-    "refNum": 181,
+    "refNum": 183,
     "paperUrl": "../../Bibliography/references.md#Simc2/DBLP:journals/tdsc/XuHZXNHLD24",
     "year": 2024,
     "parties": "2",
@@ -1505,7 +1519,7 @@
   },
   {
     "name": "SIMC2.0",
-    "refNum": 181,
+    "refNum": 183,
     "paperUrl": "../../Bibliography/references.md#Simc2/DBLP:journals/tdsc/XuHZXNHLD24",
     "year": 2024,
     "parties": null,
@@ -1516,7 +1530,7 @@
   },
   {
     "name": "SecFormer",
-    "refNum": 123,
+    "refNum": 124,
     "paperUrl": "../../Bibliography/references.md#SecFormer/DBLP:conf/acl/LuoZZZMW0X24",
     "year": 2024,
     "parties": "2<sup>†</sup>",
@@ -1534,7 +1548,7 @@
   },
   {
     "name": "Sigma",
-    "refNum": 77,
+    "refNum": 78,
     "paperUrl": "../../Bibliography/references.md#Sigma/DBLP:journals/popets/GuptaJMCGPS24",
     "year": 2024,
     "parties": "2<sup>†</sup>",
@@ -1552,7 +1566,7 @@
   },
   {
     "name": "Trio",
-    "refNum": 82,
+    "refNum": 83,
     "paperUrl": "../../Bibliography/references.md#hpmpc/DBLP:journals/popets/HarthKitzerowSWYCA25",
     "year": 2024,
     "parties": "3",
@@ -1570,7 +1584,7 @@
   },
   {
     "name": "Zhou et al.",
-    "refNum": 205,
+    "refNum": 207,
     "paperUrl": "../../Bibliography/references.md#DBLP:journals/access/ZhouTPAFL24",
     "year": 2024,
     "parties": null,
@@ -1592,7 +1606,7 @@
   },
   {
     "name": "BumbleBee",
-    "refNum": 121,
+    "refNum": 122,
     "paperUrl": "../../Bibliography/references.md#BumbleBee/DBLP:conf/ndss/LuHGL000WC25",
     "year": 2025,
     "parties": "2",
@@ -1650,7 +1664,7 @@
   },
   {
     "name": "FssNN",
-    "refNum": 184,
+    "refNum": 186,
     "paperUrl": "../../Bibliography/references.md#FSSNN/ProvSec24/10.1007/978-981-96-0957-4_8",
     "year": 2025,
     "parties": "2",
@@ -1668,7 +1682,7 @@
   },
   {
     "name": "Guo et al.",
-    "refNum": 75,
+    "refNum": 76,
     "paperUrl": "../../Bibliography/references.md#Guo/DBLP:conf/uss/GuoPXPLH25",
     "year": 2025,
     "parties": "2",
@@ -1686,7 +1700,7 @@
   },
   {
     "name": "HPMPC",
-    "refNum": 82,
+    "refNum": 83,
     "paperUrl": "../../Bibliography/references.md#hpmpc/DBLP:journals/popets/HarthKitzerowSWYCA25",
     "year": 2025,
     "parties": "3/4",
@@ -1697,7 +1711,7 @@
   },
   {
     "name": "Helix",
-    "refNum": 200,
+    "refNum": 202,
     "paperUrl": "../../Bibliography/references.md#Helix/DBLP:journals/iacr/ZhangCZDC25",
     "year": 2025,
     "parties": "N",
@@ -1708,7 +1722,7 @@
   },
   {
     "name": "MD-SONIC",
-    "refNum": 199,
+    "refNum": 201,
     "paperUrl": "../../Bibliography/references.md#MD-SONIC/DBLP:journals/tifs/ZhangCDZHLC25",
     "year": 2025,
     "parties": "N<sup>D</sup>",
@@ -1726,7 +1740,7 @@
   },
   {
     "name": "MLFormer",
-    "refNum": 115,
+    "refNum": 116,
     "paperUrl": "../../Bibliography/references.md#MLFormer/DBLP:journals/jce/LiuLCDZLCK25",
     "year": 2025,
     "parties": "2",
@@ -1744,18 +1758,25 @@
   },
   {
     "name": "Matchmaker",
-    "refNum": 90,
+    "refNum": 91,
     "paperUrl": "../../Bibliography/references.md#Matchmaker/cryptoeprint:2025/424",
     "year": 2025,
-    "parties": null,
-    "setting": null,
-    "security": null,
-    "training": null,
-    "inference": null
+    "parties": "✓",
+    "setting": "O",
+    "security": "SH",
+    "training": "✗",
+    "inference": "✓",
+    "techniques": {
+      "HE": "✗",
+      "OT": "✗",
+      "GC": "✗",
+      "ZK": "✗",
+      "SS": "**FSS**"
+    }
   },
   {
     "name": "Mosformer",
-    "refNum": 42,
+    "refNum": 43,
     "paperUrl": "../../Bibliography/references.md#Mosformer/DBLP:journals/iacr/ChengXSFQSZ25",
     "year": 2025,
     "parties": "3",
@@ -1773,7 +1794,7 @@
   },
   {
     "name": "Njungle et al.",
-    "refNum": 133,
+    "refNum": 135,
     "paperUrl": "../../Bibliography/references.md#NjungleJWMSK25/10947759",
     "year": 2025,
     "parties": null,
@@ -1784,7 +1805,7 @@
   },
   {
     "name": "Panther",
-    "refNum": 70,
+    "refNum": 71,
     "paperUrl": "../../Bibliography/references.md#Panther/DBLP:journals/tifs/FengWSZL25",
     "year": 2025,
     "parties": "2",
@@ -1802,7 +1823,7 @@
   },
   {
     "name": "PriFFT",
-    "refNum": 189,
+    "refNum": 191,
     "paperUrl": "../../Bibliography/references.md#PriFFT/DBLP:journals/corr/abs-2503-03146",
     "year": 2025,
     "parties": "2",
@@ -1813,7 +1834,7 @@
   },
   {
     "name": "SHAFT",
-    "refNum": 94,
+    "refNum": 95,
     "paperUrl": "../../Bibliography/references.md#SHAFT/DBLP:conf/ndss/KeiC25",
     "year": 2025,
     "parties": "2<sup>†</sup>",
@@ -1831,7 +1852,7 @@
   },
   {
     "name": "Shark",
-    "refNum": 76,
+    "refNum": 77,
     "paperUrl": "../../Bibliography/references.md#Shark/DBLP:conf/sp/GuptaC0K025",
     "year": 2025,
     "parties": "2<sup>†</sup>",
@@ -1849,7 +1870,7 @@
   },
   {
     "name": "CRISP",
-    "refNum": 69,
+    "refNum": 70,
     "paperUrl": "../../Bibliography/references.md#CRISP/DBLP:conf/ndss/FangZG26",
     "year": 2026,
     "parties": "2<sup>C</sup>",
@@ -1867,7 +1888,7 @@
   },
   {
     "name": "Cavern",
-    "refNum": 119,
+    "refNum": 120,
     "paperUrl": "../../Bibliography/references.md#Cavern/sp/YZF26",
     "year": 2026,
     "parties": "2",
@@ -1884,8 +1905,19 @@
     }
   },
   {
+    "name": "Chen et al.",
+    "refNum": 42,
+    "paperUrl": "../../Bibliography/references.md#chen2026sokprivate",
+    "year": 2026,
+    "parties": null,
+    "setting": null,
+    "security": null,
+    "training": "✗",
+    "inference": "✓"
+  },
+  {
     "name": "CoPriNet",
-    "refNum": 178,
+    "refNum": 180,
     "paperUrl": "../../Bibliography/references.md#wang2026coprinet",
     "year": 2026,
     "parties": "2",
@@ -1903,7 +1935,7 @@
   },
   {
     "name": "ECHO",
-    "refNum": 63,
+    "refNum": 64,
     "paperUrl": "../../Bibliography/references.md#duan2026echo",
     "year": 2026,
     "parties": "3",
@@ -1921,7 +1953,7 @@
   },
   {
     "name": "LightShark",
-    "refNum": 194,
+    "refNum": 196,
     "paperUrl": "../../Bibliography/references.md#LightSharkDBLP:journals/iacr/ZengFHL26",
     "year": 2026,
     "parties": "2",
@@ -1938,8 +1970,19 @@
     }
   },
   {
+    "name": "Ma et al.",
+    "refNum": 127,
+    "paperUrl": "../../Bibliography/references.md#ma2026crosslayer",
+    "year": 2026,
+    "parties": null,
+    "setting": null,
+    "security": null,
+    "training": "✗",
+    "inference": "✓"
+  },
+  {
     "name": "PrivTI",
-    "refNum": 124,
+    "refNum": 125,
     "paperUrl": "../../Bibliography/references.md#luo2026privti",
     "year": 2026,
     "parties": "2",
@@ -1957,7 +2000,7 @@
   },
   {
     "name": "SMASH",
-    "refNum": 125,
+    "refNum": 126,
     "paperUrl": "../../Bibliography/references.md#lv2026smash",
     "year": 2026,
     "parties": "n",
@@ -1975,7 +2018,7 @@
   },
   {
     "name": "Yuan et al.",
-    "refNum": 190,
+    "refNum": 192,
     "paperUrl": "../../Bibliography/references.md#yuan2026maliciously",
     "year": 2026,
     "parties": "n",
@@ -1993,7 +2036,7 @@
   },
   {
     "name": "Zhou",
-    "refNum": 204,
+    "refNum": 206,
     "paperUrl": "../../Bibliography/references.md#zhou2026scalable",
     "year": 2026,
     "parties": "n",
@@ -2170,6 +2213,16 @@
     "inference": null
   },
   {
+    "name": "$k$, $\\sigma$",
+    "refNum": null,
+    "paperUrl": null,
+    "parties": null,
+    "setting": null,
+    "security": null,
+    "training": null,
+    "inference": null
+  },
+  {
     "name": "$n$",
     "refNum": null,
     "paperUrl": null,
@@ -2237,7 +2290,7 @@
     "parties": "$x_2$",
     "setting": "2PC",
     "security": "SH",
-    "training": "10",
+    "training": "9",
     "inference": "36"
   },
   {
@@ -2258,7 +2311,7 @@
     "setting": "3PC",
     "security": "SH",
     "training": "5",
-    "inference": "9"
+    "inference": "10"
   },
   {
     "name": "4",
@@ -2277,8 +2330,8 @@
     "parties": "$x_2$",
     "setting": "4PC",
     "security": "SH",
-    "training": "1",
-    "inference": "1"
+    "training": "2",
+    "inference": "2"
   },
   {
     "name": "A / F / R",
