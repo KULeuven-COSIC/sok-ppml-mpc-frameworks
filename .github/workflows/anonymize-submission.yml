@@ -307,5 +307,6 @@ jobs:
             echo ""
             echo "- Pushed a single squashed commit to \`anonymous-submission\`, authored by a generic \`Anonymous\` identity (no real names or personal emails in the git history)."
             echo "- Scrubbed: README citation block (author + title only, no venue/year/link), eprint link, live-site badge/links (replaced with freshly captured screenshots under \`docs/website-preview/\`, with the site's footer and homepage author/citation section hidden before capture), and \`.github/\` workflow config."
+            echo "- The non-anonymous paper PDF (\`Paper/\`) is removed. Add the anonymous build of the paper as \`Paper/sok-ppml-connecting-the-dots.pdf\` by amending this single commit (author and committer \`Anonymous <anonymous@example.com>\`), and point the README paper sentence to it."
             echo "- **This repo still lives under the \`KULeuven-COSIC\` GitHub org** -- sharing this branch's raw GitHub URL with reviewers would still reveal the affiliation. Submit via a URL-masking proxy such as https://anonymous.4open.science/ pointed at this repo + the \`anonymous-submission\` branch instead."
           } >> "$GITHUB_STEP_SUMMARY"
