@@ -74,13 +74,13 @@ flowchart TD
     SH{"Is semi-honest security<br/>sufficient?"}
     OFFLINE{"Can the application support<br/>function-dependent preprocessing?"}
     RESTRICTED{"Are the MPC parties<br/>computationally constrained?"}
-    MAC["MAC-based protocols<br/><i>Dishonest majority, authenticated shares;<br/>distributed preprocessing;<br/>one-sided malicious security possible</i><br/>MD-ML [193], MD-SONIC [201], SMASH [126], FANNG-MPC [2], Shark [77], Muse [107], SIMC [37], Fusion [60]"]
-    LOWSEC["Online-only or f-independent preprocessing<br/><i>Security varies</i><br/>Falcon [179], Fantastic Four [50], Zhou [206], AdamInPrivate [12], ABY3 [132]"]
+    MAC["MAC-based protocols<br/><i>Dishonest majority, authenticated shares;<br/>distributed preprocessing;<br/>one-sided malicious security possible</i><br/>MD-ML [193], MD-SONIC [201], SMASH [126], FANNG-MPC [2], Shark [77], Muse [107], SIMC [37], Fusion [60], CRISP [70]"]
+    LOWSEC["Online-only or f-independent preprocessing<br/><i>Security varies</i><br/>Falcon [179], Fantastic Four [50], Zhou et al. [206], AdamInPrivate [12], ABY3 [132]"]
     AFR["f-dependent preprocessing<br/><i>Security varies</i><br/>ASTRA [38], BLAZE [139], SWIFT [102], Tetrad [104], Trident [39], FLASH [33], Trio/Quad [83]"]
     DEALER{"Can the protocol rely on a<br/>preprocessing dealer?"}
-    FSS["FSS-based protocols<br/><i>Computational overhead, constant-round communication;<br/>dealer-based preprocessing possible</i><br/>Sigma [78], FssNN [186], Matchmaker [91], CRISP [70]"]
+    FSS["FSS-based protocols<br/><i>Computational overhead, constant-round communication;<br/>dealer-based preprocessing possible</i><br/>Sigma [78], FssNN [186], Matchmaker [91]"]
     COMMODITY["Commodity-based protocols<br/><i>Dealer-based preprocessing</i><br/>Crypten [100], Chameleon [154], SHAFT [95], SecFormer [124]"]
-    SS["SS-based protocols<br/><i>Lightweight computation, heavier communication</i><br/>ABY2 [138], SecureML [133], MPCFORMER [108]"]
+    SS["SS-based protocols<br/><i>Lightweight computation, heavier communication</i><br/>ABY2.0 [138], SecureML [133], MPCFormer [108]"]
 
     ROOT -->|Client-Server| THROUGHPUT
     ROOT -->|Outsourcing| HM
@@ -135,7 +135,7 @@ Reached either from a client–server deployment prioritizing throughput (step 2
 
 - **Yes** → continue to [6. Are the MPC parties computationally constrained?](#6-are-the-mpc-parties-computationally-constrained)
 - **No** → **MAC-based protocols**: dishonest majority with authenticated shares; distributed preprocessing; one-sided malicious security possible.
-  MD-ML [193](../../Bibliography/references.md#md-ml/DBLP:conf/uss/YuanYZ0G024), MD-SONIC [201](../../Bibliography/references.md#MD-SONIC/DBLP:journals/tifs/ZhangCDZHLC25), SMASH [126](../../Bibliography/references.md#lv2026smash), FANNG-MPC [2](../../Bibliography/references.md#Fanng-MPC/DBLP:journals/tches/AarajAGMMPSSSSS25), Shark [77](../../Bibliography/references.md#Shark/DBLP:conf/sp/GuptaC0K025), Muse [107](../../Bibliography/references.md#Muse/DBLP:conf/uss/LehmkuhlMSP21), SIMC [37](../../Bibliography/references.md#Simc/DBLP:conf/uss/Chandran0OS22), Fusion [60](../../Bibliography/references.md#Fusion/DBLP:conf/ndss/Dong0L0TYCH23)
+  MD-ML [193](../../Bibliography/references.md#md-ml/DBLP:conf/uss/YuanYZ0G024), MD-SONIC [201](../../Bibliography/references.md#MD-SONIC/DBLP:journals/tifs/ZhangCDZHLC25), SMASH [126](../../Bibliography/references.md#lv2026smash), FANNG-MPC [2](../../Bibliography/references.md#Fanng-MPC/DBLP:journals/tches/AarajAGMMPSSSSS25), Shark [77](../../Bibliography/references.md#Shark/DBLP:conf/sp/GuptaC0K025), Muse [107](../../Bibliography/references.md#Muse/DBLP:conf/uss/LehmkuhlMSP21), SIMC [37](../../Bibliography/references.md#Simc/DBLP:conf/uss/Chandran0OS22), Fusion [60](../../Bibliography/references.md#Fusion/DBLP:conf/ndss/Dong0L0TYCH23), CRISP [70](../../Bibliography/references.md#CRISP/DBLP:conf/ndss/FangZG26)
 
 ---
 
@@ -144,7 +144,7 @@ Reached either from a client–server deployment prioritizing throughput (step 2
 Reached from an outsourcing deployment with an honest majority (step 3).
 
 - **No** → **Online-only or f-independent preprocessing**: security varies.
-  Falcon [179](../../Bibliography/references.md#Falcon/DBLP:journals/popets/WaghTBKMR21), Fantastic Four [50](../../Bibliography/references.md#fantasticfour/DBLP:conf/uss/Dalskov0K21), Zhou [206](../../Bibliography/references.md#zhou2026scalable), AdamInPrivate [12](../../Bibliography/references.md#AdamInPrivate/DBLP:journals/popets/AttrapadungHIKM22), ABY3 [132](../../Bibliography/references.md#ABY3/DBLP:conf/ccs/MohasselR18)
+  Falcon [179](../../Bibliography/references.md#Falcon/DBLP:journals/popets/WaghTBKMR21), Fantastic Four [50](../../Bibliography/references.md#fantasticfour/DBLP:conf/uss/Dalskov0K21), Zhou et al. [206](../../Bibliography/references.md#zhou2026scalable), AdamInPrivate [12](../../Bibliography/references.md#AdamInPrivate/DBLP:journals/popets/AttrapadungHIKM22), ABY3 [132](../../Bibliography/references.md#ABY3/DBLP:conf/ccs/MohasselR18)
 - **Yes** → **f-dependent preprocessing**: security varies.
   ASTRA [38](../../Bibliography/references.md#astra/DBLP:conf/ccs/ChaudhariCPS19), BLAZE [139](../../Bibliography/references.md#BLAZE/DBLP:conf/ndss/PatraS20), SWIFT [102](../../Bibliography/references.md#swift/DBLP:conf/uss/KotiPPS21), Tetrad [104](../../Bibliography/references.md#tetrad/DBLP:conf/ndss/KotiPRS22), Trident [39](../../Bibliography/references.md#trident/DBLP:conf/ndss/ChaudhariRS20), FLASH [33](../../Bibliography/references.md#Flash/DBLP:journals/popets/ByaliCPS20), Trio/Quad [83](../../Bibliography/references.md#hpmpc/DBLP:journals/popets/HarthKitzerowSWYCA25)
 
@@ -155,7 +155,7 @@ Reached from an outsourcing deployment with an honest majority (step 3).
 Reached from the semi-honest branch (step 4).
 
 - **No** → **FSS-based protocols**: computational overhead, constant-round communication; dealer-based preprocessing possible.
-  Sigma [78](../../Bibliography/references.md#Sigma/DBLP:journals/popets/GuptaJMCGPS24), FssNN [186](../../Bibliography/references.md#FSSNN/ProvSec24/10.1007/978-981-96-0957-4_8), Matchmaker [91](../../Bibliography/references.md#Matchmaker/cryptoeprint:2025/424), CRISP [70](../../Bibliography/references.md#CRISP/DBLP:conf/ndss/FangZG26)
+  Sigma [78](../../Bibliography/references.md#Sigma/DBLP:journals/popets/GuptaJMCGPS24), FssNN [186](../../Bibliography/references.md#FSSNN/ProvSec24/10.1007/978-981-96-0957-4_8), Matchmaker [91](../../Bibliography/references.md#Matchmaker/cryptoeprint:2025/424)
 - **Yes** → continue to [7. Can the protocol rely on a preprocessing dealer?](#7-can-the-protocol-rely-on-a-preprocessing-dealer)
 
 ---
@@ -167,7 +167,7 @@ Reached from the computationally-constrained branch (step 6).
 - **Yes** → **Commodity-based protocols**: dealer-based preprocessing.
   Crypten [100](../../Bibliography/references.md#Crypten/DBLP:conf/nips/KnottVHSIM21), Chameleon [154](../../Bibliography/references.md#Chameleon/DBLP:conf/ccs/RiaziWTS0K18), SHAFT [95](../../Bibliography/references.md#SHAFT/DBLP:conf/ndss/KeiC25), SecFormer [124](../../Bibliography/references.md#SecFormer/DBLP:conf/acl/LuoZZZMW0X24)
 - **No** → **SS-based protocols**: lightweight computation, heavier communication.
-  ABY2 [138](../../Bibliography/references.md#ABY2/DBLP:conf/uss/Patra0SY21), SecureML [133](../../Bibliography/references.md#SecureML/DBLP:conf/sp/MohasselZ17), MPCFORMER [108](../../Bibliography/references.md#MPCFORMER/DBLP:conf/iclr/LiWSGXZ23)
+  ABY2.0 [138](../../Bibliography/references.md#ABY2/DBLP:conf/uss/Patra0SY21), SecureML [133](../../Bibliography/references.md#SecureML/DBLP:conf/sp/MohasselZ17), MPCFormer [108](../../Bibliography/references.md#MPCFORMER/DBLP:conf/iclr/LiWSGXZ23)
 
 ---
 
