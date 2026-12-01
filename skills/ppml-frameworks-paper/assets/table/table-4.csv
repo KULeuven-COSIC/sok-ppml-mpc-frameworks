@@ -1,0 +1,6 @@
+Technique,Method,Frameworks
+MPC,Matrix multiplication,"[50], [102], [132], [138], [178], [179]"
+,Convolution triples,"[2], [41], [156]"
+HE,SIMD encoding,"[17], [21], [94], [115], [131], [199], [204]"
+,Coefficient encoding,"[80], [89], [122], [137]"
+,Hybrid,"[111], [170]"

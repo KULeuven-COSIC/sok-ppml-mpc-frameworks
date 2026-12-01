@@ -1,0 +1,27 @@
+Reference,Year,SoK/Survey,Techniques: MPC,Techniques: FSS,Techniques: FHE,Techniques: TEE,Setting: Hybrid,Setting: C/S,Setting: TTP,ML: Outsourcing,ML: Inference,ML: Training,Added value
+Riazi et al. [152],2019,SoK,●,○,○,○,●,●,●,●,●,●,Overview of attacks on ML
+Tanuwidjaja et al. [169],2019,Survey,●,○,●,○,●,●,○,●,●,●,Intro to PPML methods
+Azraoui et al. [13],2019,SoK,●,○,●,○,●,●,○,●,●,●,Limited evaluation
+Boulemtafes et al. [23],2020,Survey,●,○,●,○,○,●,●,●,●,●,Broad taxonomy overview
+Tanuwidjaja et al. [168],2020,Survey,●,○,●,●,●,●,●,●,●,●,Review for MLaaS settings
+Yang [187],2020,Survey,●,○,●,○,●,●,○,●,●,●,PPML architecture overview
+Pulido-Gaytan et al. [141],2020,Survey,○,○,●,○,○,○,○,●,●,●,Challenges in HE-based PPML
+Liu et al. [119],2021,Survey,●,○,●,●,●,●,●,●,●,●,Attack and defense analysis
+Tiwari et al. [171],2021,Survey,●,○,●,○,●,●,○,●,●,●,Threat–defense mapping
+Zhang et al. [200],2021,Survey,●,○,●,●,●,●,●,●,●,●,MPC benchmarks
+Pulido-Gaytan et al. [142],2021,Survey,○,○,●,○,○,○,○,●,●,●,Extended HE survey
+Cabrero-Holgueras et al. [34],2021,SoK,●,○,●,○,●,●,○,●,●,●,Bridging research and industry
+Podschwadt et al. [140],2022,Survey,○,○,●,○,○,○,○,●,●,●,HE taxonomy
+Rechberger et al. [151],2022,Survey,●,○,●,○,●,●,○,●,●,●,End-to-end ML view
+Kuzniewski et al. [106],2022,Survey,●,○,●,●,○,○,●,●,●,○,Limited benchmarks
+Ng and Chow [134],2023,SoK,●,○,●,○,●,●,○,●,●,●,Genealogy
+Mann et al. [129],2024,Survey,●,○,●,○,●,●,○,●,●,●,Integrated view
+Khan et al. [99],2024,SoK,●,○,●,○,○,○,○,●,○,●,Experimental evaluation
+Qin et al. [144],2024,Survey,●,○,●,●,●,●,●,●,●,●,Crypto primitives mapping
+Zhou et al. [207],2024,Survey,●,○,○,○,○,●,○,●,●,●,MPC-centric taxonomy
+Allaart et al. [9],2025,Survey,●,○,●,○,●,●,●,●,●,●,Distributed DL challenges
+Njungle et al. [135],2025,Survey,●,○,●,●,●,●,●,●,●,●,Recommendation system
+Chen et al. [40],2025,Survey,●,●,○,○,●,●,●,●,●,●,Holistic synthesis
+Chen et al. [42],2026,SoK,●,●,●,○,●,●,●,●,●,○,Transformer inference benchmarks
+Ma et al. [127],2026,Survey,●,●,●,○,●,●,○,●,●,○,"LLM inference, hardware co-design"
+This Work,2026,SoK,●,●,○,○,●,●,●,●,●,●,"Low-level protocol analysis, Conversion protocols, Genealogy"

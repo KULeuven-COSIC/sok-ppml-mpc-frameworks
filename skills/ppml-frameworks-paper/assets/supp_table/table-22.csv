@@ -1,0 +1,30 @@
+N,Sec.,Protocol,ReLU,Square,Iterative,LUT,Max+Exp+Rec,Piecewise Pol.,Exact,Tech.
+2,SH,SecureML [133],●,○,○,○,○,○,○,"SS,GC"
+,,ABY2 [138],●,○,○,○,○,○,○,"SS,GC"
+,,DeepSecure [157],○,○,○,○,○,○,●,GC
+,,Pika [177],○,○,○,●,○,○,○,FSS
+,,MPCFormer [108],○,●,○,○,○,○,○,"SS,GC"
+,,East [59],○,○,●,○,●,○,○,SS
+,,Sigma [78],○,○,○,●,●,○,○,FSS
+,,Iron [80],○,○,○,●,●,○,○,OT
+,,CipherGPT [87],○,○,○,●,●,○,○,OT
+,,MPCViT [197],●,○,○,○,○,○,○,"SS,GC"
+,,Primer [204],○,○,○,○,○,○,●,GC
+,,PriFFT [191],○,○,●,○,○,○,○,SS
+,,SecFormer [124],○,●,●,○,●,○,○,SS
+,,SirNN [149],○,○,○,●,●,○,○,OT
+,,Nimbus [111],○,○,●,○,●,●,○,SS
+,,Bolt [137],○,○,○,●,●,●,○,OT
+,,BumbleBee [122],○,○,●,○,●,●,○,SS
+,,Zheng et al. [205],○,○,●,○,○,○,○,SS
+,,SHAFT [95],○,○,●,○,○,○,○,SS
+,,Shark [77],●,○,○,●,○,○,○,FSS
+,,PrivTI [125],○,○,○,●,○,●,○,SS
+3,SH,PUMA [62],○,○,●,○,●,●,○,SS
+,,CryptGPU [167],○,○,●,○,●,○,○,SS
+,A,AdamInPrivate [12],○,○,●,●,●,○,○,"SS,OT"
+,,Mosformer [43],○,○,○,●,●,○,○,FSS
+4,F,Trident [39],●,○,○,○,○,○,○,"SS,GC"
+,,Tetrad [104],●,○,○,○,○,○,○,"SS,GC"
+N,SH,Zhou [206],●,○,○,○,○,○,○,SS
+,A,SMASH [126],○,○,○,●,○,○,○,"HE, SS"

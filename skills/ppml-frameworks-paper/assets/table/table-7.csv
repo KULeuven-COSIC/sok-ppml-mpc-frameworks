@@ -1,0 +1,11 @@
+#,Finding,Evidence,Implication,For
+F1,49 of 78 frameworks target the dishonest-majority setting,Table 16,Honest-majority 3PC/4PC designs remain under-explored relative to their efficiency headroom,D
+F2,74 of 78 (≈95%) frameworks use power-of-two rings,Table 16,Fields are justified mainly by malicious-security arguments. Ring-based checks are preferred otherwise,"D, I"
+F3,17 of 19 dealer-assisted frameworks are dishonest-majority,Table 16,Preprocessing is the bottleneck of dishonest-majority PPML. Secure outsourcing of preprocessing is a first-class problem,"D, P"
+F4,Outsourcing is the dominant deployment mode (55 of 78),Table 16,Batching and amortization favour server-side MPC. Client-server remains bound by client availability,P
+F5,"40 of 55 outsourcing frameworks target high-throughput networks, 19 of 25 client-server ones target low-latency or mixed networks",Table 16,Deployment mode and network assumptions are coupled. Protocol choice should follow the expected network,P
+F6,"Online gains overstate total gains (e.g., 2048× online vs. 1.0% total for a dot product)",Table 17,"Report and compare total (offline + online) cost, not online cost alone","D, P"
+F7,49 of 59 frameworks (83%) use probabilistic (incl. stochastic) truncation,"Tables 14, 15",Its leakage and failure probability require explicit functionalities,"D, I"
+F8,ReLU accounts for 76–84% (sigmoid 84–90%) of online communication in a standard three-layer NN,"Tables 20, 21",Further linear-layer optimizations have limited impact on online communication. Non-linear layers are the main target,D
+F9,Only 2 of 29 Softmax and 3 of 16 normalization implementations are exact,"Tables 22, 24",Efficiency claims must be read together with the accuracy impact of approximations,"D, P"
+F10,"A conversion is local when each target share is derivable from the party's own source shares, and interactive when it needs a share component the party lacks, with preprocessed target randomness (Proposition 1). Moving to a disjoint party set always requires resharing","§§5.2, 5.3","Conversions enable hybrid designs, e.g., ≈53% less online communication for ABY2.0 + FSS ReLU, at the cost of a dealer","D, I"
