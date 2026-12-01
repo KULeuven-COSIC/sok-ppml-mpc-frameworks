@@ -1,4 +1,4 @@
-From \ To,⟨⟨·⟩⟩ᵃ,⟨⟨·⟩⟩ʳ,⟨⟨·⟩⟩ᵐ
-⟨⟨·⟩⟩ᵃ,—,"interactive, 8ℓ","interactive, 6–12ℓ"
-⟨⟨·⟩⟩ʳ,"local, 0",—,"interactive, 4ℓ"
-⟨⟨·⟩⟩ᵐ,"local, 0","local, 0",—
+From \ To,[·]ᵃ,[·]ᵐ
+⟦·⟧ᵃ,"interactive, ℓ–2ℓ","interactive, 3ℓ"
+⟦·⟧ʳ,"local, 0","interactive, 2ℓ"
+⟦·⟧ᵐ,"local, 0","local, 0"

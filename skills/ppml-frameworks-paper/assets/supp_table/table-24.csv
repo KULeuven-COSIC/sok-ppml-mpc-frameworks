@@ -1,0 +1,17 @@
+N,Sec.,Protocol,Iterative,LUT,Piecewise Pol.,Exact,Tech.
+2,SH,DeepSecure [157],○,○,○,●,GC
+,,SirNN [149],●,●,○,○,SS
+,,Llama [79],○,○,●,○,FSS
+,,AriaNN [158],●,○,○,○,FSS
+,,Sigma [78],○,●,○,○,FSS
+,,SecFormer [124],●,○,○,○,SS
+,,PrivTI [125],●,○,○,○,SS
+,A,Pika [177],○,●,○,○,FSS
+3,SH,PrivFormer [7],●,○,○,○,SS
+,,SecureNN [178],●,○,○,○,SS
+,A,Falcon [179],●,○,○,○,SS
+,,AdamInPrivate [12],●,○,○,○,SS
+,,Mosformer [43],○,●,○,○,FSS
+4,SH,PrivPy [109],●,○,○,○,SS
+,F,Trident [39],○,○,○,●,GC
+,,Tetrad [104],○,○,○,●,GC

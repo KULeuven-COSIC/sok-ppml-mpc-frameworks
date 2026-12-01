@@ -1,0 +1,9 @@
+Setting,Sec.,Total,Inference,Training,Softmax + Norm.
+2PC,SH,37,36,9,5
+,Mal.,9,9,1,1
+3PC,SH,11,10,5,1
+,Mal.,12,12,7,2
+4PC,SH,2,2,2,0
+,Mal.,6,6,3,0
+NPC,SH,4,4,1,0
+,Mal.,6,6,1,0
