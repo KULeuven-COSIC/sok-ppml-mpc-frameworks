@@ -1,124 +1,136 @@
 ---
+import { navGroups, isActive, REPO_URL } from '../lib/nav.mjs'
+
 const base = import.meta.env.BASE_URL
-const navLinks = [
-  { href: base, label: 'Home', icon: 'ph ph-house' },
-  { href: base + '/decision-graph', label: 'Decision Graph', icon: 'ph ph-flow-arrow' },
-  { href: base + '/explorer', label: 'Explorer', icon: 'ph ph-table' },
-  { href: base + '/cost-analysis', label: 'Cost Analysis', icon: 'ph ph-chart-bar' },
-  { href: base + '/genealogy', label: 'Genealogy', icon: 'ph ph-tree-structure' },
-  { href: base + '/mpc-puzzle', label: 'MPC Puzzle', icon: 'ph ph-puzzle-piece' },
-  { href: base + '/related-work', label: 'Related Work', icon: 'ph ph-books' },
-]
-// Shown in the mobile menu (which stacks vertically, so has more room) but not
-// in the crowded desktop row. Contribute lives in the overlay everywhere else.
-const mobileOnlyLinks = [
-  { href: base + '/bibliography', label: 'Bibliography', icon: 'ph ph-books' },
-]
+const groups = navGroups(base)
 const currentPath = Astro.url.pathname
+const groupActive = (g) => g.items.some((i) => isActive(currentPath, i.href, base))
 ---
-<nav x-data="{}" class="sticky top-0 z-50 bg-navy-950/90 backdrop-blur-md border-b border-slate-800">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center justify-between h-16">
-      <!-- Logo -->
-      <a href={base} class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-500 to-purple-600 flex items-center justify-center text-white font-bold text-sm flex-shrink-0">S</div>
-        <div class="hidden sm:block leading-none">
-          <div class="text-white font-bold text-sm">SoK PPML-MPC</div>
-          <div class="text-slate-500 text-xs mt-0.5">Framework Tracker</div>
-        </div>
+<header
+  x-data="{ open: null, mobile: false }"
+  @keydown.escape.window="open = null; mobile = false"
+  class="sticky top-0 z-50 border-b border-slate-700 bg-navy-950/85 backdrop-blur supports-[backdrop-filter]:bg-navy-950/75"
+>
+  <nav aria-label="Main" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-[var(--nav-h)] gap-4">
+      <!-- Wordmark -->
+      <a href={base} class="flex items-baseline gap-2 shrink-0" aria-label="SoK PPML-MPC, home">
+        <span class="font-serif font-semibold text-[1.05rem] tracking-tight text-white">SoK PPML-MPC</span>
+        <span class="hidden lg:inline font-mono text-[0.68rem] uppercase tracking-[0.12em] text-slate-500">living systematization</span>
       </a>
-      <!-- Desktop nav -->
-      <div class="hidden md:flex items-center gap-0.5">
-        {navLinks.map(link => {
-          const isActive = currentPath === link.href || (link.href !== base && currentPath.startsWith(link.href))
-          return (
-            <a
-              href={link.href}
-              class={`px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
-                isActive
-                  ? 'bg-brand-500/15 text-brand-400'
-                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
-              }`}
+
+      <!-- Desktop: grouped menus -->
+      <ul class="hidden md:flex items-center gap-1" @click.outside="open = null">
+        {groups.map((g, gi) => (
+          <li class="relative" @focusout={`if (!$el.contains($event.relatedTarget) && open === ${gi}) open = null`}>
+            <button
+              type="button"
+              class={`inline-flex items-center gap-1 px-3 py-2 rounded-md text-sm font-medium transition-colors ${groupActive(g) ? 'text-white' : 'text-slate-400 hover:text-white'}`}
+              aria-haspopup="true"
+              x-bind:aria-expanded={`open === ${gi}`}
+              aria-controls={`menu-${gi}`}
+              @click={`open = open === ${gi} ? null : ${gi}`}
             >
-              {link.label}
-            </a>
-          )
-        })}
-      </div>
+              {g.label}
+              <i class="ph ph-caret-down text-xs transition-transform" x-bind:class={`open === ${gi} && 'rotate-180'`} aria-hidden="true"></i>
+            </button>
+            <div
+              id={`menu-${gi}`}
+              class="menu-panel absolute left-0 top-full mt-1 w-80 rounded-lg border border-slate-700 bg-navy-800 p-1.5 shadow-[0_12px_32px_-12px_rgb(0_0_0/0.25)]"
+              data-open="false"
+              x-bind:data-open={`open === ${gi} ? 'true' : 'false'`}
+            >
+              <ul>
+                {g.items.map((item) => (
+                  <li>
+                    <a
+                      href={item.href}
+                      class={`block rounded-md px-3 py-2 transition-colors hover:bg-navy-900 ${isActive(currentPath, item.href, base) ? 'bg-navy-900' : ''}`}
+                      aria-current={isActive(currentPath, item.href, base) ? 'page' : undefined}
+                      @click="open = null"
+                    >
+                      <span class="block text-sm font-medium text-white">{item.label}</span>
+                      <span class="block text-xs text-slate-500 mt-0.5">{item.desc}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+        <li>
+          <a
+            href={base + '/contribute'}
+            class={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${isActive(currentPath, base + '/contribute', base) ? 'text-white' : 'text-slate-400 hover:text-white'}`}
+            aria-current={isActive(currentPath, base + '/contribute', base) ? 'page' : undefined}
+          >Contribute</a>
+        </li>
+      </ul>
+
       <!-- Actions -->
-      <div class="flex items-center gap-2">
-        <a
-          href="https://eprint.iacr.org/2025/1679"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-slate-700 rounded-lg text-slate-400 hover:border-brand-500 hover:text-brand-400 transition-colors"
-        >
-          <i class="ph ph-file-pdf text-sm"></i>
-          Paper
-        </a>
+      <div class="flex items-center gap-1">
         <button
-          @click="$store.contribute.open = true"
-          class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-slate-700 rounded-lg text-slate-400 hover:border-brand-500 hover:text-brand-400 transition-colors"
+          type="button"
+          class="theme-toggle p-2 rounded-md text-slate-400 hover:text-white hover:bg-navy-900 transition-colors"
+          aria-label="Toggle dark mode"
+          onclick="window.__toggleTheme && window.__toggleTheme()"
         >
-          <i class="ph ph-git-pull-request text-sm"></i>
-          Contribute
+          <i class="ph ph-moon text-lg dark:hidden" aria-hidden="true"></i>
+          <i class="ph ph-sun text-lg hidden dark:inline" aria-hidden="true"></i>
         </button>
         <a
-          href="https://github.com/KULeuven-COSIC/sok-ppml-mpc-frameworks"
+          href={REPO_URL}
           target="_blank"
           rel="noopener noreferrer"
-          class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-slate-700 rounded-lg text-slate-400 hover:border-amber-500 hover:text-amber-400 transition-colors"
+          class="p-2 rounded-md text-slate-400 hover:text-white hover:bg-navy-900 transition-colors"
+          aria-label="GitHub repository (opens in a new tab)"
         >
-          <i class="ph ph-star text-sm"></i>
-          <span class="hidden sm:inline">Star on GitHub</span>
+          <i class="ph ph-github-logo text-lg" aria-hidden="true"></i>
         </a>
-        <!-- Mobile menu button -->
         <button
-          id="mobile-menu-btn"
-          class="md:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
-          aria-label="Menu"
+          type="button"
+          class="md:hidden p-2 rounded-md text-slate-400 hover:text-white hover:bg-navy-900"
+          aria-controls="mobile-menu"
+          x-bind:aria-expanded="mobile"
+          x-bind:aria-label="mobile ? 'Close menu' : 'Open menu'"
+          aria-label="Open menu"
+          @click="mobile = !mobile"
         >
-          <i class="ph ph-list text-xl"></i>
+          <i class="ph ph-list text-xl" x-show="!mobile" aria-hidden="true"></i>
+          <i class="ph ph-x text-xl" x-show="mobile" x-cloak aria-hidden="true"></i>
         </button>
       </div>
     </div>
-  </div>
-  <!-- Mobile menu -->
-  <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800 bg-navy-950">
-    <div class="px-4 py-3 space-y-1">
-      {navLinks.map(link => (
-        <a
-          href={link.href}
-          class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-400 hover:text-white hover:bg-slate-800"
-        >
-          <i class={link.icon}></i>
-          {link.label}
-        </a>
+  </nav>
+
+  <!-- Mobile: the same groups, stacked -->
+  <div
+    id="mobile-menu"
+    class="menu-panel md:hidden absolute inset-x-0 top-full border-b border-slate-700 bg-navy-950 max-h-[calc(100dvh-var(--nav-h))] overflow-y-auto"
+    style="--origin: top center"
+    data-open="false"
+    x-bind:data-open="mobile ? 'true' : 'false'"
+  >
+    <div class="px-4 py-3">
+      {groups.map((g) => (
+        <div class="py-2">
+          <div class="eyebrow px-3 pb-1">{g.label}</div>
+          <ul>
+            {g.items.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class={`block rounded-md px-3 py-2.5 text-[0.95rem] ${isActive(currentPath, item.href, base) ? 'text-white bg-navy-900' : 'text-slate-300 hover:bg-navy-900'}`}
+                  aria-current={isActive(currentPath, item.href, base) ? 'page' : undefined}
+                >{item.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
       ))}
-      {mobileOnlyLinks.map(link => (
-        <a
-          href={link.href}
-          class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-400 hover:text-white hover:bg-slate-800"
-        >
-          <i class={link.icon}></i>
-          {link.label}
-        </a>
-      ))}
-      <button
-        @click="$store.contribute.open = true"
-        class="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-400 hover:text-white hover:bg-slate-800"
-      >
-        <i class="ph ph-git-pull-request"></i>
-        Contribute
-      </button>
-      <a href="https://eprint.iacr.org/2025/1679" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-400 hover:text-white hover:bg-slate-800">
-        <i class="ph ph-file-pdf"></i> Read Paper
-      </a>
+      <div class="py-2 border-t border-slate-700 mt-1">
+        <a href={base + '/contribute'} class="block rounded-md px-3 py-2.5 text-[0.95rem] text-slate-300 hover:bg-navy-900">Contribute a framework</a>
+      </div>
     </div>
   </div>
-</nav>
-<script>
-  document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
-    document.getElementById('mobile-menu')?.classList.toggle('hidden')
-  })
-</script>
+</header>

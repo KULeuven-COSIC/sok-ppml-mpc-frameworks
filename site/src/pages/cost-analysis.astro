@@ -78,8 +78,9 @@ const opsJson = JSON.stringify(operations)
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
     <div class="mb-8">
-      <h1 class="section-heading">Theoretical Cost Analysis</h1>
-      <p class="section-subheading">
+      <p class="eyebrow">Explore</p>
+      <h1 class="page-title mt-2">Theoretical Cost Analysis</h1>
+      <p class="page-lede">
         Communication costs in total bits. Select an operation to compare protocols.
         Formulas rendered with <a href="https://katex.org" target="_blank" rel="noopener noreferrer" class="text-brand-400 hover:underline">KaTeX</a>.
       </p>
@@ -98,37 +99,38 @@ const opsJson = JSON.stringify(operations)
       <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 mb-6">
         <template x-for="op in ops" :key="op.id">
           <button
-            x-on:click="activeOp = op.id; filterN = 'all'; filterSec = 'all'"
+            x-on:click="activeOp = op.id; filterN = 'all'; filterSec = 'all'; selectedRow = null"
+            :aria-pressed="activeOp === op.id"
             :class="activeOp === op.id
-              ? 'bg-brand-500/15 border-brand-500/50 text-brand-400'
-              : 'bg-navy-800 border-slate-700/50 text-slate-400 hover:border-slate-500 hover:text-slate-200'"
-            class="border rounded-xl p-3 text-left transition-colors"
+              ? 'bg-brand-900 border-brand-500 text-white'
+              : 'bg-navy-800 border-slate-700 text-slate-400 hover:border-slate-500 hover:text-white'"
+            class="border rounded-lg p-3 text-left transition-colors"
           >
-            <i :class="op.icon + ' ' + op.color + ' text-lg block mb-1'"></i>
+            <i :class="op.icon + ' ' + op.color + ' text-lg block mb-1'" aria-hidden="true"></i>
             <div class="text-xs font-semibold" x-text="op.label"></div>
-            <div class="text-xs text-slate-600 mt-0.5 leading-tight hidden sm:block" x-text="op.desc"></div>
+            <div class="text-xs text-slate-400 mt-0.5 leading-tight hidden sm:block" x-text="op.desc"></div>
           </button>
         </template>
       </div>
 
       <!-- Filters -->
-      <div class="bg-navy-800 border border-slate-700/50 rounded-xl p-4 mb-4 flex flex-wrap gap-3 items-center">
+      <div class="card p-4 mb-4 flex flex-wrap gap-3 items-center">
         <span class="text-slate-400 text-sm font-medium">Filter:</span>
-        <select x-model="filterN" class="input-field w-auto">
+        <select x-model="filterN" x-on:change="selectedRow = null" aria-label="Number of parties" class="input-field w-auto">
           <option value="all">All parties</option>
           <option value="2">2-Party</option>
           <option value="3">3-Party</option>
           <option value="4">4-Party</option>
           <option value="N">N-Party</option>
         </select>
-        <select x-model="filterSec" class="input-field w-auto">
+        <select x-model="filterSec" x-on:change="selectedRow = null" aria-label="Security model" class="input-field w-auto">
           <option value="all">All security</option>
           <option value="SH">Semi-Honest</option>
           <option value="A">Active</option>
           <option value="F">Full</option>
           <option value="R">Robust</option>
         </select>
-        <span class="ml-auto text-xs text-slate-500" x-text="currentRows.length + ' protocols'"></span>
+        <span class="ml-auto text-xs text-slate-500 tabular" aria-live="polite" x-text="currentRows.length + ' protocols'"></span>
       </div>
 
       <!-- View toggle -->
@@ -136,14 +138,16 @@ const opsJson = JSON.stringify(operations)
         <span class="text-slate-500 text-xs font-medium">View:</span>
         <button
           x-on:click="chartMode = false"
-          :class="!chartMode ? 'bg-brand-500/15 border-brand-500/50 text-brand-400' : 'bg-navy-800 border-slate-700/50 text-slate-400 hover:border-slate-500 hover:text-slate-200'"
+          :aria-pressed="!chartMode"
+          :class="!chartMode ? 'bg-brand-900 border-brand-500 text-white' : 'bg-navy-800 border-slate-700 text-slate-400 hover:border-slate-500 hover:text-white'"
           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium transition-colors"
         >
           <i class="ph ph-table text-sm"></i> Table
         </button>
         <button
           x-on:click="chartMode = true"
-          :class="chartMode ? 'bg-brand-500/15 border-brand-500/50 text-brand-400' : 'bg-navy-800 border-slate-700/50 text-slate-400 hover:border-slate-500 hover:text-slate-200'"
+          :aria-pressed="chartMode"
+          :class="chartMode ? 'bg-brand-900 border-brand-500 text-white' : 'bg-navy-800 border-slate-700 text-slate-400 hover:border-slate-500 hover:text-white'"
           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium transition-colors"
         >
           <i class="ph ph-chart-bar-horizontal text-sm"></i> Chart
@@ -151,7 +155,7 @@ const opsJson = JSON.stringify(operations)
       </div>
 
       <!-- Table -->
-      <div x-show="!chartMode" class="overflow-x-auto rounded-xl border border-slate-700/50">
+      <div x-show="!chartMode" class="overflow-x-auto rounded-lg border border-slate-700/50">
         <table class="data-table">
           <thead>
             <tr>
@@ -165,16 +169,22 @@ const opsJson = JSON.stringify(operations)
           </thead>
           <tbody>
             <template x-for="(row, idx) in currentRows" :key="idx">
-              <tr>
+              <tr
+                tabindex="0"
+                :class="selectedRow === idx && 'is-selected'"
+                x-on:click="selectedRow = selectedRow === idx ? null : idx"
+                x-on:keydown.enter.prevent="selectedRow = selectedRow === idx ? null : idx"
+                x-on:keydown.space.prevent="selectedRow = selectedRow === idx ? null : idx"
+              >
                 <td class="text-center font-mono text-slate-300 text-sm" x-text="row._N"></td>
                 <td>
-                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700" x-text="row._sec"></span>
+                  <span class="inline-flex items-center px-1.5 py-0.5 rounded font-mono text-[0.72rem] font-medium text-slate-300 border border-slate-700" x-text="row._sec"></span>
                 </td>
                 <td>
                   <div class="flex items-center gap-1.5">
                     <span class="font-medium text-slate-200 text-sm" x-html="renderProtocol(row._protocol)"></span>
                     <template x-if="row._paperUrl && row._refNum">
-                      <a :href="row._paperUrl" class="text-brand-400 hover:text-brand-300 transition-colors text-xs font-mono flex-shrink-0" x-text="'[' + row._refNum + ']'">
+                      <a :href="row._paperUrl" x-on:click.stop class="text-brand-500 hover:underline transition-colors text-xs font-mono flex-shrink-0" x-text="'[' + row._refNum + ']'">
 
                       </a>
                     </template>
@@ -204,7 +214,7 @@ const opsJson = JSON.stringify(operations)
       </div>
 
       <!-- Chart -->
-      <div x-show="chartMode" class="overflow-x-auto rounded-xl border border-slate-700/50 bg-navy-800/60 p-5">
+      <div x-show="chartMode" class="overflow-x-auto rounded-lg border border-slate-700/50 bg-navy-800/60 p-5">
         <div class="mb-3 flex items-center gap-2 text-xs text-slate-500">
           <i class="ph ph-chart-bar-horizontal text-brand-400"></i>
           <span>Online communication cost — bar width proportional to cost expression length (rough proxy). Color indicates tech type.</span>
@@ -231,7 +241,7 @@ const opsJson = JSON.stringify(operations)
                 <div class="flex-1 flex items-center gap-2 min-w-0">
                   <div class="flex-1 bg-slate-800 rounded-full h-5 overflow-hidden relative">
                     <div
-                      class="h-full rounded-full transition-all duration-500"
+                      class="h-full rounded-full"
                       :style="'width:' + row._barPct + '%;' + 'background-color:' + row._barColor + ';opacity:0.85'"
                     ></div>
                   </div>
@@ -249,7 +259,7 @@ const opsJson = JSON.stringify(operations)
       </div>
 
       <!-- Notation -->
-      <div class="mt-6 bg-navy-800/60 border border-slate-700/40 rounded-xl p-5">
+      <div class="mt-6 bg-navy-800/60 border border-slate-700/40 rounded-lg p-5">
         <h3 class="text-slate-300 font-semibold text-sm mb-3 flex items-center gap-2">
           <i class="ph ph-info text-brand-400"></i>
           Notation
@@ -280,6 +290,7 @@ document.addEventListener('alpine:init', () => {
     filterN: 'all',
     filterSec: 'all',
     chartMode: false,
+    selectedRow: null,
 
     get currentDataHeaders() {
       return this.tables[this.activeOp]?.dataHeaders || []
@@ -296,7 +307,7 @@ document.addEventListener('alpine:init', () => {
 
     renderLatex(str) {
       if (!str || str === '—' || str === '-' || str === '') {
-        return '<span class="text-slate-600">—</span>'
+        return '<span class="text-slate-500">—</span>'
       }
       if (typeof window.katex === 'undefined') return str
       try {
@@ -324,8 +335,10 @@ document.addEventListener('alpine:init', () => {
       if (!onlineHeader) return []
 
       // Tech type color map
-      const techColorMap = { SS: '#3b82f6', OT: '#a855f7', HE: '#f97316', GC: '#ec4899', FSS: '#10b981', LUT: '#f59e0b' }
-      const defaultColor = '#64748b'
+      // Same hues as the .tech-* badge dots in global.css, theme aware
+      const c = (v) => 'rgb(var(--c-' + v + '))'
+      const techColorMap = { SS: c('blue-500'), OT: c('purple-500'), HE: c('emerald-500'), GC: c('orange-500'), FSS: c('teal-500'), LUT: c('pink-500') }
+      const defaultColor = c('slate-500')
 
       const techHeader = headers.find(h => this.isTechCol(h))
 
@@ -355,9 +368,9 @@ document.addEventListener('alpine:init', () => {
     techClass(t) {
       const techMap = { SS: 'tech-SS', OT: 'tech-OT', HE: 'tech-HE', GC: 'tech-GC', FSS: 'tech-FSS', LUT: 'tech-LUT' }
       const parts = (t || '').split(/[,\s]+/).map(p => p.trim()).filter(Boolean)
-      if (parts.length === 0) return 'tech-badge bg-slate-700 text-slate-300'
+      if (parts.length === 0) return '<span class="text-slate-500">—</span>'
       const badges = parts.map(p => {
-        const cls = techMap[p] || 'bg-slate-700 text-slate-300'
+        const cls = techMap[p] || ''
         return '<span class="tech-badge ' + cls + '">' + p + '</span>'
       })
       return badges.join(' ')

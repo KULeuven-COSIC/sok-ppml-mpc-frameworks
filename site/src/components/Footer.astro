@@ -1,55 +1,49 @@
 ---
+import { navGroups, REPO_URL, EPRINT_URL } from '../lib/nav.mjs'
+
 const base = import.meta.env.BASE_URL
+const groups = navGroups(base)
 ---
-<footer class="border-t border-slate-800 bg-navy-950 mt-24">
+<footer class="border-t border-slate-700 mt-24">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-      <div>
-        <div class="flex items-center gap-2 mb-3">
-          <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-brand-500 to-purple-600 flex items-center justify-center text-white font-bold text-xs">S</div>
-          <span class="text-white font-bold text-sm">SoK PPML-MPC</span>
-        </div>
-        <p class="text-slate-500 text-sm leading-relaxed">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="lg:col-span-2 max-w-sm">
+        <a href={base} class="font-serif font-semibold text-white text-base">SoK PPML-MPC</a>
+        <p class="mt-2 text-sm text-slate-500 leading-relaxed">
           A living systematization of MPC-based privacy-preserving ML frameworks, maintained by KU Leuven COSIC.
         </p>
-      </div>
-      <div>
-        <h3 class="text-slate-300 font-semibold text-sm mb-3">Navigation</h3>
-        <ul class="space-y-2 text-sm text-slate-500">
-          <li><a href={base} class="hover:text-slate-300 transition-colors">Home</a></li>
-          <li><a href={base + '/decision-graph'} class="hover:text-slate-300 transition-colors">Decision Graph</a></li>
-          <li><a href={base + '/explorer'} class="hover:text-slate-300 transition-colors">Framework Explorer</a></li>
-          <li><a href={base + '/cost-analysis'} class="hover:text-slate-300 transition-colors">Cost Analysis</a></li>
-          <li><a href={base + '/mpc-puzzle'} class="hover:text-slate-300 transition-colors">MPC Puzzle</a></li>
-          <li><a href={base + '/genealogy'} class="hover:text-slate-300 transition-colors">Genealogy</a></li>
-          <li><a href={base + '/related-work'} class="hover:text-slate-300 transition-colors">Related Work</a></li>
-          <li><a href={base + '/bibliography'} class="hover:text-slate-300 transition-colors">Bibliography</a></li>
-          <li><a href={base + '/contribute'} class="hover:text-slate-300 transition-colors">Contribute</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3 class="text-slate-300 font-semibold text-sm mb-3">Paper</h3>
-        <p class="text-slate-500 text-sm mb-3 leading-relaxed">
+        <p class="mt-4 text-sm text-slate-500 leading-relaxed">
           Zbudila, Suresh, Yalame, Mirzamohammadi, Abidin, Preneel (2025)
         </p>
-        <div class="flex flex-col gap-2">
-          <a href="https://eprint.iacr.org/2025/1679" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 text-sm text-brand-400 hover:text-brand-300 transition-colors">
-            <i class="ph ph-file-pdf"></i> ePrint 2025/1679
-          </a>
-          <a href="https://github.com/KULeuven-COSIC/sok-ppml-mpc-frameworks" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 text-sm text-slate-400 hover:text-slate-300 transition-colors">
-            <i class="ph ph-github-logo"></i> KULeuven-COSIC/sok-ppml-mpc-frameworks
-          </a>
-        </div>
       </div>
+      {groups.map((g) => (
+        <nav aria-label={`${g.label} links`}>
+          <h2 class="eyebrow mb-3">{g.label}</h2>
+          <ul class="space-y-2 text-sm">
+            {g.items.map((item) => (
+              <li><a href={item.href} class="text-slate-400 hover:text-white transition-colors">{item.label}</a></li>
+            ))}
+            {g.label === 'Paper' && (
+              <li>
+                <a href={EPRINT_URL} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-slate-400 hover:text-white transition-colors">
+                  ePrint 2025/1679 <i class="ph ph-arrow-up-right text-xs" aria-hidden="true"></i>
+                </a>
+              </li>
+            )}
+          </ul>
+        </nav>
+      ))}
     </div>
-    <div class="mt-8 pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <p class="text-slate-600 text-xs">
-        © KU Leuven COSIC. MIT License. Data sourced from the repository tables.
-      </p>
-      <a href={base + '/contribute'} class="flex items-center gap-1.5 text-xs text-slate-500 hover:text-brand-400 transition-colors">
-        <i class="ph ph-git-pull-request"></i>
-        Suggest a framework update
-      </a>
+    <div class="mt-10 pt-6 border-t border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-500">
+      <p>© KU Leuven COSIC. MIT License. Data sourced from the repository tables.</p>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <a href={base + '/contribute'} class="inline-flex items-center gap-1.5 hover:text-white transition-colors">
+          <i class="ph ph-git-pull-request" aria-hidden="true"></i> Suggest a framework update
+        </a>
+        <a href={REPO_URL} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white transition-colors">
+          <i class="ph ph-github-logo" aria-hidden="true"></i> KULeuven-COSIC/sok-ppml-mpc-frameworks
+        </a>
+      </div>
     </div>
   </div>
 </footer>

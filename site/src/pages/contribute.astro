@@ -13,8 +13,9 @@ const base = import.meta.env.BASE_URL
 
     <!-- Header -->
     <div class="mb-10">
-      <h1 class="section-heading">Contribute a Framework</h1>
-      <p class="text-slate-400 text-lg leading-relaxed max-w-2xl">
+      <p class="eyebrow">Contribute</p>
+      <h1 class="page-title mt-2">Contribute a Framework</h1>
+      <p class="page-lede">
         Help keep this resource current. Fill in the framework details below — we'll generate
         a pre-formatted GitHub Issue that maintainers can review and merge as a pull request.
       </p>
@@ -34,7 +35,7 @@ const base = import.meta.env.BASE_URL
             <i class={step.icon + ' text-brand-400 text-lg'}></i>
           </div>
           <div class="text-white text-xs font-semibold">{step.label}</div>
-          <div class="text-slate-600 text-xs mt-0.5">{step.desc}</div>
+          <div class="text-slate-500 text-xs mt-0.5">{step.desc}</div>
         </div>
       ))}
     </div>
@@ -51,22 +52,22 @@ const base = import.meta.env.BASE_URL
             </h2>
             <div class="space-y-4">
               <div>
-                <label class="block text-slate-400 text-xs font-medium mb-1.5">Framework Name *</label>
-                <input type="text" x-model="name" placeholder="e.g. SecureML" class="input-field" />
+                <label for="f-name" class="block text-slate-400 text-xs font-medium mb-1.5">Framework Name *</label>
+                <input id="f-name" type="text" x-model="name" placeholder="e.g. SecureML" class="input-field" />
               </div>
               <div class="grid grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-slate-400 text-xs font-medium mb-1.5">Year *</label>
-                  <input type="number" x-model="year" placeholder="2025" min="2015" max="2030" class="input-field" />
+                  <label for="f-year" class="block text-slate-400 text-xs font-medium mb-1.5">Year *</label>
+                  <input id="f-year" type="number" x-model="year" placeholder="2025" min="2015" max="2030" class="input-field" />
                 </div>
                 <div>
-                  <label class="block text-slate-400 text-xs font-medium mb-1.5">Your GitHub handle</label>
-                  <input type="text" x-model="submitter" placeholder="username" class="input-field" />
+                  <label for="f-submitter" class="block text-slate-400 text-xs font-medium mb-1.5">Your GitHub handle</label>
+                  <input id="f-submitter" type="text" x-model="submitter" placeholder="username" class="input-field" />
                 </div>
               </div>
               <div>
-                <label class="block text-slate-400 text-xs font-medium mb-1.5">Paper URL (DOI / ePrint / arXiv) *</label>
-                <input type="url" x-model="paperUrl" placeholder="https://eprint.iacr.org/..." class="input-field" />
+                <label for="f-paperUrl" class="block text-slate-400 text-xs font-medium mb-1.5">Paper URL (DOI / ePrint / arXiv) *</label>
+                <input id="f-paperUrl" type="url" x-model="paperUrl" placeholder="https://eprint.iacr.org/..." class="input-field" />
               </div>
             </div>
           </div>
@@ -86,7 +87,7 @@ const base = import.meta.env.BASE_URL
               ].map(p => (
                 <label
                   :class={`parties.${p.key} ? '${p.color}' : 'border-slate-700 bg-navy-900 text-slate-400'`}
-                  class="flex items-center justify-center gap-2 p-2.5 rounded-lg border cursor-pointer transition-colors text-sm font-medium"
+                  class="flex items-center justify-center gap-2 p-2.5 rounded-lg border cursor-pointer transition-colors text-sm font-medium has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-500"
                 >
                   <input type="checkbox" x-model={`parties.${p.key}`} class="sr-only" />
                   {p.label}
@@ -130,8 +131,8 @@ const base = import.meta.env.BASE_URL
             </h2>
             <div class="grid grid-cols-2 gap-4">
               <div>
-                <label class="block text-slate-400 text-xs font-medium mb-1.5">Security Model</label>
-                <select x-model="sec" class="input-field">
+                <label for="f-sec" class="block text-slate-400 text-xs font-medium mb-1.5">Security Model</label>
+                <select id="f-sec" x-model="sec" class="input-field">
                   <option value="SH">Semi-Honest (SH)</option>
                   <option value="A">Active (A)</option>
                   <option value="F">Full (F)</option>
@@ -145,23 +146,23 @@ const base = import.meta.env.BASE_URL
                 </select>
               </div>
               <div>
-                <label class="block text-slate-400 text-xs font-medium mb-1.5">Setting</label>
-                <select x-model="setting" class="input-field">
+                <label for="f-setting" class="block text-slate-400 text-xs font-medium mb-1.5">Setting</label>
+                <select id="f-setting" x-model="setting" class="input-field">
                   <option value="O">Outsourcing (O)</option>
                   <option value="C-S">Client-Server (C-S)</option>
                 </select>
               </div>
               <div>
-                <label class="block text-slate-400 text-xs font-medium mb-1.5">Training Support</label>
-                <select x-model="training" class="input-field">
+                <label for="f-training" class="block text-slate-400 text-xs font-medium mb-1.5">Training Support</label>
+                <select id="f-training" x-model="training" class="input-field">
                   <option value="✓">✓ Yes</option>
                   <option value="✗">✗ No</option>
                   <option value="◐">◐ Partial</option>
                 </select>
               </div>
               <div>
-                <label class="block text-slate-400 text-xs font-medium mb-1.5">Inference Support</label>
-                <select x-model="inference" class="input-field">
+                <label for="f-inference" class="block text-slate-400 text-xs font-medium mb-1.5">Inference Support</label>
+                <select id="f-inference" x-model="inference" class="input-field">
                   <option value="✓">✓ Yes</option>
                   <option value="✗">✗ No</option>
                   <option value="◐">◐ Partial</option>
@@ -179,8 +180,8 @@ const base = import.meta.env.BASE_URL
             <div class="space-y-2">
               {['Linear', 'Conv', 'Truncation', 'ReLU', 'SoftMax', 'Sigmoid', 'Normalisation', 'GeLU'].map(op => (
                 <div class="flex items-center justify-between py-1.5 border-b border-slate-800">
-                  <label class="text-slate-300 text-sm">{op}</label>
-                  <select x-model={`mlOps.${op}`} class="input-field w-32 py-1">
+                  <label for={`f-mlOps-${op}`} class="text-slate-300 text-sm">{op}</label>
+                  <select id={`f-mlOps-${op}`} x-model={`mlOps.${op}`} class="input-field w-32 py-1">
                     <option value="✓">✓ Full</option>
                     <option value="◐">◐ Partial</option>
                     <option value="✗">✗ None</option>
@@ -193,8 +194,8 @@ const base = import.meta.env.BASE_URL
 
           <!-- Notes -->
           <div class="card">
-            <label class="block text-white font-semibold mb-2">Additional Notes</label>
-            <textarea
+            <label for="f-notes" class="block text-white font-semibold mb-2">Additional Notes</label>
+            <textarea id="f-notes"
               x-model="notes"
               rows="3"
               placeholder="Any context, footnotes, or clarifications..."
@@ -249,7 +250,7 @@ const base = import.meta.env.BASE_URL
               <i class="ph ph-github-logo text-lg"></i>
               Open GitHub Issue
             </a>
-            <p class="text-slate-600 text-xs text-center mt-2">
+            <p class="text-slate-500 text-xs text-center mt-2">
               <template x-if="!isValid">
                 <span>Fill in Name, Year, and Paper URL to continue</span>
               </template>

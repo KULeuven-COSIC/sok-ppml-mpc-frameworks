@@ -102,12 +102,10 @@ const maxYear = nodeYears.length ? Math.max(...nodeYears) : new Date().getFullYe
     window.__BASE__ = baseUrl
   </script>
 
-  <section class="pt-24 pb-6 px-4 max-w-7xl mx-auto">
-    <h1 class="section-heading flex items-center gap-3">
-      <i class="ph ph-tree-structure text-brand-400"></i>
-      Protocol Genealogy
-    </h1>
-    <p class="section-subheading max-w-2xl">
+  <section class="pt-10 pb-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <p class="eyebrow">Explore</p>
+    <h1 class="page-title mt-2">Protocol Genealogy</h1>
+    <p class="page-lede">
       How MPC-based PPML frameworks have evolved and influenced each other from {minYear} to {maxYear}.
       Arrows show lineage — <em>extends</em> (solid) or <em>inspires</em> (dashed).
     </p>
@@ -124,19 +122,19 @@ const maxYear = nodeYears.length ? Math.max(...nodeYears) : new Date().getFullYe
       <div class="flex items-center gap-1 bg-navy-800 border border-slate-700/50 rounded-lg p-1">
         <template x-for="p in partyTypes" :key="p.id">
           <button
-            class="px-3 py-1.5 rounded-md text-xs font-semibold transition-all"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors"
             :class="activeParties.has(p.id)
-              ? 'text-white shadow-sm ' + p.activeBg
-              : 'text-slate-500 hover:text-slate-300'"
+              ? 'bg-navy-950 text-white shadow-sm'
+              : 'text-slate-500 hover:text-white'"
+            :aria-pressed="activeParties.has(p.id)"
             @click="toggleParty(p.id)"
-            x-text="p.label"
-          ></button>
+          ><span class="w-1.5 h-1.5 rounded-full" :class="p.activeBg" aria-hidden="true"></span><span x-text="p.label"></span></button>
         </template>
       </div>
 
       <!-- Edge toggle -->
       <button
-        class="flex items-center gap-2 px-3 py-1.5 rounded-lg border text-xs font-semibold transition-all"
+        class="flex items-center gap-2 px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors"
         :class="showEdges
           ? 'bg-brand-500/20 border-brand-500/50 text-brand-300'
           : 'bg-navy-800 border-slate-700/50 text-slate-400 hover:text-slate-200'"
@@ -160,7 +158,7 @@ const maxYear = nodeYears.length ? Math.max(...nodeYears) : new Date().getFullYe
     </div>
 
     <!-- Timeline grid wrapper (scrollable) -->
-    <div class="relative overflow-x-auto rounded-xl border border-slate-700/50 bg-navy-900/40">
+    <div class="relative overflow-x-auto rounded-lg border border-slate-700/50 bg-navy-900/40">
 
       <!-- SVG overlay for edges -->
       <svg
@@ -171,16 +169,16 @@ const maxYear = nodeYears.length ? Math.max(...nodeYears) : new Date().getFullYe
       >
         <defs>
           <marker id="arrow-extends" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-            <path d="M0,0 L0,6 L8,3 z" fill="#64748b" />
+            <path d="M0,0 L0,6 L8,3 z" style="fill: rgb(var(--c-slate-500))" />
           </marker>
           <marker id="arrow-inspires" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-            <path d="M0,0 L0,6 L8,3 z" fill="#94a3b8" opacity="0.6" />
+            <path d="M0,0 L0,6 L8,3 z" style="fill: rgb(var(--c-slate-500))" opacity="0.6" />
           </marker>
           <marker id="arrow-extends-hi" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-            <path d="M0,0 L0,6 L8,3 z" fill="#38bdf8" />
+            <path d="M0,0 L0,6 L8,3 z" style="fill: rgb(var(--c-brand-500))" />
           </marker>
           <marker id="arrow-inspires-hi" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-            <path d="M0,0 L0,6 L8,3 z" fill="#38bdf8" opacity="0.8" />
+            <path d="M0,0 L0,6 L8,3 z" style="fill: rgb(var(--c-brand-500))" opacity="0.8" />
           </marker>
         </defs>
         <g id="genealogy-edges"></g>
@@ -210,7 +208,7 @@ const maxYear = nodeYears.length ? Math.max(...nodeYears) : new Date().getFullYe
           <div class="flex items-center justify-center px-2 py-3">
             <span
               class="text-xs font-bold tabular-nums"
-              :class="hasNodesInYear(year) ? 'text-slate-400' : 'text-slate-700'"
+              :class="hasNodesInYear(year) ? 'text-slate-400' : 'text-slate-500'"
               x-text="year"
             ></span>
           </div>
@@ -221,22 +219,24 @@ const maxYear = nodeYears.length ? Math.max(...nodeYears) : new Date().getFullYe
               <template x-for="node in nodesInCell(year, col.id)" :key="node.id">
                 <button
                   :id="'node-' + node.id"
-                  class="node-pill relative inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold transition-all border"
+                  class="node-pill relative inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold border transition-[opacity,transform,box-shadow] duration-150 ease-out"
                   :class="[
                     col.pillClass,
-                    hoveredNode === node.id ? 'ring-2 ring-sky-400 scale-110 z-10' : '',
-                    hoveredNode && hoveredNode !== node.id && !connectedTo(node.id) ? 'opacity-30' : '',
+                    hoveredNode === node.id ? 'ring-2 ring-brand-500 scale-105 z-10' : '',
+                    hoveredNode && hoveredNode !== node.id && !connectedTo(node.id) ? 'opacity-20' : '',
                     node.categorySlug === 'transformer' ? 'border-dashed' : 'border-transparent',
                     !activeParties.has(col.id) ? 'opacity-20 pointer-events-none' : '',
                   ]"
                   @mouseenter="hoverNode(node.id)"
                   @mouseleave="unhoverNode()"
+                  @focus="hoverNode(node.id)"
+                  @blur="unhoverNode()"
                   @click="goToExplorer(node.name)"
                   :title="node.name + ' (' + node.year + ', ' + node.parties + ')' + (node.malicious ? ' · malicious security model' : '')"
                 >
                   <span x-text="node.name"></span>
                   <template x-if="node.malicious">
-                    <i class="ph ph-shield-check text-[9px] opacity-70"></i>
+                    <i class="ph ph-shield-check text-[9px] opacity-70" aria-label="malicious security"></i>
                   </template>
                   <template x-if="node.categorySlug === 'transformer'">
                     <i class="ph ph-sparkle text-[9px] opacity-70"></i>
@@ -268,7 +268,7 @@ const maxYear = nodeYears.length ? Math.max(...nodeYears) : new Date().getFullYe
         n-party (nPC)
       </span>
       <span class="flex items-center gap-1.5 ml-4">
-        <span class="inline-block px-2 py-0.5 rounded-full border border-dashed border-sky-400 text-sky-300 text-[10px]">
+        <span class="inline-block px-2 py-0.5 rounded-full border border-dashed border-brand-500 text-brand-400 text-[10px]">
           <i class="ph ph-sparkle"></i> LLM
         </span>
         transformer-focused
@@ -283,7 +283,7 @@ const maxYear = nodeYears.length ? Math.max(...nodeYears) : new Date().getFullYe
     <div
       x-show="hoveredNode && tooltip.visible"
       x-cloak
-      class="fixed z-50 pointer-events-none bg-navy-800 border border-slate-600 rounded-lg px-3 py-2 shadow-xl text-xs"
+      class="fixed z-50 pointer-events-none bg-navy-800 border border-slate-600 rounded-lg px-3 py-2 shadow-lg text-xs"
       :style="`left: ${tooltip.x}px; top: ${tooltip.y}px; transform: translate(-50%, -110%);`"
     >
       <template x-if="tooltipNode">
@@ -291,9 +291,9 @@ const maxYear = nodeYears.length ? Math.max(...nodeYears) : new Date().getFullYe
           <div class="font-bold text-white mb-0.5" x-text="tooltipNode.name"></div>
           <div class="text-slate-400 flex items-center gap-2">
             <span x-text="tooltipNode.year"></span>
-            <span class="text-slate-600">·</span>
+            <span class="text-slate-500">·</span>
             <span x-text="tooltipNode.parties"></span>
-            <span class="text-slate-600">·</span>
+            <span class="text-slate-500">·</span>
             <span x-text="tooltipNode.category"></span>
           </div>
           <template x-if="edgeSummary.length">
@@ -455,15 +455,14 @@ document.addEventListener('alpine:init', () => {
 
         const path = document.createElementNS(NS, 'path')
         path.setAttribute('d', `M ${from.x} ${from.y} C ${cx1} ${cy1}, ${cx2} ${cy2}, ${to.x} ${to.y}`)
-        path.setAttribute('stroke', highlighted ? '#38bdf8' : '#64748b')
+        path.setAttribute('stroke', highlighted ? 'rgb(var(--c-brand-500))' : 'rgb(var(--c-slate-500))')
         path.setAttribute('stroke-width', highlighted ? '2' : '1.5')
         path.setAttribute('stroke-dasharray', edge.type === 'inspires' ? '5,3' : 'none')
-        path.setAttribute('opacity', highlighted ? '1' : (this.hoveredNode ? '0.1' : '0.6'))
+        path.setAttribute('opacity', highlighted ? '1' : (this.hoveredNode ? '0.08' : '0.55'))
         path.setAttribute('fill', 'none')
         const markerSuffix = highlighted ? '-hi' : ''
         path.setAttribute('marker-end', `url(#arrow-${edge.type}${markerSuffix})`)
-        path.style.transition = 'opacity 0.2s, stroke 0.2s'
-        g.appendChild(path)
+                g.appendChild(path)
         drawn++
       }
       this.computedEdges = [] // kept for compat; actual rendering is imperative
