@@ -54,7 +54,8 @@ jobs:
 
           (async () => {
             const browser = await chromium.launch();
-            const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+            // Light theme and reduced motion so every capture is the settled default view.
+            const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, colorScheme: 'light', reducedMotion: 'reduce' });
             for (const [slug, file] of Object.entries(PAGES)) {
               const url = `${BASE}/${slug}`;
               await page.goto(url, { waitUntil: 'networkidle' });
@@ -63,34 +64,23 @@ jobs:
               // page, so they have to be hidden before the screenshot is taken, not
               // after (a PNG has no text to scrub once captured).
               await page.evaluate(() => {
-                // Shared footer on every page: full author list, eprint ID, org/repo name.
-                document.querySelectorAll('footer').forEach(el => { el.style.display = 'none'; });
-                // Homepage-only "Citation" section: has a stable id on the <pre> block itself,
-                // which is a more reliable hook than text-matching -- hide its nearest <section>.
-                const citationBlock = document.getElementById('citation-block');
-                if (citationBlock) {
-                  const section = citationBlock.closest('section');
-                  if (section) section.style.display = 'none';
-                }
-                // Homepage-only "Authors" section: institutions + author cards (a separate
-                // section from the citation block above, not nested inside it).
+                const hide = (el) => { if (el) el.style.display = 'none'; };
+                // Shared footer on every page: author list, eprint ID, org/repo name.
+                document.querySelectorAll('footer').forEach(hide);
+                // BibTeX block (home page): author names and the ePrint report number.
+                document.querySelectorAll('.citation').forEach(hide);
+                // Home page "Authors" section: names and institutions.
                 document.querySelectorAll('section').forEach(el => {
                   const text = el.textContent || '';
-                  if (text.includes('KU Leuven COSIC') && text.includes('Technology Innovation Institute')) {
-                    el.style.display = 'none';
-                  }
+                  if (text.includes('KU Leuven COSIC') && text.includes('Technology Innovation Institute')) hide(el);
                 });
-                // Homepage hero badge, e.g. "ePrint 2025/1679 · KU Leuven COSIC". Not a pure
-                // leaf (it wraps an icon element), so match the deepest element whose own
-                // text contains the full pattern -- i.e. none of its children match it too.
-                document.querySelectorAll('body *').forEach(el => {
-                  const text = el.textContent || '';
-                  if (/ePrint\s+\d{4}\/\d+\s*·\s*KU Leuven/i.test(text)) {
-                    const childMatches = Array.from(el.children).some(
-                      c => /ePrint\s+\d{4}\/\d+\s*·\s*KU Leuven/i.test(c.textContent || '')
-                    );
-                    if (!childMatches) el.style.display = 'none';
-                  }
+                // Links to this paper's ePrint entry (hero, about, MPC Puzzle buttons).
+                document.querySelectorAll('a[href*="eprint.iacr.org/2025/1679"]').forEach(hide);
+                // Any remaining text naming the ePrint report, e.g. the home page eyebrow
+                // "Systematization of Knowledge · ePrint 2025/1679": hide the deepest match.
+                const RE = /ePrint\s+2025\/1679/i;
+                document.querySelectorAll('main *').forEach(el => {
+                  if (RE.test(el.textContent || '') && !Array.from(el.children).some(c => RE.test(c.textContent || ''))) hide(el);
                 });
               });
               await page.screenshot({ path: `docs/website-preview/${file}.png`, fullPage: true });
