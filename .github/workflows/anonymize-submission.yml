@@ -222,11 +222,14 @@ jobs:
             s = s.replace('Clone or download the [repository](https://github.com/KULeuven-COSIC/sok-ppml-mpc-frameworks) and locate', 'Clone or download this repository and locate');
             s = s.replace('Cite the [paper (IACR ePrint 2025/1679)](https://eprint.iacr.org/2025/1679) when using its findings.', 'Cite the paper when using its findings.');
             s = s.replace('[repository tables](https://github.com/KULeuven-COSIC/sok-ppml-mpc-frameworks/tree/main/Tables)', '[repository tables](../../Tables)');
+            s = s.replace(' An earlier version is available as [IACR ePrint 2025/1679](https://eprint.iacr.org/2025/1679); cite it when using the paper\'s findings.', '');
             fs.writeFileSync(SKILL_README, s);
           }
           if (fs.existsSync(SKILL_PAPER)) {
             let s = fs.readFileSync(SKILL_PAPER, 'utf8');
             s = s.replace('in an open-source repository available at https://github.com/KULeuven-COSIC/sok-ppml-mpc-frameworks.', 'in an open-source repository (this repository).');
+            s = s.replace('are in an open-source repository at https://github.com/KULeuven-COSIC/sok-ppml-mpc-frameworks, which we will keep up to date.', 'are in an open-source repository (this repository), which we will keep up to date.');
+            s = s.replace('presents the systematization interactively at https://kuleuven-cosic.github.io/sok-ppml-mpc-frameworks/, and', 'presents the systematization interactively (screenshots in the repository, for anonymity), and');
             fs.writeFileSync(SKILL_PAPER, s);
           }
           console.log('Skill files scrubbed.');
