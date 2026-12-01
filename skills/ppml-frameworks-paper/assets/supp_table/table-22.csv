@@ -1,6 +1,6 @@
 N,Sec.,Protocol,Iterative,LUT,Piecewise Pol.,Exact,Tech.
 2,SH,DeepSecure [155],○,○,○,●,GC
-,,SirNN [147],●,○,○,○,SS
+,,SirNN [147],●,●,○,○,SS
 ,,Llama [78],○,○,●,○,FSS
 ,,AriaNN [156],●,○,○,○,FSS
 ,,Sigma [77],○,●,○,○,FSS

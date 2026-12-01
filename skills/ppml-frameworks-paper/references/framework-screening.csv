@@ -20,7 +20,7 @@ SoK Table,Reference,Framework,Full party count or majority,Partial party-count q
 9,175,Pika,2,3 offline dealer,O,A,available,available,partial (implementation not public)
 9,146,SecFloat,2,,O,SH,available,available,available
 9,78,Llama,2,3 offline dealer,O,SH,unavailable,available,available
-9,107,MPCFormer,2,,O,SH,unavailable,available,available
+9,107,MPCFormer,2,,C-S,SH,unavailable,available,available
 9,202,Primer,2,,C-S,SH,unavailable,available,partial (implementation not public)
 9,80,FastSecNet,2,3 offline dealer,C-S,SH,unavailable,available,partial (implementation not public)
 9,145,Rathee et al.,2,,O,SH,available,available,available
@@ -28,6 +28,7 @@ SoK Table,Reference,Framework,Full party count or majority,Partial party-count q
 9,184,FssNN,2,,O,SH,available,available,partial (implementation not public)
 9,77,Sigma,2,3 offline dealer,O,SH,unavailable,available,available
 9,135,Bolt,2,,C-S,SH,unavailable,available,available
+9,59,Fusion,2,,C-S,A^S,unavailable,available,available
 9,110,Nimbus,2,,C-S,SH,unavailable,available,available
 9,181,SIMC 2.0,2,,C-S,A^C,unavailable,available,partial (implementation not public)
 9,186,Fregata,2,,C-S,SH,unavailable,available,partial (implementation not public)
@@ -38,6 +39,7 @@ SoK Table,Reference,Framework,Full party count or majority,Partial party-count q
 9,70,Panther,2,,C-S,SH,unavailable,available,partial (implementation not public)
 9,75,Guo et al.,2,,O,SH,unavailable,unavailable,available
 9,76,Shark,2,3 offline dealer,O,A,unavailable,available,available
+9,90,Matchmaker,2,3 offline dealer,O,SH,unavailable,available,available
 9,119,Cavern,2,3 offline dealer,O,A,unavailable,available,partial (implementation not public)
 9,69,CRISP,2,,C-S,A^C,unavailable,available,partial (implementation not public)
 9,124,PrivTI,2,,C-S,SH,unavailable,available,available
@@ -64,6 +66,7 @@ SoK Table,Reference,Framework,Full party count or majority,Partial party-count q
 10,101,SWIFT,3/4,,O,R,partial (linear and logistic regression only),available,partial (implementation not public)
 10,49,Fantastic Four,3/4,,O,A/R,available,available,partial (implementation not public)
 10,103,Tetrad,4,2 online phase,O,F/R,available,available,partial (implementation not public)
+10,47,Force,4,,O,SH,available,available,available
 10,82,Quad,4,,O,A,unavailable,available,available
 11,102,MPClan,HM,,O,SH/A,unavailable,available,available
 11,15,Baccarini et al.,HM,,O,SH,unavailable,available,available

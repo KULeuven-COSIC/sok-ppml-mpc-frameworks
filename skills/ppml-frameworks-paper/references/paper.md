@@ -87,6 +87,8 @@ TABLE 2: List of notation and abbreviations.
 
 *Table retained as an image; cells were not reliably transcribed.*
 
+**Author correction to Table 2:** Λ is the computational security parameter. The SPDZ2k slack $s$ is chosen such that $s - \log(s+1) \geq \kappa$, so $s$ is slightly larger than the statistical security parameter κ (the original entry reads $s + \log s = \kappa$). $k$ and σ denote protocol-specific extra bits, as defined in the cited work. The image retains the original manuscript for reference.
+
 ## 3. Systematization from an MPC Design and Deployment Perspective
 
 We systematize MPC-based PPML works along key facets of MPC that shape the properties of the resulting protocols. Specifically, we consider the following dimensions: algebraic structure, threat model, execution phase, deployment mode, and network, each introducing distinct efficiency trade-offs. Table 3 summarizes these dimensions, with further details presented in Appendix C.
@@ -200,6 +202,8 @@ In 3PC, preprocessing is often used to strengthen malicious security by generati
 #### Insight: Online vs. Total Communication NEW!
 
 Improvements in online communication do not necessarily translate into comparable reductions in total communication. For instance, for a dot product with (n = 1024), (ℓ = 64), and (κ = 40), ABY2.0-based vector-independent dot-product reduces online communication by (2048×) compared to BT-based approaches such as SecureML [131], while total communication decreases by only (1.9%) when including preprocessing. Thus, online-only comparisons can significantly overstate the overall communication savings.
+
+**Author correction to this insight:** with the OT-extension cost expressed in the computational security parameter (Λ = 128) instead of κ, total communication decreases by about 1.0% (1.03%), not 1.9%. The conclusion is unchanged. See the correction to Table 15.
 
 TABLE 4: Categorization of frameworks based on their approach to linear layers evaluation.
 
@@ -978,6 +982,8 @@ No single procedure can select the right framework for every application. The de
 
 [Figure 1](../assets/figure/figure-1.jpg)
 
+**Author correction to Figure 1:** CRISP [69] protects against a malicious client, like Muse [106] and SIMC [37], so it belongs to the MAC-based leaf with one-sided malicious security, not to the semi-honest FSS leaf. The semi-honest FSS examples in Section C.1 are Orca [91] and AriaNN [156]. The image retains the original manuscript for reference.
+
 Figure 1: Heuristic decision graph for narrowing the choice of an MPC-based PPML framework. Leaf nodes show representative, non-exhaustive protocol families and frameworks. The final choice must additionally account for the party count, supported ML functionality, arithmetic domain, network and hardware characteristics, and implementation maturity.
 
 ### C.2. Systematic Overview and Classification
@@ -1000,6 +1006,8 @@ TABLE 9: Systematic overview of 2PC frameworks. (●) denotes availability, (◐
 
 *Table retained as an image; cells were not reliably transcribed.*
 
+**Author correction and additions to Table 9:** MPCFormer [107] is a client–server framework, not outsourcing. Fusion [59] (client–server, malicious server, inference) and Matchmaker [90] (outsourcing with an offline dealer, semi-honest, inference) were missing from the original table. The [searchable framework screening](framework-screening.csv) includes these corrections and rows. The image retains the original manuscript for reference.
+
 > 1 Training of LinReg and LogReg only. 2 Dealer in the offline phase. 3 Online phase. 4 Implementation not public. 5 Federated fine-tuning. 6 Only primitives (no ML functionalities). 7 No costs for offline phase.
 
 TABLE 10: Systematic overview of 3PC and 4PC frameworks. (●) denotes availability, (◐) partial availability and (○) unavailability. Abbreviations are defined in Table 2.
@@ -1007,6 +1015,8 @@ TABLE 10: Systematic overview of 3PC and 4PC frameworks. (●) denotes availabil
 [Table 10](../assets/supp_table/table-10.jpg)
 
 *Table retained as an image; cells were not reliably transcribed.*
+
+**Addition to Table 10:** Force [47] (four parties, outsourcing, semi-honest, training and inference) was missing from the original table. The [searchable framework screening](framework-screening.csv) includes this row. The image retains the original manuscript for reference.
 
 > 1 Training of LinReg and LogReg only. 
 
@@ -1027,6 +1037,8 @@ TABLE 12: Overview of supported ML functionalities in 2PC frameworks. (●) indi
 [Table 12](../assets/supp_table/table-12.jpg)
 
 *Table retained as an image; cells were not reliably transcribed.*
+
+**Author corrections to Table 12:** Sigma [77] has explicit Softmax support, and Primer [202] evaluates Softmax with garbled circuits (partial, underlying primitives). MPCFormer [107] has explicit ReLU support (quadratic approximation). MiniONN [114], Chameleon [152], and Muse [106] do not specify their truncation method. The [searchable operator coverage](framework-operators.csv) incorporates these corrections. The image retains the original manuscript for reference.
 
 > 1 Proposes underlying primitives needed for evaluation, but no dedicated protocol for the functionality. 2 Garbled Circuits.
 
@@ -1050,6 +1062,8 @@ TABLE 14: Categorization of PPML frameworks by MPC design. ‘-’ denotes not a
 
 *Table retained as an image; cells were not reliably transcribed.*
 
+**Author corrections to Table 14:** AdamInPrivate [12] is honest-majority SH/A (semi-honest and security with abort), not A only. Tetrad [103] tolerates one corruption among four parties and belongs to the super-honest-majority column (F/R), not honest majority. The [searchable design data](framework-design.csv) incorporates these corrections. The image retains the original manuscript for reference.
+
 TABLE 14: Categorization of PPML frameworks by MPC design (continued).
 
 [Table 14 (continued)](../assets/supp_table/table-14-continued.jpg)
@@ -1069,6 +1083,8 @@ TABLE 15: Theoretical cost analysis in total bits for dot-product functionality 
 [Table 15](../assets/supp_table/table-15.jpg)
 
 *Table retained as an image; cells were not reliably transcribed.*
+
+**Author correction to Table 15:** The offline cost of SecureML [131] and ABY2.0 [136] is $2n\ell(\Lambda+\ell)$: OT-extension-based triple generation scales with the computational security parameter Λ, not the statistical κ. With $n=1024$, $\ell=64$, and $\Lambda=128$, the online reduction stays $2048\times$, while total communication decreases by about $1.0\%$ ($1.03\%$), not $1.9\%$. The image retains the original manuscript for reference.
 
 #### D.1.1. MPC-based Multiplication
 
@@ -1142,6 +1158,8 @@ TABLE 17: Theoretical cost analysis in total bits for truncation functionality. 
 
 *Table retained as an image; cells were not reliably transcribed.*
 
+**Author correction to Table 17:** For four-party Fantastic Four [49] with robustness, stochastic truncation costs $2\ell$ offline and $10\ell$ online in 3 rounds, and probabilistic truncation costs $\ell$ offline and $3\ell$ online in 2 rounds. The image retains the original manuscript for reference.
+
 ### D.3. Non-linear Layers
 
 In this section, we examine protocols for key functionalities in non-linear layers, including ReLU, Sigmoid, Softmax, GELU, and normalization. We first introduce the core primitive underlying these operations—the comparison protocol.
@@ -1171,6 +1189,8 @@ TABLE 18: Theoretical cost analysis in total bits for ReLU functionality. Notati
 [Table 18](../assets/supp_table/table-18.jpg)
 
 *Table retained as an image; cells were not reliably transcribed.*
+
+**Author correction to Table 18:** Delphi [129] (square) uses a linearly homomorphic encryption scheme for preprocessing, so its offline cost is $3\,\mathsf{CT}$ (three ciphertexts of that scheme), not $3\,\mathsf{CT}_{\mathsf{DGK}}$. The image retains the original manuscript for reference.
 
 <strong>Comparison + Multiplication.</strong> The ReLU function can be written as ReLU(x) = 1(x > 0) · x, where 1(X) is the indicator function that returns 1 if the statement X is true and 0 otherwise. As a result, the most common approach for evaluating ReLU comprises evaluation of the comparison function followed by multiplication. This approach is widely adopted across multiple frameworks [78], [101], [130], [131], [136], [137], [156], [176], [177], [206], [207].
 
@@ -1363,7 +1383,7 @@ TABLE 22: High-level protocol approach analysis to the normalization functionali
 | N | Sec. | Protocol | Iterative | LUT | Piecewise Pol. | Exact | Tech. |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2 | SH | DeepSecure [155] | ○ | ○ | ○ | ● | GC |
-|  |  | SirNN [147] | ● | ○ | ○ | ○ | SS |
+|  |  | SirNN [147] | ● | ● | ○ | ○ | SS |
 |  |  | Llama [78] | ○ | ○ | ● | ○ | FSS |
 |  |  | AriaNN [156] | ● | ○ | ○ | ○ | FSS |
 |  |  | Sigma [77] | ○ | ● | ○ | ○ | FSS |
@@ -1415,6 +1435,8 @@ TABLE 23: Overview of the secret sharing schemes considered in this work. For im
 
 *Table retained as an image; cells were not reliably transcribed.*
 
+**Author correction to Table 23:** The masked sharing row ⟦x⟧<sup>m</sup> covers semi-honest and malicious protocols, since Meteor [60] is semi-honest. In footnote 2, $s$ is the SPDZ2k slack (see the correction to Table 2), not the statistical security parameter. The image retains the original manuscript for reference.
+
 <sup>1</sup> α - global MAC key. <sup>2</sup> Requires operation over larger ring ℤ<sub>2<sup>ℓ+s</sup></sub> for statistical security parameter s.
 
 <sup>3</sup> Used unified sharing semantics for [101], [137] from [164].
@@ -1424,6 +1446,8 @@ TABLE 24: Mapping of sharing semantics from existing works to the unified semant
 [Table 24](../assets/supp_table/table-24.jpg)
 
 *Table retained as an image; cells were not reliably transcribed.*
+
+**Author correction to Table 24:** The Fantastic Four [49] entry maps to the replicated MAC scheme ⟦x⟧<sup>r,1</sup> of Table 23, not ⟦x⟧<sup>a,1</sup>. The image retains the original manuscript for reference.
 
 ### E.2. Conversion protocols
 
