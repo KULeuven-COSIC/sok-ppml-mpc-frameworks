@@ -13,6 +13,7 @@ Columns are grouped as **Techniques** (MPC, FSS, FHE, Hybrid), **Setting** (C/S,
 | Cabrero-Holgueras et al. [34](../../Bibliography/references.md#DBLP:journals/popets/Cabrero-Holgueras21) | 2021 | ✓ | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | Bridge between research and industry |
 | Ng and Chow [134](../../Bibliography/references.md#DBLP:conf/sp/NgC23) | 2023 | ✓ | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | Genealogy |
 | Khan et al. [99](../../Bibliography/references.md#DBLP:journals/popets/KhanBNM24) | 2024 | ✓ | ✗ | ✓ | ✗ | ✗ | ✗ | ✓ | ✗ | ✓ | Experimental evaluation |
+| Chen et al. [42](../../Bibliography/references.md#chen2026sokprivate) | 2026 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | Transformer inference benchmarks |
 | **This Work** | **2026** | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **Low-level protocol analysis, Conversion protocols, Genealogy** |
 
 ---
@@ -44,7 +45,9 @@ Columns are grouped as **Techniques** (MPC, FSS, FHE, Hybrid), **Setting** (C/S,
 | Allaart et al. [9](../../Bibliography/references.md#DBLP:journals/csur/AllaartABBGHK25)           |     2025 |   Survey   |   ✓   |   ✗   |   ✓   |   ✗   |    ✓   |   ✓   |   ✓   |      ✓      |     ✓     |     ✓    | Distributed DL challenges                              |
 | Njungle et al. [135](../../Bibliography/references.md#NjungleJWMSK25/10947759)           |     2025 |   Survey   |   ✓   |   ✗   |   ✓   |   ✓   |    ✓   |   ✓   |   ✓   |      ✓      |     ✓     |     ✓    | Recommendation system                                  |
 | Chen et al. [40](../../Bibliography/references.md#CongcongACM25/10.1145/3729234)              |     2025 |   Survey   |   ✓   |   ✓   |   ✗   |   ✗   |    ✓   |   ✓   |   ✓   |      ✓      |     ✓     |     ✓    | Holistic synthesis                                     |
-| **This Work**                 | **2026** |   **SoK**  | **✓** | **✓** | **✗** | **✗** |  **✓** | **✓** | **✓** |    **✓**    |   **✓**   |   **✓**  | **Low-level protocol analysis + conversion protocols** |
+| Chen et al. [42](../../Bibliography/references.md#chen2026sokprivate) | 2026 | SoK | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | Transformer inference benchmarks |
+| Ma et al. [127](../../Bibliography/references.md#ma2026crosslayer) | 2026 | Survey | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✗ | ✓ | ✓ | ✗ | LLM inference, hardware co-design |
+| **This Work**                 | **2026** |   **SoK**  | **✓** | **✓** | **✗** | **✗** |  **✓** | **✓** | **✓** |    **✓**    |   **✓**   |   **✓**  | **Low-level protocol analysis, Conversion protocols, Genealogy** |
 
 ---
 

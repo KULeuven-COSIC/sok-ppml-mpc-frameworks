@@ -16,9 +16,10 @@
 | $n$ | Vector size, unless mentioned explicitly |
 | $\mu / \nu$ | Input/Output bitwidth in mixed computation |
 | $f(\cdot)$ | Function |
-| $\Lambda$ | Computation security parameter |
+| $\Lambda$ | Computational security parameter |
 | $\kappa$ | Statistical security parameter |
-| $s$ | slack in SPDZ2k [46](../Bibliography/references.md#SPDZ2K/DBLP:conf/crypto/CramerDESX18); $s + \log s = \kappa$ |
+| $s$ | Slack in SPDZ2k [46](../Bibliography/references.md#SPDZ2K/DBLP:conf/crypto/CramerDESX18), chosen such that $s - \log(s+1) \geq \kappa$ |
+| $k$, $\sigma$ | Protocol-specific extra bits, as defined in the cited work (see the theoretical cost tables) |
 | $\mathsf{CT}$ | Size of an HE ciphertext |
 | $\mathsf{a / r / m}$ | additive / replicated / masked secret sharing |
 | $\xleftarrow{\$_{i,j}} M$ | Uniform random sampling from a set $M$ from a shared PRNG seed between parties $P_i$ and $P_j$ |
